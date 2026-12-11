@@ -97,7 +97,7 @@ class TestHarnessDataMatchesVendorDocs(unittest.TestCase):
     def test_corrected_cells(self) -> None:
         self.assertFalse(self._cap("claude-code", "prompt.submit")["can_ask"])
         self.assertTrue(self._cap("codex", "prompt.submit")["can_block"])
-        self.assertFalse(self._cap("cursor", "turn.stop")["can_block"])
+        self.assertFalse(self._cap("opencode", "turn.stop")["can_block"])
 
     def test_no_event_other_than_tool_pre_may_ask(self) -> None:
         for path in sorted((REPO / "harnesses").glob("*/harness.json")):

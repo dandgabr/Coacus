@@ -713,7 +713,7 @@
       "description": "Guides configuration, discovery and troubleshooting for Command Code. Use when working with Command Code skills or harness behavior.",
       "type": "skill-md",
       "url": "knowledge/skills/platforms/command-code-guide/SKILL.md",
-      "digest": "sha256:652f0459d23b382272ac76c72454645230a640e749bddd8d2ef1307948377fb7"
+      "digest": "sha256:24bfc3462775fa9ee0056c5eab3ce323406360324ba5c79b05729c659556429d"
     },
     {
       "name": "computer-vision-deep-learning",
@@ -839,7 +839,7 @@
       "description": "Guides configuration, discovery and troubleshooting for Cursor. Use when working with Cursor skills or harness behavior.",
       "type": "skill-md",
       "url": "knowledge/skills/platforms/cursor-guide/SKILL.md",
-      "digest": "sha256:3b1f88b148f8676d11b5ad55bca01cbe0dc252bbf1eab7010218a1391759c214"
+      "digest": "sha256:2d8f56ea8f6fc13ae5f8b95847e35b8c007acb15e6d90398d91e704eddd7b663"
     },
     {
       "name": "cybersecurity-ops-bash",
@@ -993,7 +993,7 @@
       "description": "Use when a workflow session went wrong and your human partner wants to know why \u2014 repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" \u2014 or wants to build a bug report for the workflow maintainers, for the current session or a past one identified by id or path, on any harness.",
       "type": "archive",
       "url": "methodology/workflows/diagnosing-agent-sessions/SKILL.md",
-      "digest": "sha256:33431770e67b279c86ad07e727030950f52add4f7416a408e228e5d77c3025a5"
+      "digest": "sha256:1fe08ba6d24364782b002db54cd04fcb9914a56131ba28d6879fdff64db26888"
     },
     {
       "name": "diagnosing-bugs",

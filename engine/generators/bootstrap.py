@@ -8,8 +8,7 @@ new data file; a new shape is an engine change).
 Shapes:
 - A (hook): a JSON payload emitted by the Python session-start runner, plus the
   harness hook config. Claude Code and Codex read
-  ``hookSpecificOutput.additionalContext``; Cursor reads the top-level
-  ``additional_context``. The native key and the hook config come from
+  ``hookSpecificOutput.additionalContext``. The native key and hook config come from
   ``harness.json``; the forbidden alias is never emitted (session-start-bootstrap).
 - B (in-process): a JS module that injects the bootstrap into the first user
   message, with an anti-reinjection guard.
@@ -111,8 +110,7 @@ def _render_shape_a(harness: dict, text: str) -> dict[str, str]:
     """Shape A emits a native payload plus the harness hook config JSON.
 
     The hook config location, command template and matcher come from
-    ``harness.json`` so Claude Code and Codex share the shape while Cursor uses
-    its own ``sessionStart`` config.
+    ``harness.json``.
     """
     bootstrap = harness["bootstrap"]
     payload = _native_json(harness, text) + "\n"

@@ -76,10 +76,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - name: run portable legacy migration and probe safety contracts
+      - name: run portable legacy migration contracts
         run: >-
           python -m unittest
-          tests.test_command_code_mod_probe
           tests.test_install.TestInstaller.test_install_text_bytes_use_native_newlines
           tests.test_install.TestInstaller.test_legacy_matching_file_edited_after_check_is_not_overwritten
           tests.test_install.TestInstaller.test_legacy_divergence_requires_explicit_backup_and_preserves_original

@@ -115,12 +115,6 @@
       "reason": "Reviewed English lifecycle capability label was misclassified by Lingua; exact segment hash pins the harness metadata."
     },
     {
-      "path": "harnesses/command-code/harness.json",
-      "scope": "segment",
-      "sha256": "3fe057e85c4b30bd1cfc869a28d4fdea4b550c495ebc9d69dbb58a04ab52451a",
-      "reason": "Reviewed English lifecycle capability label was misclassified by Lingua; exact segment hash pins the harness metadata."
-    },
-    {
       "path": "install.sh",
       "scope": "segment",
       "sha256": "73650633d5d7311e7d62f3c0629966c8d0e54aeace5c618788734ca326692268",

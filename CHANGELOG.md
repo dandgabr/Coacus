@@ -5,6 +5,14 @@ All notable changes to Coacus are documented here. The format follows
 development phase (F0–F8) because the repository has not yet cut version tags.
 The repository adheres to [Semantic Versioning](https://semver.org/) once it does.
 
+## [Unreleased] — Cursor and Command Code retirement
+
+### Removed
+
+- Retired the Cursor and Command Code adapters. Existing managed installs can
+  still be removed explicitly with `--uninstall`. See the
+  [cleanup instructions](docs/install.md#removing-older-cursor-and-command-code-installations).
+
 ## [Unreleased] — The AppSec specialist
 
 ### Added

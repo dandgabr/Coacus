@@ -49,12 +49,6 @@ explicit `--judge-cmd` only when the operator trusts that command to handle
 untrusted input safely; Coacus does not sandbox it. If both options are given,
 `--judge-agent` takes precedence and all scenarios fail closed.
 
-The opt-in `python3 evals/command_code_mod_probe.py` checks Command Code's
-tool-hook failure behavior against a fake loopback provider and a synthetic
-file. Run it in an isolated environment with the CLI already installed; it
-uses a temporary home and does not require credentials or launch subagents.
-It tests `read_file`, not subagent interception or worker lifetime.
-
 ## Independent judge
 
 A judge model should differ from the model under test, so a model never grades its

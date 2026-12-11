@@ -5,7 +5,7 @@
   renders artifacts and installs Coacus into harnesses.
 
 .PARAMETER TargetHarness
-  Target harness to install into (e.g. antigravity, opencode, codex, cursor, command-code, claude-code, claude-desktop, or all). Default is 'all'.
+  Target harness to install into (e.g. antigravity, opencode, codex, claude-code, claude-desktop, or all). Default is 'all'.
 #>
 
 [CmdletBinding()]
@@ -14,6 +14,11 @@ param (
 )
 
 $ErrorActionPreference = "Stop"
+
+if ($TargetHarness -cin @("cursor", "command-code")) {
+    [Console]::Error.WriteLine("$TargetHarness is retired. Use python scripts/coacus_install.py $TargetHarness --uninstall to remove an existing Coacus install.")
+    exit 2
+}
 
 Write-Host "====================================================" -ForegroundColor Cyan
 Write-Host "  Coacus Universal Bootstrap Installer (Windows)" -ForegroundColor Cyan

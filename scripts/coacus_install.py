@@ -24,16 +24,6 @@ Mechanisms (verified against vendor docs, see docs/install.md):
 - codex       skills   -> ~/.agents/skills/<skill>/  (Codex scans .agents/skills,
               not ~/.codex/skills); agents -> <config_dir>/agents/<name>.toml;
               plus the SessionStart hook at <config_dir>/hooks.json.
-- cursor      skills   -> ~/.agents/skills/<skill>/; agents ->
-              <config_dir>/agents/<name>.md; plus the sessionStart hook at
-              <config_dir>/hooks.json (snake_case `additional_context`).
-- command-code skills   -> ~/.agents/skills/<skill>/ (a Command Code user scan
-              root); agents -> <config_dir>/agents/<name>.md; the SessionStart
-              bootstrap is merged into <config_dir>/settings.json under the
-              'hooks' key (Command Code has no separate hooks.json); framework
-              MCP servers are merged into <config_dir>/mcp.json under 'mcpServers'; and
-              the Coacus user rules are written to <config_dir>/AGENTS.md when
-              that file does not already exist.
 
 Usage:
     python3 scripts/coacus_install.py <harness|all> [--dry-run] [--uninstall]
@@ -289,17 +279,31 @@ def _home() -> Path:
     return Path.home()
 
 
+ACTIVE_HARNESSES = ("opencode", "claude-code", "antigravity", "codex")
+INSTALL_TARGETS = (*ACTIVE_HARNESSES, "claude-desktop")
+# Retain config locations only for manifest-based removal of older installs.
+RETIRED_HARNESSES = {
+    "cursor": (".cursor", "hooks.json"),
+    "command-code": (".commandcode", "settings.json"),
+}
+
+
+def _retired_message(harness: str) -> str:
+    return (f"{harness} is retired. To remove an existing install, run "
+            f"python3 scripts/coacus_install.py {harness} --uninstall")
+
+
 def default_config_dir(harness: str, home: Path) -> Path:
     """Return the default config directory for ``harness`` under ``home``."""
     if harness == "claude-desktop":
         harness = "claude-code"
+    if harness in RETIRED_HARNESSES:
+        return home / RETIRED_HARNESSES[harness][0]
     return {
         "opencode": home / ".config" / "opencode",
         "claude-code": home / ".claude",
         "antigravity": home / ".gemini",
         "codex": home / ".codex",
-        "cursor": home / ".cursor",
-        "command-code": home / ".commandcode",
     }[harness]
 
 
@@ -314,8 +318,6 @@ HARNESS_DETECTION: dict[str, dict[str, list[str]]] = {
     "claude-desktop": {"env": ["CLAUDE_PLUGIN_ROOT"], "bins": ["claude"]},
     "antigravity": {"env": ["GEMINI_DIR", "ANTIGRAVITY"], "bins": ["agy", "antigravity"]},
     "codex": {"env": ["CODEX_HOME"], "bins": ["codex"]},
-    "cursor": {"env": ["CURSOR_TRACE_ID", "CURSOR_PLUGIN_ROOT"], "bins": ["cursor", "cursor-agent"]},
-    "command-code": {"env": ["COMMANDCODE_PROJECT_DIR"], "bins": ["command-code"]},
 }
 
 
@@ -376,21 +378,6 @@ def _detect_desktop(harness: str, home: Path) -> bool:
                 app_data / "npm" / "opencode.cmd",
                 app_data / "opencode",
             ])
-        elif harness == "command-code":
-            candidates.extend([
-                local_app_data / "Programs" / "CommandCode" / "CommandCode.exe",
-                local_app_data / "Programs" / "command-code" / "command-code.exe",
-                program_files / "CommandCode" / "CommandCode.exe",
-                program_files_x86 / "CommandCode" / "CommandCode.exe",
-                app_data / "npm" / "command-code.cmd",
-            ])
-        elif harness == "cursor":
-            candidates.extend([
-                local_app_data / "Programs" / "cursor" / "Cursor.exe",
-                local_app_data / "cursor" / "Cursor.exe",
-                program_files / "Cursor" / "Cursor.exe",
-                program_files_x86 / "Cursor" / "Cursor.exe",
-            ])
     elif sys.platform == "darwin":
         if harness == "antigravity":
             candidates.extend([
@@ -421,18 +408,6 @@ def _detect_desktop(harness: str, home: Path) -> bool:
                 home / "Applications" / "OpenCode.app",
                 home / "Library" / "Application Support" / "opencode",
             ])
-        elif harness == "command-code":
-            candidates.extend([
-                Path("/Applications/Command Code.app"),
-                Path("/Applications/CommandCode.app"),
-                home / "Applications" / "Command Code.app",
-                home / "Applications" / "CommandCode.app",
-            ])
-        elif harness == "cursor":
-            candidates.extend([
-                Path("/Applications/Cursor.app"),
-                home / "Applications" / "Cursor.app",
-            ])
     else:  # Linux / other posix
         if harness == "antigravity":
             candidates.extend([
@@ -462,18 +437,6 @@ def _detect_desktop(harness: str, home: Path) -> bool:
                 Path("/usr/share/opencode/opencode"),
                 Path("/var/lib/flatpak/app/ai.opencode.OpenCode"),
                 home / ".local" / "share" / "flatpak" / "app" / "ai.opencode.OpenCode",
-            ])
-        elif harness == "command-code":
-            candidates.extend([
-                Path("/opt/CommandCode/command-code"),
-                Path("/usr/share/command-code/command-code"),
-            ])
-        elif harness == "cursor":
-            candidates.extend([
-                Path("/opt/Cursor/cursor"),
-                Path("/usr/share/cursor/cursor"),
-                Path("/var/lib/flatpak/app/com.todesktop.230313mzl4w4u92"),
-                home / ".local" / "share" / "flatpak" / "app" / "com.todesktop.230313mzl4w4u92",
             ])
 
     for c in candidates:
@@ -532,8 +495,8 @@ def harness_present(harness: str, home: Path | None = None) -> bool:
     Detection is by the harness's own environment variable, its executable on
     PATH, or its Desktop/IDE installation paths.
     """
-    import os
-
+    if harness in RETIRED_HARNESSES:
+        return False
     facts = HARNESS_DETECTION.get(harness)
     if facts is None:
         return True  # unknown harness: do not block a custom adapter
@@ -703,7 +666,7 @@ def _allowed_roots(config_dir: Path) -> list[Path]:
     """Roots the installer legitimately writes under.
 
     ``config_dir`` for the harness's own files, plus ``<config_dir>/../.agents``
-    for the shared ``~/.agents/skills`` tree Codex and Cursor scan, plus legitimate
+    for the shared ``~/.agents/skills`` tree Codex and Claude Code share, plus legitimate
     Desktop config roots for Claude Desktop.
     """
     home = config_dir.parent
@@ -787,7 +750,7 @@ def _render_agent_opencode(source: Path, root: Path) -> str:
 def _render_agent_named(source: Path) -> str:
     """Agent markdown with name+description frontmatter and an H1 body.
 
-    Shared by antigravity, Claude Code and Cursor, whose agent files carry the
+    Shared by Antigravity and Claude Code, whose agent files carry the
     name in frontmatter (OpenCode derives it from the filename instead).
     """
     meta = _agent_meta(source)
@@ -976,53 +939,11 @@ def _plan_agents_codex(
 def _plan_agents_named(
     root: Path, agents_dir: Path, only: list[str] | None = None, agents: list[str] | None = None
 ) -> list[tuple[Path, FileContent]]:
-    """Agent markdown (name+description) for Claude Code and Cursor."""
+    """Agent markdown (name+description) for Claude Code."""
     plan: list[tuple[Path, FileContent]] = []
     for source in discover_agents(root, only=only, agents=agents):
         name = _safe_agent_name(source)
         plan.append((agents_dir / f"{name}.md", _render_agent_named(source)))
-    return plan
-
-
-def _render_agent_command_code(source: Path) -> str:
-    """Command Code agent markdown: name + description + tools, body as prompt.
-
-    Command Code reads ``name`` and ``description`` from the frontmatter (it does
-    not derive the name from the filename), and matching is done against the
-    description. An omitted ``tools`` grants the agent **no** tools at all, so
-    ``tools: "*"`` is required for an installed agent to be usable; the ``agent``
-    tool is never grantable, which keeps delegation one level deep.
-    """
-    meta = _agent_meta(source)
-    body = meta["body"] + _agent_skill_guidance(meta)
-    first = body.lstrip().splitlines()[:1]
-    if not first or not first[0].startswith("# "):
-        body = f"# {meta['name']}\n\n{body}"
-    return (
-        "---\n"
-        f"name: {meta['name']}\n"
-        f"description: {_yaml_scalar(str(meta['description']))}\n"
-        'tools: "*"\n'
-        "---\n\n"
-        f"{body}\n"
-    )
-
-
-# Command Code ignores a custom agent file whose name is one of its reserved
-# built-ins, so writing those would be a silent no-op.
-COMMAND_CODE_RESERVED = frozenset({"explore", "plan", "review", "general"})
-
-
-def _plan_agents_command_code(
-    root: Path, agents_dir: Path, only: list[str] | None = None, agents: list[str] | None = None
-) -> list[tuple[Path, FileContent]]:
-    """Agent markdown for Command Code, skipping names the harness reserves."""
-    plan: list[tuple[Path, FileContent]] = []
-    for source in discover_agents(root, only=only, agents=agents):
-        name = _safe_agent_name(source)
-        if name in COMMAND_CODE_RESERVED:
-            continue
-        plan.append((agents_dir / f"{name}.md", _render_agent_command_code(source)))
     return plan
 
 
@@ -1214,6 +1135,24 @@ def _entry_owned(entry: object, markers: set[str]) -> bool:
             if marker.startswith("--"):
                 continue
             if arg == marker or (os.name == "nt" and arg.replace("\\", "/") == marker.replace("\\", "/")):
+                return True
+    return False
+
+
+def _is_ambiguous_hook(entry: object, markers: set[str]) -> bool:
+    """Detect Coacus commands that could belong to another checkout."""
+    if _entry_owned(entry, markers) or not isinstance(entry, dict):
+        return False
+    if re.search(
+        r"(?:coacus_session_start\.py|coacus_guard\.py|/harnesses/[^/]+/bootstrap/(?:session-start|coacus-guard)\.sh)",
+        json.dumps(entry),
+    ):
+        return True
+    handlers = entry.get("hooks", [entry])
+    if isinstance(handlers, list):
+        for handler in handlers:
+            script = _hook_script(handler.get("command")) if isinstance(handler, dict) else None
+            if script and Path(script).name in HOOK_SCRIPT_NAMES and Path(script).parent.name == "scripts":
                 return True
     return False
 
@@ -1692,7 +1631,7 @@ def _install_symlink(target: Path, destination: str) -> None:
 
 
 # Harnesses that write the canonical shared skills tree (directly or via links).
-CANONICAL_SKILLS_WRITERS = frozenset({"codex", "cursor", "command-code", "claude-code"})
+CANONICAL_SKILLS_WRITERS = frozenset({"codex", "claude-code"})
 
 
 def _canonical_skills_dir(config_dir: Path) -> Path:
@@ -2007,124 +1946,6 @@ def _plan_codex(
     return plan
 
 
-def _plan_cursor(
-    root: Path,
-    config_dir: Path,
-    only: list[str] | None = None,
-    skills: list[str] | None = None,
-    agents: list[str] | None = None,
-    python_executable: str | None = None,
-    base_executable: str | None = None,
-) -> list[tuple[Path, FileContent]]:
-    """Skills to a Cursor scan root + subagents + the sessionStart hook.
-
-    Cursor hooks live at ``~/.cursor/hooks.json`` (user) or
-    ``<project>/.cursor/hooks.json``; the output key is snake_case
-    ``additional_context``. Subagents load from ``~/.cursor/agents/<name>.md``.
-    Commands are repo-absolute.
-    """
-    plan: list[tuple[Path, FileContent]] = []
-    plan += _plan_skills(root, config_dir.parent / ".agents" / "skills", only, skills)
-    plan += _plan_agents_named(root, config_dir / "agents", only, agents)
-    hooks = (root / "harnesses/cursor/bootstrap/hooks.json").read_text(encoding="utf-8")
-    fragment = json.loads(_hook_substitute(hooks, root, python_executable=python_executable))
-    existing = _load_existing_json(config_dir / "hooks.json")
-    guard_files, guard_fragment = _guardrail_artifacts(root, "cursor", config_dir, python_executable)
-    plan += guard_files
-    markers = _hook_owner_markers(root, "cursor")
-    merged = _merge_hooks(existing, fragment, markers)
-    if guard_fragment:
-        merged = _merge_hooks(merged, guard_fragment, markers)
-    plan.append(
-        (
-            config_dir / "hooks.json",
-            json.dumps(merged, indent=2) + "\n",
-        )
-    )
-    servers = _mcp_servers(root, base_executable)
-    if servers:
-        cursor_mcp = config_dir / "mcp.json"
-        existing_cursor_mcp = _load_existing_json(cursor_mcp)
-        merged_cursor_mcp = _merge_mcp(existing_cursor_mcp, servers)
-        plan.append((cursor_mcp, json.dumps(merged_cursor_mcp, indent=2) + "\n"))
-    return plan
-
-
-COMMAND_CODE_HOOKS_FILE = "settings.json"
-COMMAND_CODE_MCP_FILE = "mcp.json"
-COMMAND_CODE_RULES_FILE = "AGENTS.md"
-
-
-def _plan_command_code(
-    root: Path,
-    config_dir: Path,
-    only: list[str] | None = None,
-    skills: list[str] | None = None,
-    agents: list[str] | None = None,
-    python_executable: str | None = None,
-    base_executable: str | None = None,
-) -> list[tuple[Path, FileContent]]:
-    """Skills (shared tree) + agents + SessionStart hook + MCP for Command Code.
-
-    Command Code discovers skills from ``~/.agents/skills/`` (a user scan root,
-    shared with Codex and Cursor), agents from ``<config>/agents/<name>.md``,
-    hooks from ``<config>/settings.json`` under the ``hooks`` key — it has no
-    separate hooks.json — and MCP servers from ``<config>/mcp.json`` under
-    ``mcpServers``. Both config files are MERGED into the user's file, never
-    rewritten wholesale. The Coacus user rules (``<config>/AGENTS.md``) are
-    provisioned separately by ``install`` because that file is user memory.
-    """
-    plan: list[tuple[Path, FileContent]] = []
-    plan += _plan_skills(root, config_dir.parent / ".agents" / "skills", only, skills)
-    plan += _plan_agents_command_code(root, config_dir / "agents", only, agents)
-    hooks = (root / "harnesses/command-code/bootstrap/hooks.json").read_text(encoding="utf-8")
-    fragment = json.loads(_hook_substitute(hooks, root, python_executable=python_executable))
-    existing = _load_existing_json(config_dir / COMMAND_CODE_HOOKS_FILE)
-    guard_files, guard_fragment = _guardrail_artifacts(root, "command-code", config_dir, python_executable)
-    plan += guard_files
-    markers = _hook_owner_markers(root, "command-code")
-    merged = _merge_hooks(existing, fragment, markers)
-    if guard_fragment:
-        merged = _merge_hooks(merged, guard_fragment, markers)
-    plan.append(
-        (
-            config_dir / COMMAND_CODE_HOOKS_FILE,
-            json.dumps(merged, indent=2) + "\n",
-        )
-    )
-    servers = _mcp_servers(root, base_executable)
-    if servers:
-        mcp_existing = _load_existing_json(config_dir / COMMAND_CODE_MCP_FILE)
-        plan.append(
-            (
-                config_dir / COMMAND_CODE_MCP_FILE,
-                json.dumps(_merge_mcp(mcp_existing, servers), indent=2) + "\n",
-            )
-        )
-    return plan
-
-
-def _provision_rules(harness: str, root: Path, config_dir: Path) -> Path | None:
-    """Write the Coacus user rules for ``harness`` when the file is absent.
-
-    The rules are user memory (``<config>/AGENTS.md``), so they are written only
-    when the file does not already exist and are never overwritten or removed —
-    a pre-existing memory file is the user's. Returns the path written, or None.
-    """
-    if harness != "command-code":
-        return None
-    source = root / "harnesses" / "command-code" / COMMAND_CODE_RULES_FILE
-    target = config_dir / COMMAND_CODE_RULES_FILE
-    if not source.is_file() or target.exists():
-        return None
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(
-        source.read_text(encoding="utf-8").replace("__COACUS_ROOT__", root.as_posix()),
-        encoding="utf-8",
-    )
-    return target
-
-
 def plan(
     harness: str,
     root: Path,
@@ -2161,10 +1982,6 @@ def plan(
         return _plan_antigravity(root, config_dir, only, skills, agents, antigravity_profile, python_executable, base_executable)
     if harness == "codex":
         return _plan_codex(root, config_dir, only, skills, agents, python_executable, base_executable)
-    if harness == "cursor":
-        return _plan_cursor(root, config_dir, only, skills, agents, python_executable, base_executable)
-    if harness == "command-code":
-        return _plan_command_code(root, config_dir, only, skills, agents, python_executable, base_executable)
     return []
 
 
@@ -2206,9 +2023,7 @@ def install(
 
     With ``dry_run``, returns the plan without touching disk. Every target is
     containment-checked first, so an install never writes outside the allowed
-    roots (see ``_assert_contained``). For ``command-code`` the user rules
-    (``<config>/AGENTS.md``) are written only when absent and are not part of the
-    manifest — a pre-existing memory file is left untouched.
+    roots (see ``_assert_contained``).
 
     Enforcement is refused, not degraded (D3): a ``deny`` policy the harness
     cannot block aborts the install unless ``allow_advisory`` records the
@@ -2218,6 +2033,8 @@ def install(
     SKIPPED, never populated — unless ``force`` is set to provision ahead of the
     harness's own installation.
     """
+    if harness in RETIRED_HARNESSES:
+        return {"harness": harness, "error": _retired_message(harness), "files": []}
     if not force and _is_default_target(harness, config_dir) and not harness_present(harness):
         return {
             "harness": harness,
@@ -2273,9 +2090,7 @@ def install(
         for entries in events.values():
             if not isinstance(entries, list):
                 continue
-            if any(not _entry_owned(entry, markers) and re.search(
-                    r"(?:coacus_session_start\.py|coacus_guard\.py|/harnesses/[^/]+/bootstrap/(?:session-start|coacus-guard)\.sh)",
-                    json.dumps(entry)) for entry in entries):
+            if any(_is_ambiguous_hook(entry, markers) for entry in entries):
                 ambiguous_hooks.append(hook_path.as_posix())
                 break
     conflicts = []
@@ -2336,18 +2151,11 @@ def install(
                 "recovery": ("Review and back up each conflicting path. Move or remove it only "
                              "after deciding it is safe, then rerun installation. Legacy manifests "
                              "without fingerprints cannot distinguish updates from local edits.")}
-    rules_target = config_dir / COMMAND_CODE_RULES_FILE
-    rules_source = root / "harnesses" / "command-code" / COMMAND_CODE_RULES_FILE
-    rules_pending = (
-        rules_source.is_file() and not rules_target.exists()
-        if harness == "command-code"
-        else False
-    )
     if dry_run:
         return {
             "harness": harness,
             "files": [str(t) for t, _ in files],
-            "rules": rules_target.as_posix() if rules_pending else None,
+            "rules": None,
             "dry_run": True,
             "legacy_backup_targets": [str(p) for p in legacy_backup_targets],
             "only": only or [],
@@ -2552,7 +2360,6 @@ def install(
                 and target.is_file() and not target.is_symlink()):
             workflow_fingerprints[target.as_posix()] = (legacy_unchanged.get(target) or legacy_written_expected.get(target)
                                                         or hashlib.sha256(target.read_bytes()).hexdigest())
-    rules = _provision_rules(harness, root, config_dir)
     manifest = config_dir / MANIFEST_NAME
     manifest.write_text(
         json.dumps(
@@ -2600,7 +2407,7 @@ def install(
         "files": written,
         "retained": sorted(retained),
         "ambiguous_hooks": sorted(ambiguous_hooks),
-        "rules": rules.as_posix() if rules else None,
+        "rules": None,
         "manifest": manifest.as_posix(),
         "legacy_backup": str(legacy_backup_dir) if legacy_backup_targets else None,
         "advisory_downgrades": refusals if (refusals and allow_advisory) else [],
@@ -2636,8 +2443,8 @@ def _agent_key(target: Path) -> str:
     """Stable identity for an installed agent file across both layouts.
 
     Antigravity nests ``<agents>/<name>/agent.md`` (identity = the directory);
-    OpenCode, Claude Code, Cursor and Codex write flat ``<agents>/<name>.md``
-    or ``.toml`` (identity = the file itself). Using ``parent`` for both would
+    OpenCode and Claude Code write flat Markdown files, and Codex writes flat
+    TOML files (identity = the file itself). Using ``parent`` for both would
     collapse every flat agent in one directory into a single count.
     """
     if target.name == "agent.md":
@@ -2679,8 +2486,8 @@ def _component_counts(files: list[tuple[Path, FileContent]]) -> dict[str, int]:
 
 def _merged_config_paths(harness: str, config_dir: Path) -> list[Path]:
     """The user config files Coacus merges its hook entries into for ``harness``."""
-    if harness == "command-code":
-        return [config_dir / COMMAND_CODE_HOOKS_FILE]
+    if harness in RETIRED_HARNESSES:
+        return [config_dir / RETIRED_HARNESSES[harness][1]]
     if harness in ("claude-code", "claude-desktop"):
         return [config_dir / "settings.json"]
     return [config_dir / "hooks.json"]
@@ -2688,9 +2495,7 @@ def _merged_config_paths(harness: str, config_dir: Path) -> list[Path]:
 
 def _merged_mcp_paths(harness: str, config_dir: Path) -> list[Path]:
     """The user MCP configs Coacus merges into, or empty when it installs none."""
-    if harness == "command-code":
-        return [config_dir / COMMAND_CODE_MCP_FILE]
-    if harness == "cursor":
+    if harness in RETIRED_HARNESSES:
         return [config_dir / "mcp.json"]
     if harness == "antigravity":
         return [config_dir / "antigravity" / "mcp_config.json"]
@@ -2846,6 +2651,9 @@ def verify(harness: str, root: Path, config_dir: Path) -> dict[str, object]:
         "harness_present": harness_present(harness),
         "ok": False,
     }
+    if harness in RETIRED_HARNESSES:
+        result["error"] = _retired_message(harness)
+        return result
     if not manifest.is_file():
         result["error"] = "no manifest — harness not installed (run install first)"
         return result
@@ -2938,9 +2746,8 @@ def _parse_manifest(path: Path) -> dict:
 def _claimed_elsewhere(config_dir: Path, own_manifest: Path) -> set[str]:
     """Files another Coacus install manifest still claims.
 
-    Codex and Cursor both mirror skills to ``<home>/.agents/skills``, so their
-    manifests overlap. Uninstalling one must not delete files the other still
-    needs. We scan sibling config dirs for other manifests.
+    Multiple harnesses share ``<home>/.agents/skills``. Scan sibling config
+    directories for manifests that claim the same files.
     """
     claimed: set[str] = set()
     parent = config_dir.parent
@@ -3021,13 +2828,14 @@ def uninstall(
     does not report it as missing. Merged configuration is left in place by a
     partial removal.
 
+    Retired harnesses require a matching manifest and support full removal only.
+
     Deletion is gated on containment under ``config_dir`` or the shared
     ``<config_dir>/../.agents`` tree — not on membership in a freshly re-derived
     plan, which would orphan a file whose repository source was deleted after
     install. Files still claimed by another harness's manifest (the shared
-    ``.agents/skills`` tree) are skipped, so uninstalling Codex does not break
-    Cursor. A path recorded by a doctored manifest but outside the allowed roots
-    is skipped, so the manifest cannot delete arbitrary files.
+    ``.agents/skills`` tree) are skipped, so removing one install preserves the
+    others. Paths outside the allowed roots are skipped as well.
     """
     manifest = config_dir / MANIFEST_NAME
     if not manifest.is_file():
@@ -3036,6 +2844,13 @@ def uninstall(
         data = _parse_manifest(manifest)
     except ValueError as exc:
         return {"harness": harness, "removed": [], "skipped": [], "error": str(exc)}
+
+    retired = harness in RETIRED_HARNESSES
+    if retired:
+        if data.get("harness") != harness:
+            return {"harness": harness, "error": "manifest does not belong to the retired harness"}
+        if only or skills or agents:
+            return {"harness": harness, "error": "retired harnesses support only full removal"}
 
     roots = [r.resolve() for r in _allowed_roots(config_dir)]
     skipped: list[str] = []
@@ -3060,6 +2875,7 @@ def uninstall(
                     _write_codex_config(config_dir, base, True)
     shared = _claimed_elsewhere(config_dir, manifest)
     planned: list[str] = []
+    released: set[str] = set()
     hooks_paths = {p.resolve(): p for p in _merged_config_paths(harness, config_dir)}
     markers = _hook_owner_markers(root, harness)
     mcp_paths = {p.resolve(): p for p in _merged_mcp_paths(harness, config_dir)}
@@ -3071,6 +2887,8 @@ def uninstall(
             continue
         if path in shared:
             skipped.append(path)
+            if retired:
+                released.add(path)
             continue
         fingerprints = data.get("file_fingerprints", {})
         digest = fingerprints.get(path) or data.get("workflow_fingerprints", {}).get(path)
@@ -3088,20 +2906,24 @@ def uninstall(
             target_res = target.resolve()
         except OSError:
             target_res = target
+        if retired and not target.exists():
+            released.add(path)
+            continue
         if target_res in hooks_paths:
             if not target.is_file() or not isinstance(digest, str) or hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                 skipped.append(path)
                 continue
-            if dry_run:
-                planned.append(path)
-                continue
             existing_hooks = _load_existing_json(target)
-            had_hooks_entry = any(
-                _entry_owned(entry, markers)
+            hook_entries = [
+                entry
                 for entries in existing_hooks.get("hooks", {}).values() if isinstance(entries, list)
                 for entry in entries
-            )
-            if had_hooks_entry:
+            ]
+            had_hooks_entry = any(_entry_owned(entry, markers) for entry in hook_entries)
+            if retired and (not had_hooks_entry or any(_is_ambiguous_hook(entry, markers) for entry in hook_entries)):
+                skipped.append(path)
+                continue
+            if had_hooks_entry and not dry_run:
                 trimmed = _strip_hooks(existing_hooks, markers)
                 if trimmed is None:
                     target.unlink()
@@ -3113,14 +2935,14 @@ def uninstall(
             if not target.is_file() or not isinstance(digest, str) or hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                 skipped.append(path)
                 continue
-            if dry_run:
-                planned.append(path)
-                continue
             mcp_existing = _load_existing_json(target)
             had_mcp_entry = bool(mcp_names) and any(
                 name in (mcp_existing.get("mcpServers") or {}) for name in mcp_names
             )
-            if had_mcp_entry:
+            if retired and not had_mcp_entry:
+                skipped.append(path)
+                continue
+            if had_mcp_entry and not dry_run:
                 trimmed_mcp = _strip_mcp(mcp_existing, mcp_names)
                 if trimmed_mcp is None:
                     target.unlink()
@@ -3143,8 +2965,8 @@ def uninstall(
             skipped.append(path)
     if not dry_run:
         _prune_empty_dirs(recorded, roots)
-        if partial:
-            _shrink_manifest(manifest, set(planned))
+        if partial or (retired and skipped):
+            _shrink_manifest(manifest, set(planned) | released)
         elif not skipped:
             manifest.unlink()
     return {"harness": harness, "removed": planned, "skipped": skipped,
@@ -3334,7 +3156,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     parser.add_argument(
         "harness",
         nargs="?",
-        choices=["opencode", "claude-code", "claude-desktop", "antigravity", "codex", "cursor", "command-code", "all"],
+        metavar="{" + ",".join((*INSTALL_TARGETS, "all")) + "}",
         help="harness to install into (omit with --list)",
     )
     parser.add_argument("--config-dir", help="override the harness config directory")
@@ -3452,6 +3274,13 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
         help="directory for the generated browser policy (default: the user policy directory)",
     )
     args = parser.parse_args(argv)
+    if args.harness in RETIRED_HARNESSES:
+        if not args.uninstall or args.verify or args.verify_after_install or args.list_:
+            parser.error(_retired_message(args.harness))
+        if args.only or args.skills or args.agents:
+            parser.error("retired harnesses support only full removal")
+    elif args.harness not in (None, *INSTALL_TARGETS, "all"):
+        parser.error(f"unknown harness: {args.harness!r}")
     if args.verify_after_install and (args.verify or args.uninstall or args.dry_run or args.list_):
         parser.error("--verify-after-install requires a real installation")
 
@@ -3489,11 +3318,7 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
                 f"(run --list for the available categories)"
             )
 
-    harnesses = (
-        ["opencode", "claude-code", "antigravity", "codex", "cursor", "command-code"]
-        if args.harness == "all"
-        else [args.harness]
-    )
+    harnesses = list(ACTIVE_HARNESSES) if args.harness == "all" else [args.harness]
     if args.codex_skill_profile and "codex" not in harnesses:
         parser.error("--codex-skill-profile applies only to codex or all")
     if args.antigravity_profile != "on-demand" and "antigravity" not in harnesses:

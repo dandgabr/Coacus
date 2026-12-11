@@ -200,9 +200,9 @@ class TestEvalRunnerHelpers(unittest.TestCase):
         self.assertTrue(status.startswith("NO_CLI"))
 
     def test_harness_without_live_cli_is_no_runner(self) -> None:
-        scenario = {"harness": "cursor", "prompt": "x", "checks": []}
+        scenario = {"harness": "claude-code", "prompt": "x", "checks": []}
         transcript, status = coacus_eval._run_harness(scenario, 5, CLIS)
-        self.assertEqual(status, "NO_RUNNER (cursor)")
+        self.assertEqual(status, "NO_RUNNER (claude-code)")
 
     def test_live_clis_read_from_harness_json(self) -> None:
         clis = coacus_eval._live_clis(Path(coacus_eval.ROOT))

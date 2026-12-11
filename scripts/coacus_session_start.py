@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """SessionStart bootstrap runner for Shape A harnesses (cross-platform, stdlib only).
 
-Emits the exact single-key native JSON payload:
-- hookSpecificOutput.additionalContext (for Claude Code, Codex, Command Code)
-- additional_context (for Cursor)
+Emits the exact single-key native JSON payload declared by the harness.
 """
 
 from __future__ import annotations

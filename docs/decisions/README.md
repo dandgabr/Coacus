@@ -4,6 +4,11 @@ Committed Architecture Decision Records (MADR 3.0), one per decision that binds
 the repository. The convention is normative in
 [`docs/standards/decision-records.md`](../standards/decision-records.md).
 
+Harness examples in these records describe the capabilities at the time of
+each decision. See the [lifecycle matrix](../reference/lifecycle-matrix.md)
+for current adapters and the [cleanup guide](../install.md#removing-older-cursor-and-command-code-installations)
+for retired adapters.
+
 | ADR | Title | Status |
 |---|---|---|
 | [0001](0001-guardrail-model-action-vs-event.md) | Guardrails are policies over actions (PAER), not events | accepted |

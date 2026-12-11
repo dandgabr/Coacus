@@ -239,8 +239,7 @@ symlink per skill in its own home (`--skills-mode link`, the default). A single
 physical copy is the source of truth, and a consumer that scans several skill homes
 at once — Orca's Skills page reads Claude, Codex, Agent Skills and OMP — shows each
 skill once instead of a duplicate. Pass `--skills-mode copy` to restore the previous
-per-harness copies. Harnesses that already scan `~/.agents/skills` directly (Codex,
-Cursor, Command Code) are unaffected.
+per-harness copies. Codex scans `~/.agents/skills` directly.
 
 At a harness's **real** install location the shared tree is left read-only
 (`--lock-skills`, the default; `--no-lock-skills` opts out), so a consumer's own
@@ -328,10 +327,9 @@ python3 scripts/coacus_install.py --list     # categories and skill names, then 
   are recorded in the manifest for ownership-aware uninstall; retained files
   still require review.
 
-Every harness installs agents: OpenCode and Cursor as
-`<config>/agent(s)/<name>.md`, Claude Code as `~/.claude/agents/<name>.md`,
-Antigravity as `<plugin>/agents/<name>/agent.md`, Codex as
-`~/.codex/agents/<name>.toml`.
+OpenCode writes agents to `<config>/agent/<name>.md`. Claude Code uses
+`~/.claude/agents/<name>.md`, Antigravity uses `<plugin>/agents/<name>/agent.md`,
+and Codex uses `~/.codex/agents/<name>.toml`.
 
 ## opencode
 
@@ -640,160 +638,36 @@ python3 scripts/coacus_session_start.py harnesses/codex/bootstrap/session-start.
 The last command must print `['additionalContext', 'hookEventName']`. No flat
 `additional_context` key may appear.
 
-## cursor
+## Removing older Cursor and Command Code installations
 
-**Goal:** a `sessionStart` hook injects the bootstrap, and Cursor discovers the
-Coacus skills from its scan roots.
-
-**How it works.** Cursor's hook framework runs `sessionStart` at the top of a
-session. The handler is fire-and-forget and prints the snake_case top-level key
-`additional_context` — **not** `additionalContext`, and **not** a nested
-`hookSpecificOutput`. The adapter renders
-`harnesses/cursor/bootstrap/session-start.json` and the matching `hooks.json`.
-
-**Vendor facts**
-
-- Hooks live at `<project>/.cursor/hooks.json` (project) or
-  `~/.cursor/hooks.json` (user) — **not** `hooks-cursor.json`. **[documented]**
-- The schema is version 1: top-level `version`, an event map, and each handler a
-  `{ "command": ... }` object with no matcher. **[documented]**
-- `sessionStart` is fire-and-forget and outputs the snake_case key
-  `additional_context`. **[documented]**
-- Plugins use `.cursor-plugin/plugin.json`, or a root `plugin.json` under the
-  agent-plugins standard. **[documented]**
-- Skills load from `.cursor/skills/`, `~/.cursor/skills/`, `.agents/skills/` and
-  `~/.agents/skills/`, plus the Claude and Codex compatibility locations.
-  **[documented]**
-- Subagents are markdown files with YAML frontmatter (`name`, `description`) and
-  the prompt as the body; user subagents live at `~/.cursor/agents/<name>.md`,
-  project subagents at `<project>/.cursor/agents/`. Cursor also reads
-  `~/.claude/agents/` and `~/.codex/agents/`. **[documented]**
-- The Coacus hook install completes and emits `additional_context` against a
-  temporary config directory. **[verified locally]**
-- The Coacus agent install writes `<config>/agents/<name>.md` and `--verify`
-  counts them. **[verified locally]**
-
-The legacy `hooks-cursor.json` filename is gone from the adapter. The render uses
-`.cursor/hooks.json` and emits `additional_context`.
-
-**Install**
+Coacus no longer installs or verifies these adapters. To preview the removal
+of a previously recorded install, run the command for the relevant harness.
 
 ```bash
-python3 scripts/coacus_install.py cursor
+python3 scripts/coacus_install.py cursor --uninstall --dry-run
+python3 scripts/coacus_install.py command-code --uninstall --dry-run
 ```
 
-The script installs skills to `$HOME/.agents/skills/` — a Cursor scan root — the
-agents to `~/.cursor/agents/<name>.md`, and the hook to `~/.cursor/hooks.json`
-with `__COACUS_ROOT__` substituted. The hook reads the generated JSON payload
-directly from this repository. An existing `~/.cursor/hooks.json` is
-merged, not overwritten; uninstall removes the Coacus entry only if the file
-passes safety checks, otherwise it preserves the entire file. For a
-project install, copy the same artifacts into `<project>/.cursor/` by hand.
+Review the paths, then rerun without `--dry-run`. If you are removing both
+integrations, finish one cleanup before starting the other so the shared
+skills retain an owner until the final cleanup. Pass `--config-dir` if the
+installation used a custom directory. The `all` target operates on current
+integrations.
 
-**Verify**
+Retired targets require a matching install manifest and support full removal
+only. The `--only`, `--skills`, and `--agents` filters apply to active targets.
 
-```bash
-python3 -c "import json; json.load(open('harnesses/cursor/bootstrap/hooks.json'))"
-python3 scripts/coacus_session_start.py harnesses/cursor/bootstrap/session-start.json | python3 -c "import json,sys; d=json.load(sys.stdin); print('additional_context' in d)"
-```
-
-The last command must print `True`. The hook must not emit
-`additionalContext` or `hookSpecificOutput`.
-
-## command-code
-
-**Goal:** a `SessionStart` hook injects the bootstrap, Command Code discovers the
-Coacus skills and agents natively, and framework MCP servers are registered.
-
-**How it works.** The Coacus adapter uses a native hook. Command Code runs a
-`SessionStart` hook that emits JSON and reads a single native key,
-`hookSpecificOutput.additionalContext` — the same key Claude Code and Codex use.
-The adapter renders `harnesses/command-code/bootstrap/session-start.json` and a
-`hooks.json` **fragment**. Command Code keeps its hooks in
-`~/.commandcode/settings.json` (key `hooks`), so unlike the other hook harnesses
-this adapter **merges** its `SessionStart` entry into `settings.json` rather than
-writing a standalone `hooks.json`.
-
-Command Code's orchestration model differs from OpenCode's in one structural
-way: a subagent cannot spawn subagents (the `agent` tool is removed from a
-subagent's toolset). The main agent is therefore the orchestrator; the Coacus
-`multi-agent-orchestrator` agent installs as a coordinator persona, not as a
-spawner. The concurrency governor is **advisory** here — hooks cannot intercept
-the `agent` tool — so the cap is documented in `~/.commandcode/AGENTS.md` and the
-ledger stays available through `python3 scripts/coacus_governor.py`. The main
-agent must follow [orchestration governance](standards/orchestration-governance.md)
-when dispatching; the coordinator persona does not bypass the tool restriction.
-Command Code also exposes an experimental in-process [mods API](https://commandcode.ai/docs/mods),
-but it skips a tool hook that throws. Its [permission rules](https://commandcode.ai/docs/permissions)
-also exempt the `agent` tool, so a mod alone does not establish a fail-closed
-governor. A local fake-model probe of Command Code 1.88.2 (resolved from
-[npm](https://www.npmjs.com/package/command-code/v/1.88.2) on 2026-10-31)
-confirmed this fallback for a synthetic `read_file` call. It did not test agent
-dispatch or the lifetime of a subagent. A separate local probe reserved
-governor slots before issuing one synthetic foreground `agent` call: a blocking
-mod prevented the call, while a throwing mod was skipped and the worker started
-and stopped. This observation does not establish background-worker lifetime or
-fail-closed behavior when a mod fails to load.
-
-**Vendor facts**
-
-- Skills load from `.commandcode/skills/` (project), `.agents/skills/` (project),
-  `~/.commandcode/skills/` (user), `~/.agents/skills/` (user, `[.agents]` badge)
-  and extra locations; `.commandcode/` wins on a name conflict. **[documented]**
-- Agents are markdown files at `~/.commandcode/agents/<name>.md` and
-  `<project>/.commandcode/agents/<name>.md`, with `name`, `description` and
-  `tools` frontmatter. An omitted `tools` grants **no** tools; `explore`, `plan`,
-  `review` and `general` are reserved and a custom file with one of those names
-  is ignored. **[documented]**
-- Hooks live under the `hooks` key in `settings.json` — `~/.commandcode/settings.json`
-  (user) or `.commandcode/settings.json` (project). There is no separate
-  `hooks.json`. **[documented]**
-- `SessionStart` is non-blocking, carries no tool, and a `matcher` on it makes
-  the hook **not fire**; it injects `hookSpecificOutput.additionalContext` into
-  the first turn. **[documented]**
-- The `agent` tool is always allowed and is **not** interceptable by a hook
-  (hooks cover only `shell`, `read`, `write`, `edit`), so the concurrency cap
-  cannot be enforced in-process. **[documented]**
-- MCP servers are stored per user at `~/.commandcode/mcp.json` (`mcpServers`,
-  transport `http`/`stdio`). **[documented]**
-- User memory is `~/.commandcode/AGENTS.md`, loaded into the system prompt on
-  every turn. **[documented]**
-- Headless runs use `cmd -p "<prompt>"`. **[documented]**
-
-**Install**
-
-```bash
-python3 scripts/coacus_install.py command-code
-```
-
-The script mirrors the skills to `~/.agents/skills/` (a Command Code user scan
-root, shared with Codex and Cursor), writes agents to
-`~/.commandcode/agents/<name>.md` with `tools: "*"`, uses the generated JSON
-payload in the repository, **merges** the `SessionStart` entry
-into `~/.commandcode/settings.json`, **merges** framework MCP servers into
-`~/.commandcode/mcp.json`, and writes the Coacus user rules to
-`~/.commandcode/AGENTS.md` — only when that file does not already exist, since it
-is your memory. An existing `settings.json` or `mcp.json` is merged, never
-overwritten. Uninstall removes Coacus entries only from files that pass safety
-checks; it preserves an entire modified config file. The `AGENTS.md` memory file
-is left in place on uninstall.
-
-**Verify** (structure only; Command Code's runtime behavior is not exercised in
-CI):
-
-```bash
-python3 -c "import json; json.load(open('harnesses/command-code/bootstrap/hooks.json'))"
-python3 scripts/coacus_session_start.py harnesses/command-code/bootstrap/session-start.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(sorted(d['hookSpecificOutput']))"
-```
-
-The last command must print `['additionalContext', 'hookEventName']`. No flat
-`additional_context` key may appear.
-
-Command Code reads user hooks from `~/.commandcode/settings.json` — a `PreToolUse`
-probe there fires, which confirms the file is loaded. Note that a `SessionStart`
-hook does **not** fire in headless print mode (`cmd -p`); the bootstrap lands in
-interactive `cmd` sessions. The harness declares no `live_cli`, so the behavior
-evals report it as `NO_RUNNER` rather than fail on the missing bootstrap.
+The uninstaller keeps local edits and files claimed by another Coacus install.
+It leaves unrecorded project hooks and Command Code's `AGENTS.md` alone. Review
+any paths listed under `skipped`. To identify old hooks automatically, run the
+command from the checkout path used at installation. Back up changed
+configuration before editing it.
+Remove only the Coacus entries that reference the old checkout. Cursor stores
+hooks in `.cursor/hooks.json` and Command Code uses the `hooks` key in
+`.commandcode/settings.json`. Both can contain Coacus entries in `mcp.json`.
+An old SessionStart hook can reference a bootstrap payload removed by this
+update. Revision `28bcb254699d` contains both adapters and their bootstrap files
+if you need to recover an older install.
 
 ## Reference
 
@@ -806,8 +680,6 @@ evals report it as `NO_RUNNER` rather than fail on the missing bootstrap.
 | **claude-desktop** | MCP configuration; installer alias for `claude-code` | `coacus-catalog` stdio MCP | Desktop MCP merged into `claude_desktop_config.json` when detected; alias also installs Claude Code artifacts | Desktop config paths and restart procedure **[documented]** in the [MCP local server guide](https://modelcontextprotocol.io/docs/develop/connect-local-servers); Coacus server activation **[unverified]** |
 | **antigravity** | C (plugin rule) | compact `rules/coacus.md` with `trigger: always_on`; local catalog MCP | CLI & App 2.0: plugin staged at `~/.gemini/config/plugins/coacus/` (catalog data + native agent selectors + MCP + hooks); IDE: MCP merged into `~/.gemini/antigravity/mcp_config.json` | plugin schema and MCP config **[documented]**; local `agy plugin validate` **[verified in tests]** |
 | **codex** | A (Python hook) | `SessionStart` → `hookSpecificOutput.additionalContext` | CLI & Desktop: skills at `~/.agents/skills/` + agents at `~/.codex/agents/<name>.toml`; hook at `~/.codex/hooks.json`; config at `~/.codex/config.toml` | skill roots + hook framework **[documented]**; install **[verified locally]** |
-| **cursor** | A (Python hook) | `sessionStart` → top-level `additional_context`; `coacus-catalog` stdio MCP | Desktop IDE & CLI: skills at `~/.agents/skills/` + agents at `~/.cursor/agents/<name>.md`; hook at `~/.cursor/hooks.json`; MCP merged into `~/.cursor/mcp.json` | hook schema + key **[documented]**; install **[verified locally]** |
-| **command-code** | A (Python hook) | `SessionStart` → `hookSpecificOutput.additionalContext`; `coacus-catalog` stdio MCP | Desktop/IDE & CLI: skills at `~/.agents/skills/` + agents at `~/.commandcode/agents/<name>.md`; hook merged into `~/.commandcode/settings.json`; framework MCP servers merged into `~/.commandcode/mcp.json`; rules at `~/.commandcode/AGENTS.md` | skill/agent/hook/MCP locations **[documented]**; install **[verified locally]** |
 
 ### Verifying
 
@@ -820,16 +692,10 @@ evals report it as `NO_RUNNER` rather than fail on the missing bootstrap.
 | Claude Code payload parses | `python3 -m json.tool harnesses/claude-code/bootstrap/session-start.json` |
 | Codex hook parses | `python3 -c "import json; json.load(open('harnesses/codex/bootstrap/hooks.json'))"` |
 | Codex payload parses | `python3 -m json.tool harnesses/codex/bootstrap/session-start.json` |
-| Cursor hook parses | `python3 -c "import json; json.load(open('harnesses/cursor/bootstrap/hooks.json'))"` |
-| Cursor emits `additional_context` | `python3 scripts/coacus_session_start.py harnesses/cursor/bootstrap/session-start.json \| python3 -c "import json,sys; print('additional_context' in json.load(sys.stdin))"` |
-| Command Code hook parses | `python3 -c "import json; json.load(open('harnesses/command-code/bootstrap/hooks.json'))"` |
-| Command Code payload parses | `python3 -m json.tool harnesses/command-code/bootstrap/session-start.json` |
-| Command Code emit key | `python3 scripts/coacus_session_start.py harnesses/command-code/bootstrap/session-start.json \| python3 -c "import json,sys; print(sorted(json.load(sys.stdin)['hookSpecificOutput']))"` |
 
 The live test for any harness is behavioral: a fresh session with the bootstrap
 must produce a string that exists only in `using-coacus` — the red-flag thought
 `"This is just a small change."` A session without the bootstrap must not produce
 it. Live acceptance has been run on OpenCode, Codex (`codex exec`) and
 Antigravity (`agy --print`) via `python3 scripts/coacus_eval.py run
---harness <name>`; Claude Code and Cursor remain structure-verified only,
-because their binaries were not available locally.
+--harness <name>`; Claude Code was verified structurally because the binary was unavailable.

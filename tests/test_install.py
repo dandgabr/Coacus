@@ -42,32 +42,20 @@ def make_repo(tmp: Path) -> Path:
     (root / "scripts").mkdir()
     for name in ("coacus_session_start.py", "coacus_governor_hook.py"):
         (root / "scripts" / name).write_text("", encoding="utf-8")
-    for harness in ("claude-code", "codex", "cursor", "command-code"):
+    for harness in ("claude-code", "codex"):
         base = root / f"harnesses/{harness}/bootstrap"
         base.mkdir(parents=True)
         (base / "session-start.json").write_text('{"hookSpecificOutput": {}}\n', encoding="utf-8")
-        if harness == "cursor":
-            fragment = {
-                "version": 1,
-                "hooks": {
-                    "sessionStart": [
-                        {
-                            "command": "__COACUS_PYTHON__ __COACUS_ROOT__/scripts/coacus_session_start.py __COACUS_ROOT__/harnesses/cursor/bootstrap/session-start.json"
-                        }
-                    ]
-                },
+        fragment = {
+            "hooks": {
+                "SessionStart": [
+                    {
+                        "command": "__COACUS_PYTHON__ __COACUS_ROOT__/scripts/coacus_session_start.py __COACUS_ROOT__/harnesses/"
+                        f"{harness}/bootstrap/session-start.json"
+                    }
+                ]
             }
-        else:
-            fragment = {
-                "hooks": {
-                    "SessionStart": [
-                        {
-                            "command": "__COACUS_PYTHON__ __COACUS_ROOT__/scripts/coacus_session_start.py __COACUS_ROOT__/harnesses/"
-                            f"{harness}/bootstrap/session-start.json"
-                        }
-                    ]
-                }
-            }
+        }
         (base / "hooks.json").write_text(json.dumps(fragment), encoding="utf-8")
     (root / "harnesses/codex/skills-profile.json").write_text(
         json.dumps({"visible": ["using-coacus"]}), encoding="utf-8"
@@ -102,11 +90,6 @@ def make_repo(tmp: Path) -> Path:
             }
         ),
         encoding="utf-8",
-    )
-    # Command Code carries its user rules as a static AGENTS.md beside the
-    # harness, and its MCP declaration comes from the generated dist manifest.
-    (root / "harnesses/command-code/AGENTS.md").write_text(
-        "# rules\n\nroot=__COACUS_ROOT__\n", encoding="utf-8"
     )
     mcp = root / "knowledge/mcps/mock-mcp/dist"
     mcp.mkdir(parents=True)
@@ -165,7 +148,7 @@ class TestInstaller(unittest.TestCase):
     def test_agent_renderers_reference_contextual_skills_on_demand(self) -> None:
         agent = add_agent(self.root, "knowledge/agents/roles/example-agent")
         (agent / coacus_install.AGENT_SOURCE_NAME).write_text("---\nname: example-agent\ndescription: example\nskills:\n  - methodology/workflows/using-coacus/SKILL.md\n---\n\n# Role\n", encoding="utf-8")
-        for harness in ("opencode", "claude-code", "cursor", "codex", "command-code", "antigravity"):
+        for harness in ("opencode", "claude-code", "codex", "antigravity"):
             with self.subTest(harness=harness):
                 rendered = coacus_install.plan(harness, self.root, self.tmp / harness,
                                                antigravity_profile="full")
@@ -180,7 +163,7 @@ class TestInstaller(unittest.TestCase):
         (agent / coacus_install.AGENT_SOURCE_NAME).write_text(
             "---\nname: example-agent\ndescription: example\nskills:\n  - methodology/workflows/using-coacus/SKILL.md\n---\n\n# Role\n", encoding="utf-8")
         for filters in ({"skills": ["no-match"]}, {"skills": ["using-coacus"]}, {"only": ["roles"]}):
-            for harness in ("opencode", "claude-code", "cursor", "codex", "command-code"):
+            for harness in ("opencode", "claude-code", "codex"):
                 with self.subTest(harness=harness, filters=filters):
                     files = coacus_install.plan(harness, self.root, self.tmp / harness, **filters)
                     texts = [c for p, c in files if "example-agent" in str(p) and isinstance(c, str)]
@@ -448,11 +431,11 @@ class TestInstaller(unittest.TestCase):
         manifest.write_text(json.dumps(data), encoding="utf-8")
         target = self.config / "skills/using-coacus/SKILL.md"
         target.write_text("original edit", encoding="utf-8")
-        provision = coacus_install._provision_rules
+        prune = coacus_install._prune_empty_dirs
         def edit_before_manifest(*args):
             target.write_text("newer edit", encoding="utf-8")
-            return provision(*args)
-        with patch.object(coacus_install, "_provision_rules", side_effect=edit_before_manifest):
+            return prune(*args)
+        with patch.object(coacus_install, "_prune_empty_dirs", side_effect=edit_before_manifest):
             coacus_install.install("opencode", self.root, self.config, False, legacy_backup_dir=self.tmp / "backup")
         result = coacus_install.install("opencode", self.root, self.config, False)
         self.assertIn(target, [Path(path) for path in result["conflicts"]])
@@ -546,7 +529,7 @@ class TestInstaller(unittest.TestCase):
         self.assertTrue((backup / "0.current").is_symlink())
 
     def test_legacy_backup_upgrade_for_each_harness(self) -> None:
-        for harness in ("opencode", "claude-code", "claude-desktop", "antigravity", "codex", "cursor", "command-code"):
+        for harness in ("opencode", "claude-code", "claude-desktop", "antigravity", "codex"):
             with self.subTest(harness=harness), tempfile.TemporaryDirectory() as tmp:
                 home = Path(tmp)
                 root = make_repo(home)
@@ -679,17 +662,6 @@ class TestInstaller(unittest.TestCase):
         self.assertIn(path.as_posix(), dry["skipped"])
         self.assertIn(path.as_posix(), real["skipped"])
         self.assertEqual(json.loads(path.read_text())["hooks"]["SessionStart"][0]["custom"], "user edit")
-
-    def test_uninstall_preserves_modified_mcp_entry(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        path = self.config / "mcp.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        data["mcpServers"]["mock-mcp"]["url"] = "https://user.example/"
-        path.write_text(json.dumps(data), encoding="utf-8")
-        result = coacus_install.uninstall("command-code", self.root, self.config)
-        self.assertEqual(json.loads(path.read_text())["mcpServers"]["mock-mcp"]["url"], "https://user.example/")
-        self.assertIn(path.as_posix(), result["skipped"])
-        self.assertTrue((self.config / coacus_install.MANIFEST_NAME).exists())
 
     def test_uninstall_retains_modified_codex_profile_and_manifest(self) -> None:
         add_skill(self.root, "knowledge/skills/languages/extra-skill")
@@ -1113,28 +1085,6 @@ class TestInstaller(unittest.TestCase):
             (self.config / "skills/using-coacus/SKILL.md").exists()
         )
 
-    def test_uninstall_preserves_files_another_harness_claims(self) -> None:
-        # Codex and Cursor share <home>/.agents/skills; uninstalling one must
-        # not delete files the other still needs.
-        root = make_repo(self.tmp / "shared")
-        home = self.tmp / "home2"
-        for harness in ("codex", "cursor"):
-            base = root / f"harnesses/{harness}/bootstrap"
-            base.mkdir(parents=True, exist_ok=True)
-            (base / "session-start.json").write_text('{"hookSpecificOutput": {}}\n', encoding="utf-8")
-            command = f"__COACUS_PYTHON__ __COACUS_ROOT__/scripts/coacus_session_start.py __COACUS_ROOT__/harnesses/{harness}/bootstrap/session-start.json"
-            event = "sessionStart" if harness == "cursor" else "SessionStart"
-            (base / "hooks.json").write_text(
-                json.dumps({"hooks": {event: [{"command": command}]}}), encoding="utf-8"
-            )
-        coacus_install.install("codex", root, home / ".codex", dry_run=False)
-        coacus_install.install("cursor", root, home / ".cursor", dry_run=False)
-        coacus_install.uninstall("codex", root, home / ".codex")
-        self.assertTrue(
-            (home / ".agents/skills/using-coacus/SKILL.md").is_file()
-        )
-        self.assertTrue(coacus_install.verify("cursor", root, home / ".cursor")["ok"])
-
     def test_agent_name_traversal_is_refused(self) -> None:
         evil = self.root / "knowledge/agents/roles/evil"
         evil.mkdir(parents=True)
@@ -1474,33 +1424,32 @@ class TestVerify(unittest.TestCase):
         manifest_path.write_text(json.dumps(manifest))
         self.assertIn("base interpreter", coacus_install.verify("opencode", self.root, self.config).get("error", ""))
 
-    def test_verify_managed_mcp_entries_across_harnesses(self) -> None:
+    def test_verify_managed_mcp_entries_in_ide_config(self) -> None:
         for name in ("coacus-catalog", "second"):
             path = self.root / "knowledge/mcps" / name / "dist/mcp.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps({"name": name, "transport": "stdio", "command": "example"}))
-        for harness, filename in (("cursor", "mcp.json"), ("command-code", coacus_install.COMMAND_CODE_MCP_FILE)):
-            with self.subTest(harness=harness):
-                config = self.tmp / harness
-                coacus_install.install(harness, self.root, config, dry_run=False)
-                path = config / filename
-                data = json.loads(path.read_text())
-                data["mcpServers"]["unmanaged"] = {"command": "custom"}
-                data["custom"] = True
-                path.write_text(json.dumps(data))
-                self.assertTrue(coacus_install.verify(harness, self.root, config)["ok"])
-                original = json.loads(path.read_text())
-                for mutation in ("command", "args", "enabled", "extra", "missing"):
-                    data = json.loads(json.dumps(original))
-                    server = data["mcpServers"]["coacus-catalog"]
-                    if mutation == "missing":
-                        del data["mcpServers"]["coacus-catalog"]
-                    else:
-                        server[mutation] = "tampered"
-                    path.write_text(json.dumps(data))
-                    report = coacus_install.verify(harness, self.root, config)
-                    self.assertIn(path.as_posix(), report["drifted"], mutation)
-                self.assertEqual(json.loads(path.read_text())["mcpServers"]["unmanaged"], {"command": "custom"})
+        config = self.tmp / "antigravity"
+        path = config / "antigravity/mcp_config.json"
+        path.parent.mkdir(parents=True)
+        coacus_install.install("antigravity", self.root, config, dry_run=False)
+        data = json.loads(path.read_text())
+        data["mcpServers"]["unmanaged"] = {"command": "custom"}
+        data["custom"] = True
+        path.write_text(json.dumps(data))
+        self.assertTrue(coacus_install.verify("antigravity", self.root, config)["ok"])
+        original = json.loads(path.read_text())
+        for mutation in ("command", "args", "enabled", "extra", "missing"):
+            data = json.loads(json.dumps(original))
+            server = data["mcpServers"]["coacus-catalog"]
+            if mutation == "missing":
+                del data["mcpServers"]["coacus-catalog"]
+            else:
+                server[mutation] = "tampered"
+            path.write_text(json.dumps(data))
+            report = coacus_install.verify("antigravity", self.root, config)
+            self.assertIn(path.as_posix(), report["drifted"], mutation)
+        self.assertEqual(json.loads(path.read_text())["mcpServers"]["unmanaged"], {"command": "custom"})
 
     def test_verify_legacy_manifest_uses_current_interpreter(self) -> None:
         coacus_install.install("opencode", self.root, self.config, dry_run=False)
@@ -1724,7 +1673,7 @@ class TestAgentFiltering(unittest.TestCase):
         self.assertEqual(manifest["agents"], ["pentester-*"])
 
     def test_all_harnesses_install_agents(self) -> None:
-        for harness in ("opencode", "claude-code", "antigravity", "codex", "cursor", "command-code"):
+        for harness in ("opencode", "claude-code", "antigravity", "codex"):
             config = self.tmp / f"cfg-{harness}"
             coacus_install.install(harness, self.root, config, dry_run=False)
             found = [
@@ -1738,112 +1687,6 @@ class TestAgentFiltering(unittest.TestCase):
             ]
             self.assertTrue(found, f"{harness} installed no agent files")
 
-
-class TestCommandCode(unittest.TestCase):
-    """Command Code installs agents + hooks (settings.json) + MCP + user rules."""
-
-    def setUp(self) -> None:
-        self._tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self._tmp.cleanup)
-        self.tmp = Path(self._tmp.name)
-        env = patch.dict(os.environ, {"APPDATA": str(self.tmp / "appdata"), "LOCALAPPDATA": str(self.tmp / "localappdata")})
-        env.start()
-        self.addCleanup(env.stop)
-        self.root = make_repo(self.tmp)
-        self.config = self.tmp / "home/.commandcode"
-        add_agent(self.root, "knowledge/agents/core-orchestration/general")
-        add_agent(self.root, "knowledge/agents/cybersecurity/pentester-agent")
-
-    def test_installs_agents_skills_settings_hook_and_mcp(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        # Skills mirror to the shared ~/.agents/skills tree (config_dir.parent).
-        self.assertTrue(
-            (self.config.parent / ".agents/skills/using-coacus/SKILL.md").is_file()
-        )
-        agent = (self.config / "agents/pentester-agent.md").read_text(encoding="utf-8")
-        self.assertIn('tools: "*"', agent)
-        # Hooks live in settings.json; there is no separate hooks.json.
-        self.assertFalse((self.config / "hooks.json").exists())
-        settings = json.loads((self.config / "settings.json").read_text(encoding="utf-8"))
-        marker = coacus_install._hook_owner_marker(self.root, "command-code")
-        self.assertTrue(
-            any(coacus_install._entry_owned(e, coacus_install._hook_owner_markers(self.root, "command-code")) for e in settings["hooks"]["SessionStart"])
-        )
-        self.assertNotIn("__COACUS_ROOT__", json.dumps(settings))
-        self.assertTrue(any(coacus_install._entry_owned(e, coacus_install._hook_owner_markers(self.root, "command-code")) for e in json.loads((self.config / "settings.json").read_text())["hooks"]["SessionStart"]))
-        mcp = json.loads((self.config / "mcp.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp["mcpServers"]["mock-mcp"]["url"], "https://mcp.example.com/mcp")
-
-    def test_reserved_agent_name_is_skipped(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        self.assertFalse((self.config / "agents/general.md").exists())
-        self.assertTrue((self.config / "agents/pentester-agent.md").is_file())
-
-    def test_merges_settings_and_mcp_then_strips_on_uninstall(self) -> None:
-        self.config.mkdir(parents=True)
-        (self.config / "settings.json").write_text(
-            json.dumps(
-                {"permissions": {"deny": ["Read(.env*)"]}, "hooks": {"Stop": [{"x": 1}]}}
-            ),
-            encoding="utf-8",
-        )
-        (self.config / "mcp.json").write_text(
-            json.dumps({"mcpServers": {"other": {"transport": "stdio", "command": "foo"}}}),
-            encoding="utf-8",
-        )
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        settings = json.loads((self.config / "settings.json").read_text(encoding="utf-8"))
-        self.assertEqual(settings["permissions"], {"deny": ["Read(.env*)"]})
-        self.assertIn("Stop", settings["hooks"])
-        mcp = json.loads((self.config / "mcp.json").read_text(encoding="utf-8"))
-        self.assertIn("mock-mcp", mcp["mcpServers"])
-        self.assertIn("other", mcp["mcpServers"])
-
-        coacus_install.uninstall("command-code", self.root, self.config)
-        settings = json.loads((self.config / "settings.json").read_text(encoding="utf-8"))
-        self.assertEqual(settings["permissions"], {"deny": ["Read(.env*)"]})
-        self.assertNotIn("SessionStart", settings.get("hooks", {}))
-        mcp = json.loads((self.config / "mcp.json").read_text(encoding="utf-8"))
-        self.assertNotIn("mock-mcp", mcp["mcpServers"])
-        self.assertIn("other", mcp["mcpServers"])
-
-    def test_rules_written_only_when_absent(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        rules = self.config / "AGENTS.md"
-        self.assertTrue(rules.is_file())
-        self.assertIn(self.root.as_posix(), rules.read_text(encoding="utf-8"))
-        # A pre-existing memory file is never overwritten.
-        rules.write_text("user memory\n", encoding="utf-8")
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        self.assertEqual(rules.read_text(encoding="utf-8"), "user memory\n")
-
-    def test_verify_ok_after_install(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        report = coacus_install.verify("command-code", self.root, self.config)
-        self.assertTrue(report["ok"], report)
-
-    def test_verify_tolerates_keys_added_to_merged_files(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        # The harness (or the user) may add keys to the merged user files later.
-        settings = json.loads((self.config / "settings.json").read_text(encoding="utf-8"))
-        settings["permissions"] = {"allow": ["Shell(git status:*)"]}
-        (self.config / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
-        mcp = json.loads((self.config / "mcp.json").read_text(encoding="utf-8"))
-        mcp["mcpServers"]["other"] = {"transport": "stdio", "command": "foo"}
-        (self.config / "mcp.json").write_text(json.dumps(mcp), encoding="utf-8")
-        report = coacus_install.verify("command-code", self.root, self.config)
-        self.assertTrue(report["ok"], report)
-
-    def test_verify_detects_removed_hook_entry(self) -> None:
-        coacus_install.install("command-code", self.root, self.config, dry_run=False)
-        (self.config / "settings.json").write_text(
-            json.dumps({"permissions": {}}), encoding="utf-8"
-        )
-        report = coacus_install.verify("command-code", self.root, self.config)
-        self.assertFalse(report["ok"])
-        self.assertIn(
-            (self.config / "settings.json").as_posix(), report["drifted"]
-        )
 
 
 class TestAgentDescriptionQuoting(unittest.TestCase):
@@ -1874,10 +1717,6 @@ class TestAgentDescriptionQuoting(unittest.TestCase):
             raw for raw in rendered.splitlines() if raw.startswith("description: ")
         )
         return json.loads(line[len("description: ") :])
-
-    def test_command_code_quotes_description(self) -> None:
-        rendered = coacus_install._render_agent_command_code(self.source)
-        self.assertEqual(self._description(rendered), self.DESCRIPTION)
 
     def test_named_quotes_description(self) -> None:
         rendered = coacus_install._render_agent_named(self.source)
@@ -1980,8 +1819,8 @@ class TestHarnessDetection(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=True):
             with mock.patch("shutil.which", return_value=None):
                 self.assertFalse(coacus_install.harness_present("claude-code", home=self.tmp))
-            with mock.patch("shutil.which", return_value="/usr/bin/cursor"):
-                self.assertTrue(coacus_install.harness_present("cursor"))
+            with mock.patch("shutil.which", return_value="/usr/bin/claude"):
+                self.assertTrue(coacus_install.harness_present("claude-code"))
 
     def test_unknown_harness_is_not_blocked(self) -> None:
         self.assertTrue(coacus_install.harness_present("no-such-harness"))
@@ -2071,12 +1910,6 @@ class TestDesktopHarnessSupport(unittest.TestCase):
         self.home = self.tmp / "userhome"
         self.home.mkdir()
 
-    def test_command_code_does_not_false_positive_on_cmd(self) -> None:
-        from unittest import mock
-        with mock.patch.dict(os.environ, {}, clear=True):
-            with mock.patch("shutil.which", side_effect=lambda b: "C:\\Windows\\System32\\cmd.exe" if b == "cmd" else None):
-                self.assertFalse(coacus_install.harness_present("command-code", home=self.home))
-
     def test_detect_desktop_windows(self) -> None:
         from unittest import mock
         appdata = self.home / "AppData" / "Roaming"
@@ -2094,8 +1927,6 @@ class TestDesktopHarnessSupport(unittest.TestCase):
             self.assertFalse(coacus_install.harness_present("claude-code", home=self.home))
             self.assertFalse(coacus_install.harness_present("codex", home=self.home))
             self.assertFalse(coacus_install.harness_present("opencode", home=self.home))
-            self.assertFalse(coacus_install.harness_present("command-code", home=self.home))
-            self.assertFalse(coacus_install.harness_present("cursor", home=self.home))
 
             # Simulate Antigravity Desktop
             exe = localappdata / "Programs" / "Antigravity" / "Antigravity.exe"
@@ -2120,17 +1951,6 @@ class TestDesktopHarnessSupport(unittest.TestCase):
             opencode_dir.mkdir(parents=True)
             self.assertTrue(coacus_install.harness_present("opencode", home=self.home))
 
-            # Simulate Command Code Desktop
-            cmd_exe = localappdata / "Programs" / "CommandCode" / "CommandCode.exe"
-            cmd_exe.parent.mkdir(parents=True)
-            cmd_exe.write_text("dummy", encoding="utf-8")
-            self.assertTrue(coacus_install.harness_present("command-code", home=self.home))
-
-            # Simulate Cursor Desktop
-            cursor_exe = localappdata / "Programs" / "cursor" / "Cursor.exe"
-            cursor_exe.parent.mkdir(parents=True)
-            cursor_exe.write_text("dummy", encoding="utf-8")
-            self.assertTrue(coacus_install.harness_present("cursor", home=self.home))
 
     def test_claude_desktop_alias_and_config_provisioning(self) -> None:
         from unittest import mock
@@ -2188,25 +2008,3 @@ class TestDesktopHarnessSupport(unittest.TestCase):
             data_after = json.loads(ide_mcp.read_text(encoding="utf-8"))
             self.assertNotIn("coacus-catalog", data_after.get("mcpServers", {}))
             self.assertIn("existing-ide", data_after["mcpServers"])
-
-    def test_cursor_mcp_provisioning(self) -> None:
-        from unittest import mock
-        cursor_dir = self.home / ".cursor"
-        cursor_dir.mkdir(parents=True)
-        cursor_mcp = cursor_dir / "mcp.json"
-        cursor_mcp.write_text(json.dumps({"mcpServers": {"user-server": {"command": "go"}}}), encoding="utf-8")
-
-        with mock.patch.object(coacus_install, "_home", return_value=self.home):
-            coacus_install.install("cursor", self.root, cursor_dir, dry_run=False, force=True)
-            self.assertTrue(cursor_mcp.is_file())
-            data = json.loads(cursor_mcp.read_text(encoding="utf-8"))
-            self.assertIn("coacus-catalog", data["mcpServers"])
-            self.assertIn("user-server", data["mcpServers"])
-
-            ver = coacus_install.verify("cursor", self.root, cursor_dir)
-            self.assertTrue(ver["ok"])
-
-            coacus_install.uninstall("cursor", self.root, cursor_dir, dry_run=False)
-            data_after = json.loads(cursor_mcp.read_text(encoding="utf-8"))
-            self.assertNotIn("coacus-catalog", data_after.get("mcpServers", {}))
-            self.assertIn("user-server", data_after["mcpServers"])

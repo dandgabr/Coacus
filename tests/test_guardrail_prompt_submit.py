@@ -96,7 +96,7 @@ class TestPromptDecision(GuardCase):
 
     def test_only_claude_code_and_codex_render_a_block(self) -> None:
         self.put(document(prompt_policy()))
-        for harness in ("cursor", "opencode", "antigravity", "command-code"):
+        for harness in ("opencode", "antigravity"):
             with self.subTest(harness=harness):
                 self.assertIn(self._run({"prompt": NEEDLE}, harness), ({}, {"decision": "allow"}))
 
@@ -229,11 +229,8 @@ class TestInstall(GuardCase):
 
     def test_a_harness_with_no_native_name_gets_no_extra_hook(self) -> None:
         self.put(document(prompt_policy()))
-        for harness in ("cursor", "antigravity"):
-            with self.subTest(harness=harness):
-                _, fragment = coacus_install._guardrail_artifacts(REPO, harness, self.base / "cfg")
-                text = json.dumps(fragment)
-                self.assertNotIn("prompt.submit", text)
+        _, fragment = coacus_install._guardrail_artifacts(REPO, "antigravity", self.base / "cfg")
+        self.assertNotIn("prompt.submit", json.dumps(fragment))
 
     def test_codex_gets_the_prompt_hook_under_its_own_event_name(self) -> None:
         self.put(document(prompt_policy()))
