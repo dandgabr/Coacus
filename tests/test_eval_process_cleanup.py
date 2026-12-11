@@ -1,4 +1,5 @@
-import os
+import io
+import subprocess
 import sys
 import tempfile
 import time
@@ -9,180 +10,56 @@ from unittest import mock
 from scripts import coacus_eval
 
 
+def descendant_probe(directory: str, *, redirected=False, parent_output=''):
+    """Return a parent command and an assertion for its live, synchronized child."""
+    ready, release, survived = (Path(directory) / name for name in ('ready', 'release', 'survived'))
+    child = f"""\
+import time
+from pathlib import Path
+Path({str(ready)!r}).touch()
+release = Path({str(release)!r})
+deadline = time.monotonic() + 10
+while not release.exists() and time.monotonic() < deadline:
+    time.sleep(.01)
+if release.exists():
+    Path({str(survived)!r}).touch()
+"""
+    channels = ', stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL' if redirected else ''
+    parent = f"""\
+import subprocess
+import sys
+import time
+from pathlib import Path
+subprocess.Popen([sys.executable, '-c', {child!r}]{channels})
+deadline = time.monotonic() + 5
+while not Path({str(ready)!r}).exists() and time.monotonic() < deadline:
+    time.sleep(.01)
+{parent_output}
+"""
+
+    def assert_stopped(test):
+        release.touch()
+        test.assertTrue(ready.is_file(), 'Child did not reach its readiness marker')
+        deadline = time.monotonic() + 1
+        while not survived.exists() and time.monotonic() < deadline:
+            time.sleep(.01)
+        test.assertFalse(survived.exists(), 'Descendant kept running after cleanup')
+
+    return [sys.executable, '-c', parent], assert_stopped
+
+
 class ProcessCleanupTests(unittest.TestCase):
-    def test_npm_opencode_shim_does_not_substitute_adjacent_executable(self):
-        with tempfile.TemporaryDirectory(prefix='shim space ') as directory:
-            shim = Path(directory) / 'opencode.cmd'
-            shim.touch()
-            native = Path(directory) / 'node_modules' / '@opencode' / 'cli' / 'bin' / 'opencode.exe'
-            native.parent.mkdir(parents=True)
-            native.touch()
-            windows_os = mock.Mock(wraps=os)
-            windows_os.name = 'nt'
-            prompt = '"quoted" & echo INJECTED\n%PATH% ! ^'
-            with mock.patch.object(coacus_eval, 'os', windows_os), \
-                 mock.patch.object(coacus_eval.shutil, 'which', return_value=str(shim)), \
-                 mock.patch.object(coacus_eval, '_bounded_run', return_value=('ok', '', 0, None)) as run:
-                self.assertEqual(coacus_eval._run_harness(
-                    {'harness': 'opencode', 'prompt': prompt}, 5,
-                    {'opencode': ['opencode', 'run']}), ('', 'UNSAFE_CLI_ARGUMENT'))
-            run.assert_not_called()
-
-    def test_explicit_native_executable_receives_arbitrary_prompt(self):
-        windows_os = mock.Mock(wraps=os)
-        windows_os.name = 'nt'
-        prompt = '"quoted" & echo INJECTED\n%PATH% ! ^'
-        native = r'C:\trusted path\opencode.exe'
-        with mock.patch.object(coacus_eval, 'os', windows_os), \
-             mock.patch.object(coacus_eval.shutil, 'which', return_value=native), \
-             mock.patch.object(coacus_eval, '_bounded_run', return_value=('ok', '', 0, None)) as run:
-            self.assertEqual(coacus_eval._run_harness(
-                {'harness': 'opencode', 'prompt': prompt}, 5,
-                {'opencode': [native, 'run']}), ('ok', 'OK'))
-        self.assertEqual(run.call_args.args[0], [native, 'run', prompt])
-
-    def test_native_override_requires_absolute_executable_path(self):
-        windows_os = mock.Mock(wraps=os)
-        windows_os.name = 'nt'
-        with tempfile.TemporaryDirectory() as directory, mock.patch.object(coacus_eval, 'os', windows_os):
-            with mock.patch.dict(os.environ, {'COACUS_EVAL_OPENCODE_EXE': r'C:\trusted path\opencode.exe'}):
-                self.assertEqual(coacus_eval._live_clis(Path(directory))['opencode'],
-                                 [r'C:\trusted path\opencode.exe', 'run'])
-            for value in ('opencode.exe', r'C:\temp\runner.cmd'):
-                with mock.patch.dict(os.environ, {'COACUS_EVAL_OPENCODE_EXE': value}):
-                    with self.assertRaises(ValueError):
-                        coacus_eval._live_clis(Path(directory))
-
-
-
-
-    def test_windows_setup_failure_closes_job_when_process_cleanup_raises(self):
-        for failing_method in ('kill', 'wait'):
-            with self.subTest(failing_method=failing_method):
-                kernel = mock.Mock()
-                kernel.AssignProcessToJobObject.side_effect = OSError('setup failed')
-                proc = mock.Mock()
-                proc._handle = 123
-                getattr(proc, failing_method).side_effect = OSError('cleanup failed')
-                windows_os = mock.Mock(wraps=os, name='windows_os')
-                windows_os.name = 'nt'
-                with mock.patch.object(coacus_eval, 'os', windows_os), \
-                     mock.patch.object(coacus_eval, '_windows_job', return_value=(kernel, 42)), \
-                     mock.patch.object(coacus_eval.subprocess, 'Popen', return_value=proc):
-                    with self.assertRaises((OSError, RuntimeError)):
-                        coacus_eval._bounded_run(['runner'], 5)
-                kernel.CloseHandle.assert_called_once_with(42)
-
-    def test_assignment_failure_retries_termination_and_reaps(self):
-        kernel = mock.Mock()
-        kernel.AssignProcessToJobObject.side_effect = OSError('assignment failed')
-        kernel.TerminateProcess.return_value = 1
-        proc = mock.Mock()
-        proc._handle = 123
-        proc.kill.side_effect = OSError('kill failed')
-        windows_os = mock.Mock(wraps=os)
-        windows_os.name = 'nt'
-        with mock.patch.object(coacus_eval, 'os', windows_os), \
-             mock.patch.object(coacus_eval, '_windows_job', return_value=(kernel, 42)), \
-             mock.patch.object(coacus_eval.subprocess, 'Popen', return_value=proc):
-            with self.assertRaisesRegex(OSError, 'assignment failed'):
-                coacus_eval._bounded_run(['runner'], 5)
-        kernel.TerminateProcess.assert_called_once_with(123, 1)
-        proc.wait.assert_called_once_with(timeout=5)
-
-    def test_assignment_failure_reports_unterminated_process(self):
-        kernel = mock.Mock()
-        kernel.AssignProcessToJobObject.side_effect = OSError('assignment failed')
-        kernel.TerminateProcess.return_value = 0
-        proc = mock.Mock()
-        proc._handle = 123
-        proc.pid = 456
-        proc.kill.side_effect = OSError('kill failed')
-        proc.poll.return_value = None
-        windows_os = mock.Mock(wraps=os)
-        windows_os.name = 'nt'
-        with mock.patch.object(coacus_eval, 'os', windows_os), \
-             mock.patch.object(coacus_eval, '_windows_job', return_value=(kernel, 42)), \
-             mock.patch.object(coacus_eval.subprocess, 'Popen', return_value=proc):
-            with self.assertRaisesRegex(RuntimeError, 'process 456; it may still be running'):
-                coacus_eval._bounded_run(['runner'], 5)
-        kernel.CloseHandle.assert_called_once_with(42)
-
-    def test_windows_job_wait_checks_active_processes_and_reports_failures(self):
-        import ctypes
-
-        kernel = mock.Mock()
-        counts = iter([2, 1, 0])
-
-        def query(job, kind, info, size, returned):
-            ctypes.cast(info, ctypes.POINTER(coacus_eval._JobAccounting)).contents.ActiveProcesses = next(counts)
-            return 1
-
-        kernel.QueryInformationJobObject.side_effect = query
-        coacus_eval._wait_windows_job_empty(kernel, 42, 1)
-        self.assertEqual(kernel.QueryInformationJobObject.call_count, 3)
-        kernel.QueryInformationJobObject.side_effect = None
-        kernel.QueryInformationJobObject.return_value = 0
-        with self.assertRaisesRegex(RuntimeError, 'QueryInformationJobObject'):
-            coacus_eval._wait_windows_job_empty(kernel, 42, 1)
-        kernel.QueryInformationJobObject.side_effect = lambda *args: (
-            setattr(ctypes.cast(args[2], ctypes.POINTER(coacus_eval._JobAccounting)).contents,
-                    'ActiveProcesses', 1) or 1)
-        with self.assertRaisesRegex(RuntimeError, 'job.*active'):
-            coacus_eval._wait_windows_job_empty(kernel, 42, 0)
-
-    def test_windows_cleanup_failures_are_reported_and_wait_is_bounded(self):
-        import ctypes
-        import io
-        import subprocess
-
-        for failure in ('terminate', 'close', 'wait', 'job_wait'):
-            with self.subTest(failure=failure):
-                kernel = mock.Mock()
-                kernel.AssignProcessToJobObject.return_value = 1
-                kernel.TerminateJobObject.return_value = failure != 'terminate'
-                kernel.CloseHandle.return_value = failure != 'close'
-                proc = mock.Mock(_handle=123, pid=456, stdin=None,
-                                 stdout=io.BytesIO(), stderr=io.BytesIO(), returncode=0)
-                proc.poll.return_value = 0
-                if failure == 'wait':
-                    proc.wait.side_effect = subprocess.TimeoutExpired('runner', 5)
-                windows_os = mock.Mock(wraps=os)
-                windows_os.name = 'nt'
-                ntdll = mock.Mock()
-                ntdll.NtResumeProcess.return_value = 0
-                with mock.patch.object(coacus_eval, 'os', windows_os), \
-                     mock.patch.object(coacus_eval, '_windows_job', return_value=(kernel, 42)), \
-                     mock.patch.object(coacus_eval.subprocess, 'Popen', return_value=proc), \
-                     mock.patch.object(coacus_eval, '_wait_windows_job_empty',
-                                       side_effect=RuntimeError('job wait failed') if failure == 'job_wait' else None) as job_wait, \
-                     mock.patch.object(ctypes, 'WinDLL', return_value=ntdll, create=True):
-                    with self.assertRaisesRegex(RuntimeError, 'cleanup|termination'):
-                        coacus_eval._bounded_run(['runner'], 5)
-                job_wait.assert_called_once_with(kernel, 42, 5)
-                kernel.CloseHandle.assert_called_once_with(42)
-                proc.wait.assert_called_once_with(timeout=5)
-
-
-    @unittest.skipUnless(os.name in ('posix', 'nt'), 'requires process containment')
     def test_successful_parent_cleans_up_redirected_descendant(self):
         with tempfile.TemporaryDirectory() as directory:
-            marker = Path(directory) / 'survived'
-            child = f'import time; from pathlib import Path; time.sleep(1); Path({str(marker)!r}).touch()'
-            parent = ('import subprocess, sys; '
-                      f'subprocess.Popen([sys.executable, "-c", {child!r}], '
-                      'stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); '
-                      'print("ok")')
-            result = coacus_eval._bounded_run([sys.executable, '-c', parent], 5)
+            command, assert_stopped = descendant_probe(directory, redirected=True, parent_output='print("ok")')
+            result = coacus_eval._bounded_run(command, 8)
             self.assertEqual((result[0].strip(), result[3]), ('ok', None))
-            time.sleep(1.2)
-            self.assertFalse(marker.exists())
+            assert_stopped(self)
 
-    @unittest.skipUnless(os.name == 'posix', 'requires POSIX process groups')
     def test_keyboard_interrupt_terminates_and_reaps_process(self):
         processes = []
         waited = []
-        popen = coacus_eval.subprocess.Popen
+        popen = subprocess.Popen
 
         def start(*args, **kwargs):
             proc = popen(*args, **kwargs)
@@ -201,7 +78,7 @@ class ProcessCleanupTests(unittest.TestCase):
         eval_time = mock.Mock(wraps=time)
         eval_time.sleep.side_effect = KeyboardInterrupt
         try:
-            with mock.patch.object(coacus_eval.subprocess, 'Popen', side_effect=start), \
+            with mock.patch.object(subprocess, 'Popen', side_effect=start), \
                  mock.patch.object(coacus_eval, 'time', eval_time):
                 with self.assertRaises(KeyboardInterrupt):
                     coacus_eval._bounded_run([sys.executable, '-c', 'import time; time.sleep(30)'], 5)
@@ -211,27 +88,68 @@ class ProcessCleanupTests(unittest.TestCase):
             self.assertIsNotNone(processes[0].returncode)
         finally:
             if processes and processes[0].poll() is None:
-                os.killpg(processes[0].pid, 9)
-                processes[0].wait()
+                processes[0].kill()
+                processes[0].wait(timeout=5)
 
     def test_non_executable_harness_reports_failure(self):
-        with tempfile.TemporaryDirectory() as directory:
-            executable = Path(directory) / 'runner'
-            executable.write_text('not executable', encoding='utf-8')
-            executable.chmod(0o644)
+        backend = mock.Mock()
+        backend.start.side_effect = PermissionError('Runner cannot be started')
+        with mock.patch.object(coacus_eval, 'process_tree', return_value=backend):
             transcript, status = coacus_eval._run_harness(
-                {'harness': 'test', 'prompt': ''}, 5, {'test': [str(executable)]})
+                {'harness': 'test', 'prompt': ''}, 5, {'test': ['runner']})
         self.assertEqual(transcript, '')
-        self.assertEqual(status, 'RUNNER_ERROR (OSError)' if os.name == 'nt'
-                         else 'RUNNER_ERROR (PermissionError)')
+        self.assertEqual(status, 'RUNNER_ERROR (PermissionError)')
+        backend.terminate.assert_not_called()
 
     def test_unsupported_platform_returns_explicit_status(self):
-        with mock.patch.object(coacus_eval.os, 'name', 'unsupported'):
+        with mock.patch.object(coacus_eval, 'process_tree', return_value=None):
             result = coacus_eval._run_harness({'harness': 'test', 'prompt': ''}, 5, {'test': [sys.executable]})
         self.assertEqual(result, ('', 'UNSUPPORTED_PLATFORM'))
 
     def test_unsupported_platform_reported_by_strict_judge(self):
-        with mock.patch.object(coacus_eval.os, 'name', 'unsupported'):
+        with mock.patch.object(coacus_eval, 'process_tree', return_value=None):
             result = coacus_eval._strict_judge({'rubric': ['rule']}, 'ok', 'judge', False, {})
         self.assertFalse(result['passed'])
         self.assertIn('UNSUPPORTED_PLATFORM', result['verdict'])
+
+    def test_backend_receives_argv_and_owns_cleanup_after_success(self):
+        command = [sys.executable, '-c', 'import sys; print(sys.stdin.read())']
+        process = subprocess.Popen(
+            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        backend = mock.Mock()
+        backend.start.return_value = process
+        backend.terminate.return_value = []
+        try:
+            with mock.patch.object(coacus_eval, 'process_tree', return_value=backend), \
+                 mock.patch.object(process, 'wait', wraps=process.wait) as wait:
+                stdout, stderr, _, status = coacus_eval._bounded_run(command, 5, 'sample payload', cwd=None)
+            self.assertEqual((stdout.splitlines(), stderr, status), (['sample payload'], '', None))
+            backend.start.assert_called_once_with(command, None, True)
+            backend.terminate.assert_called_once_with(process)
+            wait.assert_called_once_with(timeout=5)
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait(timeout=5)
+
+    def test_backend_cleanup_failure_still_reaps_process_and_closes_pipes(self):
+        process = mock.Mock(stdin=None, stdout=io.BytesIO(b'output'), stderr=io.BytesIO())
+        process.poll.return_value = 0
+        backend = mock.Mock()
+        backend.start.return_value = process
+        backend.terminate.side_effect = OSError('Unable to clean up process tree')
+        with mock.patch.object(coacus_eval, 'process_tree', return_value=backend):
+            with self.assertRaisesRegex(RuntimeError, 'Process cleanup failed: Unable to clean up process tree'):
+                coacus_eval._bounded_run(['runner'], 5)
+        process.wait.assert_called_once_with(timeout=5)
+        self.assertTrue(process.stdout.closed)
+        self.assertTrue(process.stderr.closed)
+
+    def test_harness_does_not_run_when_command_adapter_refuses_arguments(self):
+        with mock.patch.object(coacus_eval, 'prepare_harness_command', return_value=None) as prepare, \
+             mock.patch.object(coacus_eval, 'process_tree') as backend:
+            result = coacus_eval._run_harness({'harness': 'test', 'prompt': 'question'}, 5, {'test': ['runner']})
+        self.assertEqual(result, ('', 'UNSAFE_CLI_ARGUMENT'))
+        prepare.assert_called_once_with(['runner', 'question'])
+        backend.assert_not_called()

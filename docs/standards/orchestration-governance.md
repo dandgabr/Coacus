@@ -13,8 +13,9 @@ the governor lifecycle. Never acquire manually in addition to the adapter.
 
 ### The governor
 
-The concurrency governor is a disk ledger with platform-specific locking
-(`engine/governor/ledger.py`). It MUST be consulted before dispatching a subagent.
+The concurrency governor stores slot transactions in a disk ledger. A standard
+library lock adapter preserves locks on the existing ledger lock files.
+It MUST be consulted before dispatching a subagent.
 Adapter wiring and live enforcement must be verified for the actual host; the
 existence of a hook or ledger alone does not establish enforcement.
 
@@ -183,6 +184,7 @@ before multi-host operation is actually required.
 - `harnesses/opencode/bootstrap/governor-gate.js` is the OpenCode gate; it tracks
   subagent lifecycle across foreground and background via session execution events.
   `harnesses/*/harness.json` declares plugin wiring.
-- `tests/test_governor.py` exercises governor behavior, including cross-process capacity.
+- `tests/test_governor.py` exercises governor behavior, including cross-process capacity
+  through Python multiprocessing and a shared test contract.
 - The TOON half is enforced by `engine/toon.py` via
   `python3 scripts/coacus.py toon <file>`.

@@ -1,75 +1,107 @@
-"""Idempotency golden tests (generated-artifacts): generate twice, zero diff."""
+"""Verify deterministic output from the generation command."""
 
 from __future__ import annotations
 
-import hashlib
+import io
+import shutil
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
-from engine.generators import agent_manifests, bootstrap, catalog, discovery, routing
+from scripts import coacus
+from tests.support import ROOT, make_repo
+from tests.test_bootstrap import ENTRY, WRAPPER, write_harness
 
-from tests.support import make_repo
+
+MCP_SOURCE = "knowledge/mcps/coacus-catalog/MCP.md"
+AGENT_DIST = "knowledge/agents/roles/sample-agent/dist"
+REQUIRED_OUTPUTS = {
+    ".agents/agents.json",
+    ".agents/entries/sample-agent.json",
+    ".agents/mcps.json",
+    ".agents/routing.json",
+    ".agents/skills.json",
+    ".well-known/agent-skills/index.json",
+    "catalog/INDEX.md",
+    "catalog/catalog.json",
+    "catalog/groups.json",
+    "docs/reference/lifecycle-matrix.md",
+    "docs/reference/python-api.md",
+    "harnesses/opencode/bootstrap/coacus.js",
+    "knowledge/mcps/coacus-catalog/dist/mcp.json",
+    "knowledge/mcps/coacus-catalog/dist/mcp_config.json",
+    *(f"{AGENT_DIST}/{name}" for name in ("AGENT.md", "agent.json", "agent.yaml", "plugin.json")),
+}
 
 
-def snapshot(root: Path) -> dict[str, str]:
-    """Content hash of every generated file in the repo.
+def fixture(tmp: Path) -> Path:
+    root = make_repo(tmp)
+    for path, content in (
+        ("methodology/bootstrap/session-start.canonical.md", WRAPPER),
+        ("methodology/workflows/using-coacus/SKILL.md", ENTRY + "\nThe document describes a dated example from 2026-01-01.\n"),
+    ):
+        target = root / path
+        target.parent.mkdir(parents=True)
+        target.write_text(content, encoding="utf-8")
+    (root / MCP_SOURCE).parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / MCP_SOURCE, root / MCP_SOURCE)
+    write_harness(root, "opencode", {
+        "name": "opencode",
+        "bootstrap": {
+            "supported": True,
+            "shape": "B",
+            "outputs": [{"path": "harnesses/opencode/bootstrap/coacus.js", "format": "js"}],
+        },
+        "tool_mapping": {"run shell commands": "bash"},
+    })
+    return root
 
-    Covers agent manifests, the bootstrap/guardrail render, the discovery and
-    routing indexes, and the catalog — the union that must stay byte-idempotent
-    (generated-artifacts). ``sources.lock.json`` and the proposal ledger are a
-    different artifact class (committed-not-generated) and are deliberately absent.
-    """
-    hashes: dict[str, str] = {}
-    expected = dict(agent_manifests.expected_outputs(root))
-    expected.update(bootstrap.expected_outputs(root))
-    expected.update(discovery._expected(root))
-    expected.update(routing._expected(root))
-    for rel in expected:
-        path = root / rel
-        if path.is_file():
-            hashes[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
-    catalog_path = root / catalog.CATALOG_PATH
-    if catalog_path.is_file():
-        hashes[catalog.CATALOG_PATH] = hashlib.sha256(
-            catalog_path.read_bytes()
-        ).hexdigest()
-    return hashes
+
+def files(root: Path) -> dict[str, bytes]:
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
 
 
 class TestIdempotency(unittest.TestCase):
-    def test_generate_twice_produces_identical_tree(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = make_repo(Path(tmp))
-            agent_manifests.write_all(root)
-            bootstrap.write_all(root)
-            discovery.write_all(root)
-            routing.write_all(root)
-            catalog.write(root)
-            first = snapshot(root)
-            agent_manifests.write_all(root)
-            bootstrap.write_all(root)
-            discovery.write_all(root)
-            routing.write_all(root)
-            catalog.write(root)
-            second = snapshot(root)
-            self.assertEqual(first, second)
-            self.assertTrue(first)  # sanity: something was generated
+    def generate(self, root: Path, sources: dict[str, bytes]) -> dict[str, bytes]:
+        # Repository-wide language validation has a separate integration suite.
+        with patch.object(coacus.language_validator, "validate", return_value=[]), redirect_stdout(io.StringIO()) as out:
+            result = coacus.cmd_generate(root=root)
+        self.assertEqual(result, 0, out.getvalue())
+        current = files(root)
+        for path, original in sources.items():
+            self.assertEqual(current.get(path), original, path)
+        # The provenance lock intentionally records authoring time.
+        generated = {path: data for path, data in current.items()
+                     if path not in sources and path != "sources.lock.json"}
+        self.assertEqual(REQUIRED_OUTPUTS - generated.keys(), set(), "missing build outputs")
+        return generated
 
-    def test_generated_files_contain_no_timestamps(self) -> None:
+    def test_generate_twice_and_in_two_clean_roots_produces_identical_output(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            root = make_repo(Path(tmp))
-            agent_manifests.write_all(root)
-            bootstrap.write_all(root)
-            discovery.write_all(root)
-            routing.write_all(root)
-            catalog.write(root)
-            for rel, digest in snapshot(root).items():  # noqa: B007
-                path = root / rel
-                text = path.read_text(encoding="utf-8")
-                self.assertNotIn("generated_at", text, rel)
-                self.assertNotIn("timestamp", text.lower(), rel)
-                self.assertTrue(digest)  # non-empty content hashed
+            first_root = fixture(Path(tmp) / "first")
+            second_root = fixture(Path(tmp) / "second")
+            first_sources = files(first_root)
+            second_sources = files(second_root)
+            self.assertEqual(first_sources, second_sources)
+            first = self.generate(first_root, first_sources)
+            self.assertEqual(first, self.generate(first_root, first_sources))
+            second = self.generate(second_root, second_sources)
+            self.assertEqual(first.keys(), second.keys())
+            for path in sorted(first):
+                with self.subTest(path=path):
+                    self.assertEqual(first[path], second[path], f"{path} differs between clean roots")
+
+    def test_generated_outputs_contain_no_build_timestamp(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = fixture(Path(tmp))
+            generated = self.generate(root, files(root))
+            self.assertIn(b"2026-01-01", generated["harnesses/opencode/bootstrap/coacus.js"])
+            for path, data in generated.items():
+                with self.subTest(path=path):
+                    self.assertNotIn(b"generated_at", data)
+                    self.assertNotIn(b"build_timestamp", data)
 
 
 if __name__ == "__main__":

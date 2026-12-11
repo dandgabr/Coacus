@@ -1,223 +1,316 @@
+"""Behavioral checks for the managed brainstorming session."""
+
+from __future__ import annotations
+
 import importlib.util
 import json
 import os
-from pathlib import Path
+import shutil
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1] / 'methodology/workflows/brainstorming/scripts'
-spec = importlib.util.spec_from_file_location('brainstorm_stop', SCRIPTS / 'stop_server.py')
-stop = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(stop)
-start_spec = importlib.util.spec_from_file_location('brainstorm_start', SCRIPTS / 'start_server.py')
-start = importlib.util.module_from_spec(start_spec)
-start_spec.loader.exec_module(start)
+SECURE_DIRECTORIES = os.open in os.supports_dir_fd and all(
+    hasattr(os, flag) for flag in ('O_DIRECTORY', 'O_NOFOLLOW', 'O_NONBLOCK')
+)
+
+
+def load(name: str):
+    spec = importlib.util.spec_from_file_location(name, SCRIPTS / f'{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def command(script: str, *args):
+    return subprocess.run(
+        [sys.executable, str(SCRIPTS / f'{script}.py'), *map(str, args)],
+        capture_output=True, text=True, timeout=10,
+    )
 
 
 class BrainstormSecurityTests(unittest.TestCase):
-    def test_symlink_session_and_state_are_rejected_without_modification(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+    def launch(self, *args):
+        result = command('start_server', *args, '--background')
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        report = json.loads(result.stdout)
+        session = Path(report['state_dir']).parent
+        if not args:
+            self.addCleanup(shutil.rmtree, session, ignore_errors=True)
+        self.addCleanup(command, 'stop_server', session)
+        return report, session
+
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_background_launch_without_process_identity_apis(self):
+        start = load('start_server')
+        with tempfile.TemporaryDirectory() as directory:
+            api = {name: value for name, value in vars(os).items() if name != 'pidfd_open'}
+            processes = []
+
+            def spawn(*args, **kwargs):
+                child = subprocess.Popen(*args, **kwargs)
+                processes.append(child)
+                return child
+
+            output = StringIO()
+            with mock.patch.object(start, 'os', SimpleNamespace(**api)), \
+                    mock.patch.object(start, 'sys', SimpleNamespace(executable=sys.executable, platform='portable-host')), \
+                    mock.patch.object(start, 'subprocess', SimpleNamespace(**dict(vars(subprocess), Popen=spawn))), \
+                    redirect_stdout(output):
+                try:
+                    self.assertEqual(start.main(['--project-dir', directory, '--background']), 0, output.getvalue())
+                    report = json.loads(output.getvalue())
+                    session = Path(report['state_dir']).parent
+                    capability = session / 'state/server-control'
+                    self.assertNotIn(json.loads(capability.read_text())['key'], output.getvalue())
+                    target = session / 'content/user.html'
+                    target.write_text('kept', encoding='utf-8')
+                    result = command('stop_server', session)
+                    self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                    self.assertEqual(json.loads(result.stdout), {'status': 'stopped'})
+                    self.assertEqual(target.read_text(encoding='utf-8'), 'kept')
+                    self.assertFalse((session / 'state/server-info').exists())
+                    self.assertFalse(capability.exists())
+                    self.assertEqual(processes[0].wait(timeout=5), 0)
+                    self.assertEqual(json.loads(command('stop_server', session).stdout), {'status': 'not_running'})
+                finally:
+                    for child in processes:
+                        start.stop_child(child)
+
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_moved_control_metadata_cannot_stop_another_session(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        _, session = self.launch('--project-dir', directory.name)
+        other = Path(directory.name) / 'other'
+        (other / 'state').mkdir(parents=True)
+        target = other / 'state/server-control'
+        fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, 'wb') as copied:
+            copied.write((session / 'state/server-control').read_bytes())
+        result = command('stop_server', other)
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue((session / 'state/server-info').exists())
+        self.assertTrue(target.is_file())
+
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_shutdown_cleanup_keeps_its_original_directory_identity(self):
+        control = load('server_control')
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        _, session = self.launch('--project-dir', directory.name)
+        endpoint = control.read_control(session)
+        state = session / 'state'
+        original = session / 'original-state'
+        state.rename(original)
+        state.mkdir()
+        user_file = state / 'server-info'
+        user_file.write_text('keep', encoding='utf-8')
+        try:
+            control.stop_at(session, *endpoint)
+            self.assertEqual(user_file.read_text(encoding='utf-8'), 'keep')
+            self.assertFalse((state / 'server-stopped').exists())
+            self.assertTrue((original / 'server-stopped').is_file())
+            self.assertFalse((original / 'server-info').exists())
+        finally:
+            user_file.unlink()
+            state.rmdir()
+            original.rename(state)
+
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_shutdown_acknowledgment_waits_for_http_listener_release(self):
+        control = load('server_control')
+        code = """import os, runpy, sys, time
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+close = ThreadingHTTPServer.server_close
+def deferred_close(server):
+    state = Path(os.environ['BRAINSTORM_DIR']) / 'state'
+    (state / 'closing').touch()
+    deadline = time.monotonic() + 4
+    while not (state / 'allow-close').exists() and time.monotonic() < deadline:
+        time.sleep(.01)
+    close(server)
+ThreadingHTTPServer.server_close = deferred_close
+sys.path.insert(0, str(Path(sys.argv[1]).parent))
+runpy.run_path(sys.argv[1], run_name='__main__')
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            session = Path(directory).resolve()
+            state = session / 'state'
+            ready = state / 'server-info'
+            started_closing = state / 'closing'
+            allow_close = state / 'allow-close'
+            env = dict(os.environ, BRAINSTORM_DIR=str(session), BRAINSTORM_PORT='0', BRAINSTORM_MANAGED='1')
+            child = subprocess.Popen(
+                [sys.executable, '-c', code, str(SCRIPTS / 'server.py')], env=env, stdout=subprocess.DEVNULL
+            )
+
+            def wait_for(path):
+                deadline = time.monotonic() + 4
+                while not path.is_file() and child.poll() is None and time.monotonic() < deadline:
+                    time.sleep(.01)
+                self.assertTrue(path.is_file(), str(path))
+
+            try:
+                wait_for(ready)
+                http_port = json.loads(ready.read_text(encoding='utf-8'))['port']
+                port, secret = control.read_control(session)
+                with socket.create_connection((control.LOOPBACK, port), timeout=2) as connection:
+                    data = control.receive(connection, 2 * control.PROOF_SIZE, 2)
+                    challenge = data[:control.PROOF_SIZE]
+                    connection.sendall(control.proof(secret, b'stop', session, challenge))
+                    wait_for(started_closing)
+                    connection.settimeout(.2)
+                    with self.assertRaises(TimeoutError):
+                        connection.recv(1)
+                    allow_close.touch()
+                    confirmation = control.receive(connection, control.PROOF_SIZE, 2)
+                    self.assertEqual(confirmation, control.proof(secret, b'stopped', session, challenge))
+                with socket.create_server((control.LOOPBACK, http_port)):
+                    pass
+                self.assertEqual(child.wait(timeout=3), 0)
+            finally:
+                allow_close.touch()
+                if child.poll() is None:
+                    child.terminate()
+                    child.wait(timeout=5)
+
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_rejects_legacy_pid_and_preserves_existing_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / 'state'
+            state.mkdir()
+            pid_file = state / 'server.pid'
+            pid_file.write_text(str(os.getpid()), encoding='utf-8')
+            unrelated = root / 'user-data'
+            unrelated.write_text('keep', encoding='utf-8')
+            result = command('stop_server', root)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('Cannot verify', json.loads(result.stdout)['error'])
+            self.assertEqual(pid_file.read_text(encoding='utf-8'), str(os.getpid()))
+            self.assertEqual(unrelated.read_text(encoding='utf-8'), 'keep')
+
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_symlinked_sessions_state_and_control_files_are_untouched(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
             external = root / 'external'
             external.mkdir()
-            (external / 'server.pid').write_text('99999999')
-            (external / 'server-instance-id').write_text('a' * 48)
-            (external / 'server-info').write_text('user data')
-            original = {p.name: p.read_bytes() for p in external.iterdir()}
+            protected = external / 'user-data'
+            protected.write_text('keep', encoding='utf-8')
             session = root / 'session'
             session.mkdir()
-            (session / 'state').symlink_to(external, target_is_directory=True)
-            self.assertNotEqual(stop.main([str(session)]), 0)
-            self.assertEqual({p.name: p.read_bytes() for p in external.iterdir()}, original)
-            actual = root / 'actual'
-            actual.mkdir()
-            (actual / 'state').mkdir()
             alias = root / 'alias'
-            alias.symlink_to(actual, target_is_directory=True)
-            self.assertNotEqual(stop.main([str(alias)]), 0)
-            self.assertEqual(list((actual / 'state').iterdir()), [])
+            try:
+                (session / 'state').symlink_to(external, target_is_directory=True)
+                alias.symlink_to(session, target_is_directory=True)
+            except (NotImplementedError, OSError) as error:
+                self.skipTest(f'symlink unavailable: {error}')
+            for candidate in (session, alias):
+                self.assertEqual(command('stop_server', candidate).returncode, 1)
+            (session / 'state').unlink()
+            (session / 'state').mkdir()
+            (session / 'state/server-control').symlink_to(protected)
+            self.assertEqual(command('stop_server', session).returncode, 1)
+            self.assertEqual(protected.read_text(encoding='utf-8'), 'keep')
 
-    def test_invalid_and_unverified_pids_never_signalled(self):
-        for pid in ('0', '-1', str(os.getpid())):
-            with self.subTest(pid=pid), tempfile.TemporaryDirectory() as tmp:
-                state = Path(tmp) / 'state'
-                state.mkdir()
-                (state / 'server.pid').write_text(pid)
-                (state / 'server-instance-id').write_text('a' * 48)
-                with mock.patch.object(stop.signal, 'pidfd_send_signal', create=True) as send:
-                    self.assertNotEqual(stop.main([tmp]), 0)
-                    send.assert_not_called()
-                self.assertTrue((state / 'server.pid').exists())
+    @unittest.skipUnless(SECURE_DIRECTORIES, 'needs secure state directory operations')
+    def test_default_temporary_session_preserves_contents_after_stop(self):
+        _, session = self.launch()
+        self.assertEqual(session.parent, Path(tempfile.gettempdir()).resolve())
+        user_file = session / 'content' / 'user.html'
+        user_file.write_text('keep', encoding='utf-8')
+        result = command('stop_server', session)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        self.assertEqual(user_file.read_text(encoding='utf-8'), 'keep')
 
-    @unittest.skipUnless(sys.platform == 'linux' and hasattr(os, 'pidfd_open'), 'requires Linux pidfd')
-    def test_verified_server_can_stop(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            result = subprocess.run([sys.executable, str(SCRIPTS / 'start_server.py'), '--project-dir', tmp, '--background'], capture_output=True, text=True, timeout=15)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            info = json.loads(result.stdout.strip().splitlines()[-1])
-            session = str(Path(info['state_dir']).parent)
-            result = subprocess.run([sys.executable, str(SCRIPTS / 'stop_server.py'), session], capture_output=True, text=True, timeout=10)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(json.loads(result.stdout)['status'], 'stopped')
-
-    def test_unsupported_background_rejected_foreground_allowed(self):
-        with mock.patch.object(start, 'supports_safe_stop', return_value=False), tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(start.main(['--background', '--project-dir', tmp]), 1)
-            with mock.patch.object(start.subprocess, 'Popen') as popen:
-                popen.return_value.pid = 12345
-                popen.return_value.wait.return_value = 0
-                self.assertEqual(start.main(['--foreground', '--project-dir', tmp]), 0)
-
-    def test_default_foreground_when_platform_lacks_safe_stop(self):
-        for platform in ('darwin', 'win32'):
-            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as tmp:
-                with mock.patch.object(start.sys, 'platform', platform), mock.patch.object(start.subprocess, 'Popen') as popen:
-                    popen.return_value.pid = 12345
+    def test_foreground_mode_follows_environment_and_explicit_choice(self):
+        start = load('start_server')
+        for ci, args, foreground in (
+            ('1', [], True),
+            ('', ['--foreground'], True),
+            ('1', ['--background'], False),
+            ('', [], False),
+        ):
+            with self.subTest(ci=ci, args=args), tempfile.TemporaryDirectory() as directory:
+                with mock.patch.dict(os.environ, {'CODEX_CI': ci}), \
+                        mock.patch.object(start.subprocess, 'Popen') as popen, \
+                        mock.patch.object(start, 'wait_until_ready', return_value={'type': 'server-started'}), \
+                        redirect_stdout(StringIO()):
+                    popen.return_value.poll.return_value = None
                     popen.return_value.wait.return_value = 0
-                    self.assertEqual(start.main(['--project-dir', tmp]), 0)
-                    popen.return_value.wait.assert_called_once()
+                    self.assertEqual(start.main(['--project-dir', directory, *args]), 0)
+                    self.assertEqual(popen.return_value.wait.called, foreground)
+                    self.assertEqual(popen.call_args.kwargs.get('start_new_session', False), not foreground)
 
-    @unittest.skipUnless(sys.platform == 'linux' and hasattr(os, 'pidfd_open'), 'requires Linux pidfd')
-    def test_dead_pid_is_cleaned_without_signal(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            state = Path(tmp) / 'state'
-            state.mkdir()
-            (state / 'server.pid').write_text('99999999')
-            (state / 'server-instance-id').write_text('a' * 48)
-            with mock.patch.object(stop.signal, 'pidfd_send_signal') as send:
-                self.assertEqual(stop.main([tmp]), 0)
-                send.assert_not_called()
-            self.assertFalse((state / 'server.pid').exists())
-            self.assertTrue((state / 'server-stopped').exists())
+    def test_startup_timeout_stops_owned_child_only(self):
+        start = load('start_server')
+        with tempfile.TemporaryDirectory() as directory, \
+                mock.patch.object(start.subprocess, 'Popen') as popen, \
+                mock.patch.object(start, 'wait_until_ready', return_value=None), \
+                redirect_stdout(StringIO()) as output:
+            child = popen.return_value
+            child.poll.return_value = None
+            self.assertEqual(start.main(['--project-dir', directory, '--background']), 1)
+        child.terminate.assert_called_once_with()
+        child.wait.assert_called_once_with(timeout=2)
+        self.assertIn('failed to start', json.loads(output.getvalue())['error'])
 
-    @unittest.skipUnless(sys.platform == 'linux' and hasattr(os, 'pidfd_open'), 'requires Linux pidfd')
-    def test_signal_failure_closes_pidfd_and_preserves_state(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            result = subprocess.run([sys.executable, str(SCRIPTS / 'start_server.py'), '--project-dir', tmp, '--background'], capture_output=True, text=True, timeout=15)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            session = Path(json.loads(result.stdout.strip().splitlines()[-1])['state_dir']).parent
-            real_close = os.close
-            closed = []
-            def record_close(fd):
-                closed.append(fd)
-                real_close(fd)
-            try:
-                with mock.patch.object(stop.signal, 'pidfd_send_signal', side_effect=PermissionError()), mock.patch.object(stop.os, 'close', side_effect=record_close):
-                    self.assertEqual(stop.main([str(session)]), 1)
-                self.assertEqual(len(closed), 1)
-                self.assertTrue((session / 'state/server.pid').exists())
-            finally:
-                subprocess.run([sys.executable, str(SCRIPTS / 'stop_server.py'), str(session)], capture_output=True, timeout=10)
-
-    @unittest.skipIf(os.name == 'nt', 'requires executable shebang')
-    def test_python_server_launcher_receives_hostile_url_as_one_argument(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            launcher = Path(tmp) / 'launcher'
-            output = Path(tmp) / 'args.json'
-            launcher.write_text('#!' + sys.executable + '\nimport json, os, sys\nwith open(os.environ["ARGS_OUTPUT"], "w") as f: json.dump(sys.argv[1:], f)\n')
-            launcher.chmod(0o700)
-            env = dict(os.environ, BRAINSTORM_DIR=tmp, BRAINSTORM_PORT='0', BRAINSTORM_TOKEN='a' * 64,
-                       BRAINSTORM_OPEN='1', BRAINSTORM_OPEN_CMD=str(launcher),
-                       BRAINSTORM_URL_HOST='localhost;$(touch PWNED)', ARGS_OUTPUT=str(output))
-            proc = subprocess.Popen([sys.executable, str(SCRIPTS / 'server.py')], cwd=tmp, env=env,
-                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-            try:
-                json.loads(proc.stdout.readline())
-                (Path(tmp) / 'content' / 'screen.html').write_text('screen')
-                import time
-                deadline = time.monotonic() + 5
-                while not output.exists() and time.monotonic() < deadline:
-                    time.sleep(.05)
-                args = json.loads(output.read_text())
-                self.assertEqual(len(args), 1)
-                self.assertIn('$(touch PWNED)', args[0])
-                self.assertFalse((Path(tmp) / 'PWNED').exists())
-            finally:
-                proc.terminate()
-                proc.wait(timeout=5)
-                proc.stdout.close()
-                proc.stderr.close()
-
-    @unittest.skipUnless(sys.platform == 'linux' and hasattr(os, 'pidfd_open'), 'requires Linux pidfd')
-    def test_forged_temp_session_is_never_recursively_deleted(self):
-        with tempfile.TemporaryDirectory(prefix='brainstorm-') as tmp:
-            state = Path(tmp) / 'state'
-            state.mkdir()
-            (Path(tmp) / 'user-data').write_text('keep')
-            (state / 'server.pid').write_text('99999999')
-            (state / 'server-instance-id').write_text('a' * 48)
-            (state / 'owned').write_text('brainstorm')
-            self.assertEqual(stop.main([tmp]), 0)
-            self.assertEqual((Path(tmp) / 'user-data').read_text(), 'keep')
-
-    @unittest.skipUnless(sys.platform == 'linux' and hasattr(os, 'pidfd_open'), 'requires Linux pidfd')
-    def test_owned_temp_session_preserves_content_after_stop(self):
-        result = subprocess.run([sys.executable, str(SCRIPTS / 'start_server.py'), '--background'], capture_output=True, text=True, timeout=15)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        session = Path(json.loads(result.stdout.splitlines()[-1])['state_dir']).parent
-        try:
-            (session / 'content' / 'user.html').write_text('keep')
-            result = subprocess.run([sys.executable, str(SCRIPTS / 'stop_server.py'), str(session)], capture_output=True, text=True, timeout=10)
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual((session / 'content' / 'user.html').read_text(), 'keep')
-        finally:
-            import shutil
-            shutil.rmtree(session, ignore_errors=True)
-
-    def test_default_session_creation_does_not_adopt_existing(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            existing = Path(tmp) / 'brainstorm-fixed'
+    def test_default_session_never_adopts_an_existing_directory(self):
+        start = load('start_server')
+        with tempfile.TemporaryDirectory() as directory:
+            existing = Path(directory) / 'brainstorm-fixed'
             existing.mkdir()
-            (existing / 'user-data').write_text('keep')
-            with mock.patch.object(start.tempfile, 'gettempdir', return_value=tmp), mock.patch.object(start.secrets, 'token_hex', return_value='a' * 48), mock.patch.object(start.subprocess, 'Popen') as popen:
-                popen.return_value.pid = 12345
+            (existing / 'user-data').write_text('keep', encoding='utf-8')
+            with mock.patch.object(start.tempfile, 'gettempdir', return_value=directory), \
+                    mock.patch.object(start.subprocess, 'Popen') as popen:
                 popen.return_value.wait.return_value = 0
                 self.assertEqual(start.main(['--foreground']), 0)
-                created = Path(popen.call_args.kwargs['env']['BRAINSTORM_DIR'])
-                self.assertNotEqual(created, existing)
-                self.assertEqual((existing / 'user-data').read_text(), 'keep')
-                self.assertEqual(created.parent, Path(tmp))
+            created = Path(popen.call_args.kwargs['env']['BRAINSTORM_DIR'])
+            self.assertNotEqual(created, existing)
+            self.assertEqual(created.parent, Path(directory).resolve())
+            self.assertEqual((existing / 'user-data').read_text(encoding='utf-8'), 'keep')
 
-    @unittest.skipIf(os.name == 'nt', 'requires POSIX permissions')
-    def test_identity_is_created_private_and_exclusive(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(start.subprocess, 'Popen') as popen:
-            popen.return_value.pid = 12345
-            popen.return_value.wait.return_value = 0
-            real_open = os.open
-            calls = []
-            def record_open(path, flags, mode=0o777, **kwargs):
-                if str(path).endswith('server-instance-id'):
-                    calls.append((flags, mode))
-                return real_open(path, flags, mode, **kwargs)
-            with mock.patch.object(start.os, 'open', side_effect=record_open):
-                self.assertEqual(start.main(['--foreground', '--project-dir', tmp]), 0)
-            session = Path(popen.call_args.kwargs['env']['BRAINSTORM_DIR'])
-            identity = session / 'state/server-instance-id'
-            self.assertEqual(identity.stat().st_mode & 0o777, 0o600)
-            self.assertEqual(len(identity.read_text().strip()), 48)
-            self.assertEqual(len(calls), 1)
-            self.assertTrue(calls[0][0] & os.O_EXCL)
-            self.assertEqual(calls[0][1], 0o600)
-
-    @unittest.skipIf(os.name == 'nt', 'requires POSIX permissions')
-    def test_identity_creation_failure_prevents_spawn(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(start.subprocess, 'Popen') as popen:
-            real_open = os.open
-            def fail_identity(path, flags, mode=0o777, **kwargs):
-                if str(path).endswith('server-instance-id'):
-                    raise PermissionError('denied')
-                return real_open(path, flags, mode, **kwargs)
-            with mock.patch.object(start.os, 'open', side_effect=fail_identity):
-                self.assertNotEqual(start.main(['--foreground', '--project-dir', tmp]), 0)
-            popen.assert_not_called()
+    def test_browser_uses_stdlib_and_override_preserves_argument_boundaries(self):
+        for override in ('', 'user-browser'):
+            with self.subTest(override=override), mock.patch.dict(
+                os.environ, {'BRAINSTORM_OPEN': '1', 'BRAINSTORM_OPEN_CMD': override}
+            ):
+                server = load('server')
+                server.HOST = '127.0.0.1'
+                address = 'http://localhost:9182/?key=example'
+                launched = threading.Event()
+                with mock.patch.object(server, 'url', return_value=address), \
+                        mock.patch.object(server.webbrowser, 'open', side_effect=lambda *_: launched.set()) as default, \
+                        mock.patch.object(server.subprocess, 'Popen', side_effect=lambda *_, **__: launched.set()) as custom:
+                    server.maybe_open()
+                    self.assertTrue(launched.wait(timeout=1))
+                    server.maybe_open()
+                    if override:
+                        custom.assert_called_once_with(
+                            [override, address], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                        )
+                        default.assert_not_called()
+                    else:
+                        default.assert_called_once_with(address)
+                        custom.assert_not_called()
 
     def test_no_external_image_beacon(self):
         for name in ('helper.js', 'frame-template.html'):
-            text = (SCRIPTS / name).read_text()
-            self.assertNotRegex(text, r'https?://[^\s\"\']+')
+            text = (SCRIPTS / name).read_text(encoding='utf-8')
+            self.assertNotRegex(text, r"""https?://[^\s"']+""")
 
 
 if __name__ == '__main__':

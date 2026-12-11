@@ -1,4 +1,4 @@
-"""Cross-platform hook generation and execution contracts."""
+"""Hook generation and execution contracts."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-import base64
 import shlex
 from pathlib import Path
 
@@ -23,20 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestPythonOnlyHooks(unittest.TestCase):
-    def test_windows_command_encodes_dynamic_arguments(self) -> None:
-        argv = ["C:/Python/python.exe", "C:/repo&tools/scripts/helper.py", "%VAR%", "!value!"]
-        with patch.object(coacus_install.os, "name", "nt"):
-            command = coacus_install._command(argv)
-        self.assertNotIn("repo&tools", command)
-        self.assertNotIn("%VAR%", command)
-        self.assertTrue(command.startswith('"C:/Python/python.exe" -c '))
-        shim = shlex.split(command)[2]
-        encoded = shim.split("b64decode('", 1)[1].split("'", 1)[0]
-        self.assertEqual(json.loads(base64.b64decode(encoded)), argv[1:])
-        self.assertTrue(coacus_install._entry_owned({"command": command}, {argv[1]}))
-        self.assertFalse(coacus_install._entry_owned({"command": command}, {"/scripts/helper.py"}))
-        self.assertFalse(coacus_install._entry_owned({"command": command}, {argv[2]}))
-
     def test_skill_install_omits_python_runtime_caches(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             skill = Path(tmp)
@@ -138,17 +123,20 @@ class TestPythonOnlyHooks(unittest.TestCase):
             config = Path(tmp) / "config spaces"
             for rel in ("harnesses/opencode/bootstrap/coacus.js",
                         "harnesses/opencode/bootstrap/governor-gate.js",
-                        "scripts/coacus_governor.py", "engine/__init__.py",
-                        "engine/governor/__init__.py", "engine/governor/ledger.py"):
+                        "scripts/coacus_governor.py", "engine/__init__.py"):
                 target = root / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / rel, target)
+            shutil.copytree(ROOT / "engine/governor", root / "engine/governor", ignore=shutil.ignore_patterns("__pycache__"))
             coacus_install.install("opencode", root, config, dry_run=False)
             plugin = (config / "plugins/coacus-governor.js").as_uri()
             code = f"import v2Def, {{ CoacusGovernor }} from {json.dumps(plugin)}; if (!v2Def || v2Def.id !== 'coacus-governor' || typeof v2Def.setup !== 'function') process.exit(2); const hooks = await CoacusGovernor(); await hooks['tool.execute.before']({{tool:'task',sessionID:'test',callID:'1'}},{{args:{{}}}});"
             state = Path(tmp) / "state"
             env = dict(os.environ, GOVERNOR_STATE_DIR=str(state), ORCH_MAX_CONCURRENT="3")
-            result = subprocess.run([shutil.which("node"), "--input-type=module", "-e", code], env=env, capture_output=True, text=True)
+            result = subprocess.run(
+                [shutil.which("node"), "--input-type=module", "-e", code],
+                env=env, capture_output=True, text=True, timeout=10,
+            )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(Ledger(state, scope="opencode", max_total=3).status()["running"], 1)
 

@@ -53,7 +53,7 @@
       reconnecting: ['Reconnecting…', 'var(--warning)'],
       disconnected: ['Disconnected',  'var(--error)']
     };
-    const [text, color] = map[state] || map.disconnected;
+    const [text, color] = map[state];
     el.textContent = text;
     el.style.setProperty('--status-color', color);
   }

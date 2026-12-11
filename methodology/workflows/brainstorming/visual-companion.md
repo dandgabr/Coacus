@@ -57,7 +57,7 @@ without repeating it.
 
 **Note:** Pass the project root as `--project-dir` so mockups persist in `.coacus/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.coacus/` to `.gitignore` if it's not already there.
 
-**Launching the server by platform:**
+**Launching the server by harness:**
 
 **Claude Code:**
 ```bash
@@ -65,7 +65,9 @@ without repeating it.
 python3 scripts/start_server.py --project-dir /path/to/project --open
 ```
 
-On Windows, the script auto-detects and switches to foreground mode (which blocks the tool call). Use `run_in_background: true` on the tool call so the server survives across conversation turns, then read `$STATE_DIR/server-info` on the next turn to get the URL and port.
+The launcher uses the same Python startup and shutdown flow in both modes. The
+server checks that the host can open its session files securely before it
+publishes a URL.
 
 **Codex:**
 ```bash
@@ -287,10 +289,11 @@ If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser 
 ## Cleaning Up
 
 ```bash
-python3 scripts/stop_server.py $SESSION_DIR
+python3 scripts/stop_server.py "$SESSION_DIR"
 ```
 
-If the session used `--project-dir`, mockup files persist in `.coacus/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
+The stop command authenticates the server over a private local connection. It
+leaves the session's mockups and selections available for later reference.
 
 ## Reference
 

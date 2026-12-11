@@ -3,11 +3,9 @@
 from __future__ import annotations
 
 import contextlib
-import base64
 import io
 import json
 import os
-import re
 import shlex
 import subprocess
 import sys
@@ -213,20 +211,6 @@ class TestInstall(GuardCase):
         self.put(document(prompt_policy(decision="ask")))
         self.assertEqual(len(self._fragment()["hooks"]["UserPromptSubmit"]), 1)
 
-    def test_the_hook_is_built_on_windows_too(self) -> None:
-        self.put(document(prompt_policy()))
-        with mock.patch.object(coacus_install, "_bound_events", return_value={"prompt.submit"}), \
-                mock.patch.object(coacus_install.os, "name", "nt"):
-            try:
-                entry = self._fragment()["hooks"]["UserPromptSubmit"]
-            except Exception as exc:  # the Windows quoting refuses some interpreter paths
-                self.skipTest(str(exc))
-        self.assertEqual(len(entry), 1)
-        import base64
-        import re
-        encoded = re.search(r"b64decode\('([A-Za-z0-9+/=]+)'\)", entry[0]["hooks"][0]["command"]).group(1)
-        self.assertIn("prompt.submit", json.loads(base64.b64decode(encoded)))
-
     def test_a_harness_with_no_native_name_gets_no_extra_hook(self) -> None:
         self.put(document(prompt_policy()))
         _, fragment = coacus_install._guardrail_artifacts(REPO, "antigravity", self.base / "cfg")
@@ -347,6 +331,12 @@ class TestInstallEdges(GuardCase):
 class TestMissingGuardScript(GuardCase):
     """A prompt hook whose script was removed must not lock the user out of every prompt."""
 
+    LEGACY_LAUNCHER = (
+        "import os,sys,runpy;p=sys.argv[1];"
+        "os.path.isfile(p) or (sys.stderr.write('coacus: guard script missing, hook skipped\\n'),sys.exit(0));"
+        "sys.argv=sys.argv[1:];runpy.run_path(p,run_name='__main__')"
+    )
+
     def _command(self) -> str:
         self.put(document(prompt_policy()))
         text = (REPO / "harnesses/claude-code/bootstrap/guardrail-hooks.json").read_text(encoding="utf-8")
@@ -406,7 +396,7 @@ class TestMissingGuardScript(GuardCase):
     def test_an_entry_from_before_the_isolated_launcher_is_still_ours(self) -> None:
         root = REPO.as_posix()
         marker = f"{root}/scripts/coacus_guard.py"
-        old = shlex.join([sys.executable, "-c", coacus_install._OPTIONAL_SHIM, marker, "--event", "prompt.submit"])
+        old = shlex.join([sys.executable, "-c", self.LEGACY_LAUNCHER, marker, "--event", "prompt.submit"])
         self.assertTrue(coacus_install._entry_owned({"hooks": [{"type": "command", "command": old}]}, {marker}))
 
     def test_a_plain_entry_from_an_older_install_is_replaced_not_duplicated(self) -> None:
@@ -420,7 +410,7 @@ class TestMissingGuardScript(GuardCase):
         self.assertEqual([e["hooks"][0]["command"] for e in merged["hooks"]["UserPromptSubmit"]], [new])
 
     def test_a_foreign_command_with_the_same_launcher_is_not_ours(self) -> None:
-        foreign = shlex.join([sys.executable, "-I", "-c", coacus_install._OPTIONAL_SHIM, "/home/u/other/tool.py"])
+        foreign = shlex.join([sys.executable, "-I", "-c", self.LEGACY_LAUNCHER, "/home/u/other/tool.py"])
         self.assertFalse(coacus_install._entry_owned({"hooks": [{"type": "command", "command": foreign}]},
                                                       {f"{REPO.as_posix()}/scripts/coacus_guard.py"}))
 
@@ -431,19 +421,6 @@ class TestMissingGuardScript(GuardCase):
         command = coacus_install._command([sys.executable, str(self.base / "gone" / "coacus_guard.py")])
         self.assertNotIn("@optional", command)
         self.assertNotIn("isfile", command)
-
-    def test_the_windows_form_checks_the_script_too(self) -> None:
-        with mock.patch.object(coacus_install.os, "name", "nt"):
-            command = coacus_install._command(["python", "@optional", "C:/x/coacus_guard.py", "--event", "prompt.submit"])
-        shim = re.search(r'-c "(.*)"$', command).group(1)
-        self.assertIn("os.path.isfile(sys.argv[0])", shim)
-        self.assertIn("guard script missing", shim)
-        self.assertIn(' -I -c ', command)
-        encoded = re.search(r"b64decode\('([^']+)'\)", shim).group(1)
-        self.assertEqual(json.loads(base64.b64decode(encoded))[0], "C:/x/coacus_guard.py")
-        entry = {"hooks": [{"type": "command", "command": command}]}
-        self.assertTrue(coacus_install._entry_owned(entry, {"C:/x/coacus_guard.py"}))
-
 
 if __name__ == "__main__":
     unittest.main()

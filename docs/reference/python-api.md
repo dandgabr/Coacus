@@ -3,6 +3,44 @@
 > GENERATED from source docstrings by `scripts/coacus.py generate` — do not edit.
 > Source of truth: the docstrings themselves.
 
+### `engine/desktop_paths.py`
+
+Resolve desktop application locations for installer discovery.
+
+#### `class DesktopLayout`
+
+Application paths, optional package locations, and configuration paths.
+
+- `def contains(self, harness: str) -> bool` — Check whether an executable, installation marker or package exists.
+- `def claude_configs(self) -> list[Path]` — Return the canonical configuration followed by packaged alternatives.
+
+#### `def desktop_layout(home: Path) -> DesktopLayout`
+
+Resolve vendor installation conventions at the host boundary.
+
+### `engine/eval_process.py`
+
+Platform adapters for evaluator process trees and executable conventions.
+
+#### `class ProcessTree`
+
+Run one command and release its process tree even when its leader exits.
+
+- `def start(self, argv: list[str] | str, cwd: Path | None, with_input: bool) -> subprocess.Popen` — Start the command inside the containment boundary.
+- `def terminate(self, process: subprocess.Popen) -> list[str]` — Terminate the tree and return any cleanup failures.
+
+#### `def process_tree() -> ProcessTree | None`
+
+Select the host's containment adapter, or report no supported adapter.
+
+#### `def apply_harness_executable_override(clis: dict[str, list[str]]) -> None`
+
+Apply the optional native OpenCode executable to the declared CLI.
+
+#### `def prepare_harness_command(argv: list[str]) -> list[str] | str | None`
+
+Adapt a native wrapper invocation, or refuse unsafe batch arguments.
+
 ### `engine/frontmatter.py`
 
 Frontmatter parser for Coacus canonical sources.
@@ -439,7 +477,7 @@ Drift check for the routing index (generated-artifacts).
 
 ### `engine/governor/ledger.py`
 
-On-disk concurrency governor with an flock-guarded slot ledger (orchestration-governance).
+On-disk concurrency governor with exclusive ledger transactions (orchestration-governance).
 
 Bounds how many agents may run at once (scoped, configurable limits; fallback 6),
 handles rate-limit (429) by parking a caller as PAUSED for retry, and is the
@@ -477,7 +515,7 @@ The governor's state directory (``GOVERNOR_STATE_DIR`` or a runtime default).
 
 #### `class Ledger`
 
-A file-backed slot ledger guarded by ``fcntl.flock``.
+A file-backed slot ledger serialized by an exclusive file lock.
 
 - `def set_max(self, new_max: int) -> int` — Authoritatively set a new maximum concurrency cap in the ledger.
 - `def acquire(self, caller: str, orchestrator: bool=False, timeout: float=30.0) -> str | None` — Reserve a slot. Returns the token, or None if the cap stayed full.
@@ -487,6 +525,18 @@ A file-backed slot ledger guarded by ``fcntl.flock``.
 - `def clear_paused(self, caller: str | None=None) -> None` — Drop PAUSED rows for ``caller``, or for every caller when ``None``.
 - `def status(self) -> dict` — Return the current running/paused/slots snapshot without reclaiming slots.
 - `def reset(self) -> None` — Clear every record, returning the ledger to an idle state.
+
+### `engine/governor/locking.py`
+
+Host file-lock operations for transactions on a persistent ledger.
+
+#### `def ensure_state_directory(path: Path) -> None`
+
+Create the state directory and restrict its POSIX permission bits.
+
+#### `def exclusive_lock(path: Path) -> Iterator[None]`
+
+Hold the existing whole-file or first-byte lock for one transaction.
 
 ### `engine/guardrail/browsers.py`
 
@@ -714,6 +764,24 @@ Delete the generated policy; a hand-written file of the same name is kept.
 #### `def status(directory: Path) -> str`
 
 ``active``, ``disabled`` (file present, not enabled) or ``absent``.
+
+### `engine/hook_commands.py`
+
+Render Python invocation arguments for command-string hook APIs.
+
+#### `def render_hook_command(argv: list[str], *, dialect: Literal['posix', 'cmd'] | None=None) -> str`
+
+Quote arguments for the host's command parser, including the interpreter.
+
+``argv[1] == OPTIONAL`` marks a hook that must do nothing when its script is gone.
+
+#### `def hook_arguments(command: object, *, strict: bool=True) -> list[str]`
+
+Decode Python hook arguments for ownership checks and diagnostics.
+
+#### `def paths_match(left: str, right: str) -> bool`
+
+Compare hook markers using the native path separator conventions.
 
 ### `engine/provenance.py`
 
@@ -1309,6 +1377,18 @@ Run the schema and hygiene validators; fail on any error.
 
 Parse arguments and dispatch to the selected subcommand.
 
+### `scripts/coacus_bootstrap.py`
+
+Create the Coacus virtual environment and install a verified harness.
+
+#### `def bootstrap(root: Path, harness: str) -> int`
+
+Install the requested harness with the repository virtual environment.
+
+#### `def main(argv: list[str] | None=None, root: Path | None=None) -> int`
+
+Parse the harness target and run the shared Python bootstrap.
+
 ### `scripts/coacus_catalog_mcp.py`
 
 Serve the installed Coacus catalog to Antigravity over MCP stdio.
@@ -1485,16 +1565,14 @@ PT-BR imports are translated in tracked batches).
 
     python3 scripts/coacus_import.py plan      [--source skills|superpowers|agents]
     python3 scripts/coacus_import.py apply     [--source ...]
-    python3 scripts/coacus_import.py normalize
 
 `plan` writes nothing and prints the actions; `apply` performs the copy and
 updates `sources.lock.json`. The import is idempotent: re-running refreshes the
 target and the provenance entry (dedup keyed on source repo/commit/path).
 
-`normalize` adapts an already-imported corpus in place — it needs no source
-checkout. It rewrites the imported Superpowers workflows to Coacus conventions
-(namespace refs, output paths, attribution) and records the change in
-`sources.lock.json`; `apply` runs the same pass after copying.
+Superpowers workflows are curated. Its source entries are consultative and
+excluded from automatic imports. The legacy normalization command reports that
+automatic normalization is disabled.
 
 #### `def plan_skills(manifest: dict) -> list[dict]`
 
@@ -1502,7 +1580,7 @@ Plan the import (or exclusion) of every source skill into the taxonomy.
 
 #### `def plan_superpowers(manifest: dict) -> list[dict]`
 
-Plan the import of the Superpowers workflow collection, namespaced.
+List the upstream workflows as consultative exclusions.
 
 #### `def plan_agents(manifest: dict) -> list[dict]`
 

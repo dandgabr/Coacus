@@ -24,13 +24,22 @@ evidence class. Do not treat them as equally authoritative.
 
 ## Prerequisites & 1-Click Universal Install
 
+Linux is the tested platform. The Python installer applies the same install
+and verification logic on each host. Desktop discovery and command quoting
+use adapters for the vendor's location and hook format.
+
 - Python 3.10+ for core tooling (Python 3.14 is the CI target). The repository-wide language gate additionally requires Python 3.12+, `lingua-language-detector==2.2.0`, and `wordfreq==3.1.1`.
 - Run every command from the repository root.
 
 ### 🌟 1-Click Universal Bootstrap (Recommended)
 
-To verify Python, attempt installation if it is missing, create an isolated `.venv`, install the
-language-gate dependencies, render artifacts, and install into detected harnesses:
+Use the shared bootstrap when a compatible Python interpreter is already installed.
+
+```bash
+python3 scripts/coacus_bootstrap.py
+```
+
+The platform launchers locate or install Python before handing off to that same command.
 
 **Linux / macOS:**
 ```bash
@@ -46,9 +55,9 @@ Pass a harness name to target one installation, for example `./install.sh codex`
 or `.\install.ps1 codex`. Both scripts require Python 3.12 or newer, and may
 need network access to install the language-gate dependencies.
 
-Both entrypoint scripts handle environment detection, virtual environment setup,
-artifact generation (`scripts/coacus.py generate`), and verified installation
-(`scripts/coacus_install.py all --verify-after-install`) in a single step.
+The common Python entrypoint sets up the virtual environment, runs
+`scripts/coacus.py generate`, and installs the requested harness with
+`--verify-after-install`.
 
 ---
 

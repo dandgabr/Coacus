@@ -889,12 +889,6 @@
       "reason": "Human-reviewed English technical title or label is too short or domain-specific for confident automatic classification; exact segment hash pins this individual resolution."
     },
     {
-      "path": "scripts/coacus_install.py",
-      "scope": "segment",
-      "sha256": "8f36cd35f40525338a563299344122194dcb154fe20128607a65ca9354862787",
-      "reason": "Reviewed by the linguistic specialist as an English technical identifier, citation, or structural label that cannot be classified in isolation; this exact hash limits the exception to the reviewed segment."
-    },
-    {
       "path": "scripts/coacus_route.py",
       "scope": "segment",
       "sha256": "f152d5048f6d4de5a957c91c0ba41fcc758f80971d52123dadc5ceb5a122e8b2",

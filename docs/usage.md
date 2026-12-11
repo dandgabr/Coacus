@@ -8,7 +8,15 @@ language gate, which requires `lingua-language-detector==2.2.0` and
 
 ## 🌟 1-Click Universal Bootstrap (Recommended)
 
-Bootstrap Python, the virtual environment, artifact generation, and verified installation:
+The installer is verified on Linux. See the [testing standard](standards/testing.md).
+
+With Python 3.12 or newer, use the common bootstrap.
+
+```bash
+python3 scripts/coacus_bootstrap.py [harness|all]
+```
+
+To locate or install a compatible Python interpreter, use a launcher.
 
 ```bash
 # Linux / macOS

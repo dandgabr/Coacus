@@ -253,8 +253,6 @@ def _extract_comment(line: str, suffix: str, in_block: bool = False) -> tuple[st
         markers.append("//")
     if suffix == ".sql":
         markers.append("--")
-    if suffix in {".html", ".htm", ".xml", ".svg"}:
-        markers.append("<!--")
     quote = ""
     escaped = False
     index = 0
@@ -389,10 +387,9 @@ def _segments(path: Path, text: str) -> list[tuple[int, str]]:
                                              if re.match(r"^\s*description\s*:", line)), 2)
                     metadata_segments.append((description_line, str(description)))
                 lines = text.splitlines()
-                if lines and lines[0].strip() == "---":
-                    closing = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
-                    if closing is not None:
-                        text = "\n" * (closing + 1) + "\n".join(lines[closing + 1:])
+                # Successful parsing requires a closing delimiter at column zero.
+                closing = lines.index("---", 1)
+                text = "\n" * (closing + 1) + "\n".join(lines[closing + 1:])
         except FrontmatterError:
             pass
         prose_source = []
@@ -518,8 +515,7 @@ def _segments(path: Path, text: str) -> list[tuple[int, str]]:
                         values.append(item)
                 elif isinstance(item, dict):
                     for key, value in item.items():
-                        if isinstance(key, str):
-                            collect(value, key.lower())
+                        collect(value, key.lower())
                 elif isinstance(item, list):
                     for value in item:
                         collect(value, field)
@@ -621,8 +617,6 @@ def _word_frequency_evidence(value: str) -> tuple[str, float, float] | None:
         for lang in _WORD_FREQUENCY_LANGUAGES
     }
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
-    if len(ranked) < 2:
-        return None
     return ranked[0][0], ranked[0][1], ranked[0][1] - ranked[1][1]
 
 

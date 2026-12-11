@@ -9,7 +9,6 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -17,24 +16,18 @@ from unittest.mock import MagicMock, patch
 class TestSecretsRunner(unittest.TestCase):
     def test_verified_archives_extract_only_the_executable(self) -> None:
         from scripts.coacus_secrets import install_binary
-        for windows in (False, True):
-            with self.subTest(windows=windows), tempfile.TemporaryDirectory() as tmp:
-                buffer = io.BytesIO()
-                name = "gitleaks.exe" if windows else "gitleaks"
-                if windows:
-                    with zipfile.ZipFile(buffer, "w") as archive:
-                        archive.writestr(name, b"binary")
-                        archive.writestr("../../escape", b"ignore")
-                else:
-                    with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
-                        member = tarfile.TarInfo(name)
-                        member.size = 6
-                        archive.addfile(member, io.BytesIO(b"binary"))
-                content = buffer.getvalue()
-                target = Path(tmp) / name
-                install_binary(content, hashlib.sha256(content).hexdigest(), target)
-                self.assertEqual(target.read_bytes(), b"binary")
-                self.assertEqual([p.name for p in target.parent.iterdir()], [name])
+        with tempfile.TemporaryDirectory() as tmp:
+            buffer = io.BytesIO()
+            with tarfile.open(fileobj=buffer, mode="w:gz") as archive:
+                for name, data in (("gitleaks", b"binary"), ("unrelated.txt", b"ignore")):
+                    member = tarfile.TarInfo(name)
+                    member.size = len(data)
+                    archive.addfile(member, io.BytesIO(data))
+            content = buffer.getvalue()
+            target = Path(tmp) / "gitleaks"
+            install_binary(content, hashlib.sha256(content).hexdigest(), target)
+            self.assertEqual(target.read_bytes(), b"binary")
+            self.assertEqual(list(target.parent.iterdir()), [target])
 
     def test_staging_excludes_untracked_and_symlink_targets(self) -> None:
         from scripts.coacus_secrets import stage_tracked_files

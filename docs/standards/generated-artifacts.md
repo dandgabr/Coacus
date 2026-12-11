@@ -15,7 +15,8 @@ Contributors add canonical sources and run `generate`. They do not edit counts,
 tables or entries by hand. Inherited inventory drift is reconciled by
 regeneration, not by patching the catalog.
 
-`catalog/catalog.json` carries a `counts` object. `python3 scripts/coacus.py
+`catalog/catalog.json` declares integer schema version `1` and carries a
+`counts` object. `python3 scripts/coacus.py
 completeness` compares those counts against a fresh build from live disk and
 reports any mismatch as a gap.
 

@@ -84,25 +84,6 @@ class TestGovernorHook(unittest.TestCase):
                         self.assertEqual(json.loads(result.stdout)["decision"], "deny")
                     self.assertEqual(ledger.status()["running"], 1)
 
-    def test_windows_spawn_denied_without_initializing_ledger(self) -> None:
-        for tool, args in (("task", {}), ("invoke_subagent", {}),
-                           ("manage_subagents", {"Action": "spawn"}),
-                           ("manage_subagents", {"Action": "kill"}),
-                           ("manage_subagents", {"Action": "list"}),
-                           ("manage_subagents", {"Action": "kill_all"})):
-            with self.subTest(tool=tool, args=args), \
-                 patch.object(coacus_governor_hook.os, "name", "nt"), \
-                 patch("engine.governor.ledger.Ledger", side_effect=AssertionError("must not initialize")) as ledger, \
-                 patch.object(sys, "argv", ["hook", "pretool"]), \
-                 patch.object(sys, "stdin", io.StringIO(json.dumps({"toolCall": {"name": tool, "args": args}}))), \
-                 patch.object(sys, "stdout", new_callable=io.StringIO) as output:
-                self.assertEqual(coacus_governor_hook.main(), 0)
-                response = json.loads(output.getvalue())
-                self.assertEqual(response["decision"], "allow" if args.get("Action") in ("kill", "list", "kill_all") else "deny")
-                if response["decision"] == "deny":
-                    self.assertIn("correlate", response["reason"])
-                ledger.assert_not_called()
-
     def test_vendor_action_casing_and_conflict(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             for args, expected in (({"Action": "spawn"}, "deny"),

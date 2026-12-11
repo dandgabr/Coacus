@@ -9,7 +9,9 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 from urllib.parse import urlsplit
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'methodology/workflows/brainstorming/scripts/server.py'
@@ -19,9 +21,7 @@ SECURE_IO = os.open in os.supports_dir_fd and hasattr(os, 'O_NOFOLLOW') and hasa
 
 
 class PythonServerTests(unittest.TestCase):
-    def test_unsupported_platform_fails_closed(self):
-        if SECURE_IO:
-            self.skipTest('secure descriptor-relative I/O available')
+    def test_missing_secure_io_capability_is_refused(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location('brainstorm_unsupported', SCRIPT)
         module = importlib.util.module_from_spec(spec)
@@ -30,11 +30,22 @@ class PythonServerTests(unittest.TestCase):
             module.CONTENT = Path(tmp)
             module.STATE = Path(tmp)
             (module.CONTENT / 'screen').write_text('protected')
-            with self.assertRaisesRegex(OSError, 'secure content reads are unavailable'):
-                module.safe_read('screen')
-            with self.assertRaisesRegex(OSError, 'secure state writes are unavailable'):
-                module.safe_state_write('screen', 'replacement')
-            self.assertEqual((module.CONTENT / 'screen').read_text(), 'protected')
+            for missing in ('supports_dir_fd', 'O_NOFOLLOW', 'O_DIRECTORY'):
+                with self.subTest(missing=missing):
+                    fake_open = mock.Mock(side_effect=AssertionError('must refuse before opening files'))
+                    capabilities = dict(vars(os), open=fake_open, supports_dir_fd={fake_open})
+                    if missing == 'supports_dir_fd':
+                        capabilities[missing] = set()
+                    else:
+                        capabilities.pop(missing, None)
+                    with mock.patch.object(module, 'os', SimpleNamespace(**capabilities)):
+                        with self.assertRaisesRegex(OSError, 'secure content reads are unavailable'):
+                            module.safe_read('screen')
+                        with self.assertRaisesRegex(OSError, 'secure state writes are unavailable'):
+                            module.safe_state_write('screen', 'replacement')
+                    fake_open.assert_not_called()
+                    self.assertEqual((module.CONTENT / 'screen').read_text(), 'protected')
+
     @unittest.skipUnless(SECURE_IO, 'secure descriptor-relative I/O unavailable')
     def test_safe_read_contains_names_and_rejects_links(self):
         import importlib.util
@@ -168,6 +179,8 @@ class PythonServerTests(unittest.TestCase):
     def test_first_screen_created_at_readiness_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             code = """import builtins, json, os, runpy, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(sys.argv[1]).parent))
 original = builtins.print
 def report(*args, **kwargs):
     if args and isinstance(args[0], str) and 'server-started' in args[0]:
@@ -180,9 +193,11 @@ runpy.run_path(sys.argv[1], run_name='__main__')
             proc = subprocess.Popen([sys.executable, '-c', code, str(SCRIPT)], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             try:
                 json.loads(proc.stdout.readline())
-                import select
-                self.assertTrue(select.select([proc.stdout], [], [], 3)[0])
-                self.assertEqual(json.loads(proc.stdout.readline())['type'], 'screen-added')
+                from queue import Queue
+                from threading import Thread
+                reports = Queue()
+                Thread(target=lambda: reports.put(proc.stdout.readline()), daemon=True).start()
+                self.assertEqual(json.loads(reports.get(timeout=3))['type'], 'screen-added')
             finally:
                 proc.terminate()
                 proc.wait(timeout=5)

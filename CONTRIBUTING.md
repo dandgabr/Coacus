@@ -34,6 +34,9 @@ The exact steps per artifact type are in [`docs/extending.md`](docs/extending.md
 
 ## Local validation
 
+Run release verification on Linux. The [testing standard](docs/standards/testing.md)
+lists the focused Python floor tests, generated-input checks and fault probes.
+
 Run the full gate before opening a pull request:
 
 ```bash

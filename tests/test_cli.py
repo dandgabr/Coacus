@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +12,7 @@ from unittest.mock import patch
 from scripts import coacus
 
 from tests.support import SAMPLE_AGENT, SAMPLE_SKILL
+from tests.test_toon import VALID
 
 
 def make_repo(tmp: Path) -> Path:
@@ -68,6 +71,20 @@ class TestCliGenerate(unittest.TestCase):
         )
         self.assertEqual(coacus.cmd_generate(root=self.root), 1)
         self.assertFalse((self.root / ".agents").exists())
+
+
+class TestCliToon(unittest.TestCase):
+    def test_duplicate_field_prints_error_and_returns_nonzero(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "handoff.toon"
+            path.write_text(VALID + "@CTX: another task\n", encoding="utf-8")
+            script = Path(coacus.__file__).resolve()
+            result = subprocess.run(
+                [sys.executable, str(script), "toon", str(path)],
+                capture_output=True, text=True, timeout=10,
+            )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("duplicate field @CTX", result.stdout)
 
 
 class TestCliRefresh(unittest.TestCase):

@@ -126,7 +126,7 @@ class TestHygiene(unittest.TestCase):
         errors = hygiene.validate(self.root)
         self.assertTrue(any("tool name" in e for e in errors))
 
-    def test_windows_absolute_path_is_rejected(self) -> None:
+    def test_absolute_drive_path_with_backslashes_is_rejected(self) -> None:
         skill = self._skill()
         skill.write_text(
             skill.read_text(encoding="utf-8") + "\nOpen C:\\Users\\dev\\file.md\n",
@@ -135,7 +135,7 @@ class TestHygiene(unittest.TestCase):
         errors = hygiene.validate(self.root)
         self.assertTrue(any("absolute path" in e for e in errors))
 
-    def test_forward_slash_windows_path_is_rejected(self) -> None:
+    def test_absolute_drive_path_with_forward_slashes_is_rejected(self) -> None:
         skill = self._skill()
         skill.write_text(
             skill.read_text(encoding="utf-8") + "\nOpen C:/Users/dev/file.md\n",

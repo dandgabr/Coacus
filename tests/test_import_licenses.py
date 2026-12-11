@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
+import io
+import json
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
 
 from scripts import coacus_import
 
@@ -56,6 +62,33 @@ class TestRelabelLicenses(unittest.TestCase):
 
     def test_empty_lock_is_safe(self) -> None:
         self.assertEqual(coacus_import._relabel_licenses({}, {"licenses": {}}), 0)
+
+
+class TestConsultativeImport(unittest.TestCase):
+    def test_plan_reports_consultative_workflows_without_importing_them(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            repo = workspace / "coacus"
+            repo.mkdir()
+            external = workspace / "upstream" / "skills/example/SKILL.md"
+            external.parent.mkdir(parents=True)
+            external.write_text("# Example\n", encoding="utf-8")
+            manifest = repo / "import.json"
+            manifest.write_text(json.dumps({
+                "source_repos": {"superpowers": "{workspace}/upstream"},
+            }), encoding="utf-8")
+            with patch.object(coacus_import, "MANIFEST", manifest), \
+                 patch.object(coacus_import, "ROOT", repo), \
+                 patch.dict("os.environ", {"COACUS_WORKSPACE": tmp}):
+                with redirect_stdout(io.StringIO()) as plan:
+                    self.assertEqual(coacus_import.main(["plan", "--source", "superpowers"]), 0)
+                with redirect_stdout(io.StringIO()) as apply:
+                    self.assertEqual(coacus_import.main(["apply", "--source", "superpowers"]), 0)
+            self.assertEqual(json.loads(plan.getvalue())["counts"], {"exclude": 1})
+            self.assertEqual(json.loads(plan.getvalue())["excluded"], ["example"])
+            self.assertEqual(json.loads(apply.getvalue())["imported_files"], 0)
+            self.assertEqual(list(repo.iterdir()), [manifest])
+            self.assertEqual(external.read_text(encoding="utf-8"), "# Example\n")
 
 
 if __name__ == "__main__":

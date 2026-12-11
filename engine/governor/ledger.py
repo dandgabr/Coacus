@@ -1,4 +1,4 @@
-"""On-disk concurrency governor with an flock-guarded slot ledger (orchestration-governance).
+"""On-disk concurrency governor with exclusive ledger transactions (orchestration-governance).
 
 Bounds how many agents may run at once (scoped, configurable limits; fallback 6),
 handles rate-limit (429) by parking a caller as PAUSED for retry, and is the
@@ -25,8 +25,9 @@ import re
 import tempfile
 import time
 import uuid
-from contextlib import contextmanager
 from pathlib import Path
+
+from engine.governor.locking import ensure_state_directory, exclusive_lock
 
 DEFAULT_MAX_TOTAL = 6
 POLL_SECONDS = 0.2
@@ -145,7 +146,7 @@ def _lease_seconds() -> int:
 
 
 class Ledger:
-    """A file-backed slot ledger guarded by ``fcntl.flock``."""
+    """A file-backed slot ledger serialized by an exclusive file lock."""
 
     def __init__(
         self,
@@ -155,7 +156,7 @@ class Ledger:
         scope: str = "global",
         model: str | None = None,
     ):
-        """Open the ledger, creating its directory with owner-only permissions."""
+        """Open the ledger and prepare its state directory."""
         self.scope = (scope or "global").strip().lower()
         self.model = model
         self.dir = Path(directory) if directory else state_dir()
@@ -168,39 +169,8 @@ class Ledger:
         file_suffix = "" if self.scope == "global" else f"-{self.scope}"
         self.path = self.dir / f"ledger{file_suffix}"
         self.lock_path = self.dir / f"ledger{file_suffix}.lock"
-        self.dir.mkdir(parents=True, exist_ok=True)
-        if os.name != "nt":
-            os.chmod(self.dir, 0o700)
+        ensure_state_directory(self.dir)
         self.lock_path.touch(exist_ok=True)
-
-    # -- locking ---------------------------------------------------------
-
-    @contextmanager
-    def _locked(self):
-        fd = os.open(self.lock_path, os.O_RDWR | os.O_CREAT, 0o600)
-        unlock = None
-        try:
-            try:
-                import fcntl  # POSIX
-
-                fcntl.flock(fd, fcntl.LOCK_EX)
-
-                def unlock() -> None:
-                    fcntl.flock(fd, fcntl.LOCK_UN)
-            except ImportError:  # pragma: no cover - Windows fallback
-                import msvcrt
-
-                os.lseek(fd, 0, os.SEEK_SET)
-                msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
-
-                def unlock() -> None:
-                    os.lseek(fd, 0, os.SEEK_SET)
-                    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
-            yield
-        finally:
-            if unlock is not None:
-                unlock()
-            os.close(fd)
 
     # -- storage ---------------------------------------------------------
 
@@ -229,7 +199,7 @@ class Ledger:
     def set_max(self, new_max: int) -> int:
         """Authoritatively set a new maximum concurrency cap in the ledger."""
         cap = max(int(new_max), 1)
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             _, records = self._read()
             self._write(cap, records)
             self.requested_max = cap
@@ -269,7 +239,7 @@ class Ledger:
         self._validate_caller(caller)
         deadline = time.monotonic() + float(timeout)
         while True:
-            with self._locked():
+            with exclusive_lock(self.lock_path):
                 max_total, records = self._read()
                 existing = self._token_for(records, caller)
                 if existing:
@@ -290,7 +260,7 @@ class Ledger:
     def release(self, caller: str, token: str | None = None) -> None:
         """Release caller's slot; if supplied, the token must match atomically."""
         self._validate_caller(caller)
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             max_total, records = self._read()
             remaining = [
                 r
@@ -308,7 +278,7 @@ class Ledger:
         existing PAUSED row for the same caller is replaced, not duplicated.
         """
         self._validate_caller(caller)
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             max_total, records = self._read()
             was_running = any(
                 r.startswith("RUNNING ") and r.split()[1] == caller
@@ -331,7 +301,7 @@ class Ledger:
 
     def paused(self) -> list[dict]:
         """Callers parked for retry, with a backoff hint (2s -> 60s)."""
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             _, records = self._read()
             result = []
             for record in records:
@@ -346,7 +316,7 @@ class Ledger:
 
     def clear_paused(self, caller: str | None = None) -> None:
         """Drop PAUSED rows for ``caller``, or for every caller when ``None``."""
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             max_total, records = self._read()
             if caller:
                 records = [
@@ -360,7 +330,7 @@ class Ledger:
 
     def status(self) -> dict:
         """Return the current running/paused/slots snapshot without reclaiming slots."""
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             max_total, records = self._read()
             running = self._running(records)
             paused = [r for r in records if r.startswith("PAUSED ")]
@@ -377,5 +347,5 @@ class Ledger:
 
     def reset(self) -> None:
         """Clear every record, returning the ledger to an idle state."""
-        with self._locked():
+        with exclusive_lock(self.lock_path):
             self._write(self.requested_max, [])

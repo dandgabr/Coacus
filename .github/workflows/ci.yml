@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: "Runner to use (e.g. ubuntu-latest, self-hosted)"
+        description: "Linux runner label (e.g. ubuntu-latest)"
         required: false
         default: ""
 
@@ -24,12 +24,18 @@ jobs:
     runs-on: ${{ inputs.runner || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
+      - name: Require a Linux runner
+        if: ${{ runner.os != 'Linux' }}
+        run: exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
       - name: install required language detector
         run: python -m pip install --disable-pip-version-check lingua-language-detector==2.2.0 wordfreq==3.1.1
       - name: validate sources
@@ -42,12 +48,25 @@ jobs:
         run: python scripts/coacus.py completeness
       - name: tests
         run: python -m unittest discover -s tests
+      - name: JavaScript helper test
+        shell: bash
+        run: |
+          report=$(mktemp)
+          trap 'rm -f "$report"' EXIT
+          node --experimental-test-coverage \
+            --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 \
+            --test-coverage-include='**/brainstorming/scripts/helper.js' \
+            --test tests/test_brainstorm_helper.js | tee "$report"
+          grep -E '(^|[[:space:]])helper[.]js[[:space:]]*[|]' "$report"
 
   secrets:
     name: secrets
     runs-on: ${{ inputs.runner || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
+      - name: Require a Linux runner
+        if: ${{ runner.os != 'Linux' }}
+        run: exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -63,19 +82,25 @@ jobs:
     runs-on: ${{ inputs.runner || vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
+      - name: Require a Linux runner
+        if: ${{ runner.os != 'Linux' }}
+        run: exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.14'
-      - name: run portable hook and workflow contracts
-        run: python -m unittest tests.test_python_only_hooks tests.test_python_only_validator tests.test_workflow_helpers tests.test_governor_hook tests.test_secrets_runner
-      # The installer test module uses tomllib; keep the hook floor at 3.10
-      # and run installer contracts on the same interpreter as the full suite.
+          python-version: '3.10'
+      - name: test hook contracts at the Python floor
+        run: python -m unittest tests.test_hooks_isolated tests.test_bootstrap_entrypoints tests.test_governor_hook tests.test_input_properties
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: run portable hook and workflow contracts
+        run: python -m unittest tests.test_python_only_hooks tests.test_python_only_validator tests.test_workflow_helpers tests.test_governor_hook tests.test_secrets_runner
       - name: run portable legacy migration contracts
         run: >-
           python -m unittest

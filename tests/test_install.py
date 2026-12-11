@@ -228,38 +228,6 @@ class TestInstaller(unittest.TestCase):
                                              {"hooks": {"SessionStart": []}}, markers)
         self.assertIn(user, merged["hooks"]["SessionStart"])
 
-    def test_windows_hook_marker_accepts_native_separators(self) -> None:
-        import base64
-        argv = [r"C:\Example\scripts\coacus_session_start.py"]
-        encoded = base64.b64encode(json.dumps(argv).encode()).decode()
-        shim = ("import base64,json,runpy,sys;"
-                f"sys.argv=json.loads(base64.b64decode('{encoded}'));"
-                "runpy.run_path(sys.argv[0],run_name='__main__')")
-        entry = {"command": f'"python.exe" -c "{shim}"'}
-        with patch.object(coacus_install.os, "name", "nt"):
-            self.assertTrue(coacus_install._entry_owned(entry, {"C:/Example/scripts/coacus_session_start.py"}))
-            self.assertFalse(coacus_install._entry_owned(entry, {"C:/Other/scripts/coacus_session_start.py"}))
-
-    def test_windows_hook_shim_reinstall_and_uninstall(self) -> None:
-        import base64
-        argv = [str(self.root / "scripts/coacus_session_start.py"), "payload"]
-        encoded = base64.b64encode(json.dumps(argv).encode()).decode()
-        shim = ("import base64,json,runpy,sys;"
-                f"sys.argv=json.loads(base64.b64decode('{encoded}'));"
-                "runpy.run_path(sys.argv[0],run_name='__main__')")
-        owned = {"hooks": [{"command": f'"python.exe" -c "{shim}"'}]}
-        unrelated = {"hooks": [{"command": f'"python.exe" -c "print(1)" {argv[0]}'}]}
-        markers = coacus_install._hook_owner_markers(self.root, "codex")
-        self.assertTrue(coacus_install._entry_owned(owned, markers))
-        self.assertFalse(coacus_install._entry_owned(unrelated, markers))
-        fragment = {"hooks": {"SessionStart": [owned]}}
-        existing = {"hooks": {"SessionStart": [owned, unrelated]}}
-        merged = coacus_install._merge_hooks(existing, fragment, markers)
-        merged = coacus_install._merge_hooks(merged, fragment, markers)
-        self.assertEqual(merged["hooks"]["SessionStart"], [unrelated, owned])
-        stripped = coacus_install._strip_hooks(merged, markers)
-        self.assertEqual(stripped["hooks"]["SessionStart"], [unrelated])
-
     def test_unrelated_session_script_is_not_owned(self) -> None:
         markers = coacus_install._hook_owner_markers(self.root, "codex")
         for script in ("coacus_session_start.py", "coacus_guard.py"):
@@ -1909,48 +1877,6 @@ class TestDesktopHarnessSupport(unittest.TestCase):
         self.root = make_repo(self.tmp)
         self.home = self.tmp / "userhome"
         self.home.mkdir()
-
-    def test_detect_desktop_windows(self) -> None:
-        from unittest import mock
-        appdata = self.home / "AppData" / "Roaming"
-        localappdata = self.home / "AppData" / "Local"
-        appdata.mkdir(parents=True)
-        localappdata.mkdir(parents=True)
-
-        env = {
-            "APPDATA": str(appdata),
-            "LOCALAPPDATA": str(localappdata),
-        }
-        with mock.patch("sys.platform", "win32"), mock.patch.dict(os.environ, env, clear=True), mock.patch("shutil.which", return_value=None):
-            # Initially none detected
-            self.assertFalse(coacus_install.harness_present("antigravity", home=self.home))
-            self.assertFalse(coacus_install.harness_present("claude-code", home=self.home))
-            self.assertFalse(coacus_install.harness_present("codex", home=self.home))
-            self.assertFalse(coacus_install.harness_present("opencode", home=self.home))
-
-            # Simulate Antigravity Desktop
-            exe = localappdata / "Programs" / "Antigravity" / "Antigravity.exe"
-            exe.parent.mkdir(parents=True)
-            exe.write_text("dummy", encoding="utf-8")
-            self.assertTrue(coacus_install.harness_present("antigravity", home=self.home))
-
-            # Simulate Claude Desktop
-            cfg = appdata / "Claude" / "claude_desktop_config.json"
-            cfg.parent.mkdir(parents=True)
-            cfg.write_text("{}", encoding="utf-8")
-            self.assertTrue(coacus_install.harness_present("claude-code", home=self.home))
-
-            # Simulate Codex Desktop
-            codex_exe = localappdata / "Programs" / "Codex" / "Codex.exe"
-            codex_exe.parent.mkdir(parents=True)
-            codex_exe.write_text("dummy", encoding="utf-8")
-            self.assertTrue(coacus_install.harness_present("codex", home=self.home))
-
-            # Simulate OpenCode Desktop
-            opencode_dir = appdata / "opencode"
-            opencode_dir.mkdir(parents=True)
-            self.assertTrue(coacus_install.harness_present("opencode", home=self.home))
-
 
     def test_claude_desktop_alias_and_config_provisioning(self) -> None:
         from unittest import mock

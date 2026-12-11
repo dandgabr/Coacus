@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import base64
 import json
 import os
-import re
 import shlex
 import subprocess
 import sys
@@ -63,10 +61,12 @@ class TestInstalledCommands(unittest.TestCase):
 
     def test_the_antigravity_governor_hook_is_isolated_too(self) -> None:
         text = coacus_install._antigravity_hooks_json(REPO, sys.executable)
-        commands = re.findall(r'"command": "([^"]+)"', text)
-        self.assertTrue(commands)
-        for command in commands:
-            self.assertEqual(shlex.split(command)[1], "-I")
+        events = json.loads(text)["coacus-governor"]
+        self.assertEqual(set(events), {"PreToolUse", "PostToolUse", "PreInvocation"})
+        for event, entries in events.items():
+            with self.subTest(event=event):
+                raw = entries[0].get("hooks", entries)[0]["command"]
+                self.assertEqual(shlex.split(raw)[1], "-I")
 
     def test_a_tab_after_the_placeholder_is_still_isolated(self) -> None:
         rendered = coacus_install._hook_substitute(
@@ -106,7 +106,7 @@ class TestRunsIsolated(unittest.TestCase):
         json.loads(result.stdout)
 
 
-class TestOwnershipAndWindows(unittest.TestCase):
+class TestHookOwnership(unittest.TestCase):
     MARKER = f"{REPO.as_posix()}/scripts/coacus_guard.py"
 
     def test_an_isolated_entry_and_an_old_plain_one_are_both_ours(self) -> None:
@@ -123,21 +123,6 @@ class TestOwnershipAndWindows(unittest.TestCase):
         fragment = {"hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": new}]}]}}
         merged = coacus_install._merge_hooks(existing, fragment, {self.MARKER})
         self.assertEqual([e["hooks"][0]["command"] for e in merged["hooks"]["PreToolUse"]], [new])
-
-    def test_the_windows_form_isolates_and_keeps_the_script_first(self) -> None:
-        with mock.patch.object(coacus_install.os, "name", "nt"):
-            command = coacus_install._command(["C:/Python/python.exe", "-I", "C:/repo/scripts/coacus_guard.py", "--event", "tool.pre"])
-        self.assertTrue(command.startswith('"C:/Python/python.exe" -I -c '))
-        encoded = re.search(r"b64decode\('([^']+)'\)", command).group(1)
-        self.assertEqual(json.loads(base64.b64decode(encoded))[0], "C:/repo/scripts/coacus_guard.py")
-        self.assertTrue(coacus_install._entry_owned({"hooks": [{"type": "command", "command": command}]},
-                                                    {"C:/repo/scripts/coacus_guard.py"}))
-
-    def test_the_windows_form_without_the_marker_keeps_its_old_shape(self) -> None:
-        with mock.patch.object(coacus_install.os, "name", "nt"):
-            command = coacus_install._command(["C:/Python/python.exe", "C:/repo/scripts/x.py"])
-        self.assertTrue(command.startswith('"C:/Python/python.exe" -c '))
-
 
 if __name__ == "__main__":
     unittest.main()
