@@ -4,12 +4,18 @@ from __future__ import annotations
 
 import io
 import os
+import shlex
+import subprocess
+import sys
+import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
 from engine.router import Candidate
 from scripts.coacus_route import DEFAULT_INTERACTIVE_TOP, detect_harness, format_candidates, main
+from tests.test_router import _repo_with_index
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -100,6 +106,12 @@ class TestCoacusRouteUX(unittest.TestCase):
         )
         self.assertIn("and 1 more candidates (use --all or --top <N> to view all)", output)
 
+    def test_candidate_without_summary_still_displays_recommendation(self) -> None:
+        candidate = Candidate("sample-agent", "roles", 1.0, [], "")
+        output = format_candidates([candidate])
+        self.assertIn("PRIMARY RECOMMENDATION: sample-agent", output)
+        self.assertIn("Matched triggers: general", output)
+
     def test_cli_main_raw_flag(self) -> None:
         """Passing --raw outputs TSV to stdout."""
         stdout = io.StringIO()
@@ -173,6 +185,69 @@ class TestQuickActionHarness(unittest.TestCase):
     def test_claude_code_is_detected_from_its_session_marker(self) -> None:
         self.assertEqual(detect_harness(ROOT, {"CLAUDECODE": "1"}), "claude-code")
         self.assertIsNone(detect_harness(ROOT, {"CODEX_HOME": "/x"}))
+
+
+class TestRoutingCommands(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = _repo_with_index(Path(directory.name))
+
+    def run_command(self, *arguments: str, tty: bool = False) -> tuple[int, str, str]:
+        output, errors = io.StringIO(), io.StringIO()
+        with patch("scripts.coacus_route.ROOT", self.root), redirect_stdout(output), redirect_stderr(errors):
+            with patch.object(output, "isatty", return_value=tty):
+                status = main(list(arguments))
+        return status, output.getvalue(), errors.getvalue()
+
+    def test_list_and_explicit_selection_report_independent_results(self) -> None:
+        self.assertEqual(
+            self.run_command("--list", "--category", "data", "--grep", "databases"),
+            (0, "database-agent\tdata\tHandles databases.\n", ""),
+        )
+        status, stdout, stderr = self.run_command("--agents", "banco,unknown-name")
+        self.assertEqual(status, 1)
+        self.assertEqual(stdout, "database-agent\tdata\n")
+        self.assertIn("unknown agent 'unknown-name'", stderr)
+
+    def test_interactive_no_match_is_reported_on_stderr_even_if_miss_log_fails(self) -> None:
+        with patch("engine.improve.sources.route_miss.record_miss", side_effect=OSError("Cannot write route log")):
+            self.assertEqual(
+                self.run_command("xylophonic", tty=True),
+                (1, "", "no agent above the score threshold\n"),
+            )
+
+    def test_rerank_is_applied_before_governor_limit(self) -> None:
+        command = shlex.join([sys.executable, "-c", "print('sample-agent')"])
+        with patch("scripts.coacus_route._free_slots", return_value=1):
+            status, stdout, stderr = self.run_command(
+                "sample database", "--raw", "--top", "2", "--max-slots", "--rerank", command
+            )
+        self.assertEqual((status, stderr), (0, ""))
+        self.assertEqual(len(stdout.splitlines()), 1)
+        self.assertEqual(stdout.split("\t")[1], "sample-agent")
+
+    def test_governor_capacity_limits_results_and_unavailable_ledger_allows_none(self) -> None:
+        ledger = self.root / "ledger"
+        with patch.dict(os.environ, {"GOVERNOR_STATE_DIR": str(ledger), "COACUS_MAX_GLOBAL": "1"}):
+            status, stdout, errors = self.run_command("sample database", "--raw", "--max-slots")
+        self.assertEqual((status, errors), (0, ""))
+        self.assertEqual([line.split("\t")[1] for line in stdout.splitlines()], ["database-agent"])
+
+        blocked = self.root / "unwritable-ledger"
+        blocked.touch()
+        with patch.dict(os.environ, {"GOVERNOR_STATE_DIR": str(blocked)}):
+            status, stdout, errors = self.run_command("sample database", "--raw", "--max-slots")
+        self.assertEqual((status, stdout.strip(), errors), (0, "", ""))
+
+    def test_entrypoint_requires_a_selection_mode(self) -> None:
+        script = ROOT / "scripts/coacus_route.py"
+        result = subprocess.run(
+            [sys.executable, str(script)], cwd=self.root, text=True, capture_output=True, timeout=10
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("provide a prompt, --list, or --agents", result.stderr)
 
 
 if __name__ == "__main__":

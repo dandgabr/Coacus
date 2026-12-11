@@ -1,12 +1,11 @@
-import os
 import shlex
 import tempfile
-from pathlib import Path
 import sys
 import time
 import unittest
 
 from scripts import coacus_eval
+from tests.test_eval_process_cleanup import descendant_probe
 
 
 def command(code):
@@ -22,27 +21,22 @@ class OutputLimitsTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(SystemExit):
                 coacus_eval.main(['validate', '--timeout', value])
 
-    @unittest.skipUnless(os.name == 'posix', 'requires POSIX process groups')
     def test_descendant_killed_after_parent_exits_with_inherited_pipe(self):
         with tempfile.TemporaryDirectory() as directory:
-            marker = Path(directory) / 'survived'
-            child = f'import time; from pathlib import Path; time.sleep(1); Path({str(marker)!r}).touch()'
-            parent = f'import subprocess, sys; subprocess.Popen([sys.executable, "-c", {child!r}])'
-            result = coacus_eval._bounded_run(command(parent), .15)
+            argv, assert_stopped = descendant_probe(directory)
+            result = coacus_eval._bounded_run(argv, 2)
+            self.assertEqual(result[2], 0)
             self.assertEqual(result[3], 'TIMEOUT')
-            time.sleep(1.2)
-            self.assertFalse(marker.exists())
+            assert_stopped(self)
 
-    @unittest.skipUnless(os.name == 'posix', 'requires POSIX process groups')
     def test_descendant_killed_on_output_limit(self):
         with tempfile.TemporaryDirectory() as directory:
-            marker = Path(directory) / 'survived'
-            child = f'import time; from pathlib import Path; time.sleep(1); Path({str(marker)!r}).touch()'
-            parent = f'import subprocess, sys; subprocess.Popen([sys.executable, "-c", {child!r}]); sys.stdout.write("x" * 2000000); sys.stdout.flush()'
-            result = coacus_eval._bounded_run(command(parent), 5)
+            argv, assert_stopped = descendant_probe(
+                directory, parent_output='sys.stdout.write("x" * 2000000); sys.stdout.flush()',
+            )
+            result = coacus_eval._bounded_run(argv, 8)
             self.assertEqual(result[3], 'OUTPUT_LIMIT')
-            time.sleep(1.2)
-            self.assertFalse(marker.exists())
+            assert_stopped(self)
 
     def test_harness_rejects_oversized_stdout_and_stderr(self):
         for stream in ('stdout', 'stderr'):
@@ -64,9 +58,13 @@ class OutputLimitsTests(unittest.TestCase):
         scenario = {'rubric': ['rule']}
         for stream in ('stdout', 'stderr'):
             with self.subTest(stream=stream):
-                code = f'import sys; sys.stdin.read(); sys.{stream}.write("x" * 2000000); print(\'{{"verdicts": [true]}}\')'
+                code = (
+                    f'import sys; sys.stdin.read(); sys.{stream}.write(" " * 2000000); '
+                    'print(\'{"verdicts": [true]}\')'
+                )
                 result = coacus_eval._strict_judge(scenario, 'ok', shlex.join(command(code)), False, {})
                 self.assertFalse(result['passed'])
+                self.assertEqual(result['reason_code'], 'OUTPUT_LIMIT')
 
     def test_strict_judge_accepts_valid_output(self):
         code = 'import sys; sys.stdin.read(); print(\'{"verdicts": [true]}\')'

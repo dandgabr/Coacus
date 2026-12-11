@@ -41,6 +41,13 @@ class TestToon(unittest.TestCase):
         errors = toon.validate(text)
         self.assertTrue(any("unknown field" in e for e in errors))
 
+    def test_repeated_required_or_optional_field_is_rejected(self) -> None:
+        for field in ("@CTX", "@ACTION_NEEDED"):
+            with self.subTest(field=field):
+                duplicate = VALID + f"{field}: second value\n"
+                self.assertEqual(toon.validate(duplicate), [f"duplicate field {field}"])
+                self.assertFalse(toon.is_valid(duplicate))
+
     def test_absolute_path_in_files_is_rejected(self) -> None:
         text = VALID.replace(
             "@FILES: engine/governor/ledger.py:1-120;tests/test_governor.py:1-90",
@@ -58,7 +65,22 @@ class TestToon(unittest.TestCase):
         self.assertTrue(any("secret" in e for e in errors))
 
     def test_empty_payload(self) -> None:
-        self.assertTrue(toon.validate("no fields here"))
+        self.assertEqual(toon.validate("no fields here"), ["payload has no @FIELD lines"])
+
+    def test_comments_and_blank_file_entries_are_ignored(self) -> None:
+        text = VALID.replace("@FILES: ", "@FILES: ; ")
+        self.assertEqual(toon.validate("\nTask handoff\n" + text), [])
+
+    def test_present_but_empty_required_field_is_rejected(self) -> None:
+        text = VALID.replace("@STATUS: OK", "@STATUS: ")
+        self.assertEqual(toon.validate(text), ["@STATUS is empty"])
+
+    def test_parent_directory_in_relative_path_is_rejected(self) -> None:
+        text = VALID.replace("engine/governor/ledger.py", "engine/../ledger.py")
+        self.assertEqual(
+            toon.validate(text),
+            ["@FILES path must not escape upward: 'engine/../ledger.py'"],
+        )
 
     def test_optional_fields_may_be_absent(self) -> None:
         text = "@FROM: a\n@TO: b\n@STATUS: NEED_INFO\n@CTX: c\n@SUMMARY: s\n"

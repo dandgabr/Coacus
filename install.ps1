@@ -1,8 +1,7 @@
 <#
 .SYNOPSIS
   Coacus Universal Bootstrap Installer (Windows PowerShell)
-  Verifies Python 3.12+, installs it if missing, creates a .venv,
-  renders artifacts and installs Coacus into harnesses.
+  Locates or installs Python 3.12+, then delegates to the shared bootstrap.
 
 .PARAMETER TargetHarness
   Target harness to install into (e.g. antigravity, opencode, codex, claude-code, claude-desktop, or all). Default is 'all'.
@@ -86,37 +85,5 @@ if (-not (Find-CompatiblePython)) {
     }
 }
 
-& $PythonBin @PythonArgs -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)"
-if ($LASTEXITCODE -ne 0) { Write-Error "Python 3.12+ is required for the language gate."; exit 1 }
-
-# 3. Create or reuse virtual environment (.venv)
-$VenvDir = Join-Path $ScriptDir ".venv"
-$VenvPy = Join-Path $VenvDir "Scripts\python.exe"
-
-if (-not (Test-Path $VenvPy)) {
-    Write-Host "Creating virtual environment at $VenvDir..." -ForegroundColor Cyan
-    & $PythonBin @PythonArgs -m venv $VenvDir
-    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-}
-
-& $VenvPy -c "import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)"
-if ($LASTEXITCODE -ne 0) { Write-Error "Existing .venv requires Python 3.12+. Recreate it with a compatible interpreter."; exit 1 }
-
-Write-Host "Installing language-gate dependencies..." -ForegroundColor Cyan
-& $VenvPy -m pip install --disable-pip-version-check "lingua-language-detector==2.2.0" "wordfreq==3.1.1"
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-# 4. Generate all Coacus artifacts
-Write-Host "Rendering Coacus artifacts..." -ForegroundColor Cyan
-& $VenvPy "scripts/coacus.py" generate
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-# 5. Run installation into target harness(es)
-Write-Host "Installing Coacus into harness: $TargetHarness..." -ForegroundColor Cyan
-& $VenvPy "scripts/coacus_install.py" $TargetHarness --verify-after-install
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-Write-Host "====================================================" -ForegroundColor Green
-Write-Host "[OK] Coacus installation and verification completed successfully!" -ForegroundColor Green
-Write-Host "Virtual environment ready at: $VenvDir" -ForegroundColor Green
-Write-Host "====================================================" -ForegroundColor Green
+& $PythonBin @PythonArgs "scripts/coacus_bootstrap.py" -- $TargetHarness
+exit $LASTEXITCODE

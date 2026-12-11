@@ -621,22 +621,7 @@ class TestLoop(unittest.TestCase):
             self.assertTrue(summary["ok"])
 
 
-class TestWindowsRefusal(unittest.TestCase):
-    def test_windows_refuses_custom_source_without_reading_or_publishing(self) -> None:
-        from engine.improve import loop
-        from unittest.mock import patch
-
-        registry = sources.SourceRegistry()
-        source = InMemorySource([{"text": "sensitive observation"}])
-        registry.register(source)
-        with tempfile.TemporaryDirectory() as tmp, patch.object(loop, "_windows", return_value=True):
-            root = Path(tmp)
-            with patch.object(source, "read", side_effect=AssertionError("must not read")):
-                result = loop.run(root, {"source": "fixture"}, registry=registry)
-            self.assertFalse(result["ok"])
-            self.assertEqual(result["proposals"], [])
-            self.assertEqual(list(root.iterdir()), [])
-
+class TestSourceProcessingCapabilities(unittest.TestCase):
     def test_unsupported_platform_refuses_source_before_read_but_allows_noop(self) -> None:
         from unittest.mock import patch
         from engine.improve import loop

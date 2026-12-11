@@ -46,7 +46,7 @@ class TestCapabilityMatrix(unittest.TestCase):
         self.assertNotIn("generated_at", text)
         self.assertNotIn("timestamp", text.lower())
 
-    def test_matrix_is_idempotent(self) -> None:
+    def test_committed_matrix_matches_the_renderer(self) -> None:
         self.assertEqual(lifecycle.check(REPO), [])
 
 

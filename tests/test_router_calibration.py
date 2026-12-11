@@ -72,12 +72,15 @@ class TestRouterCalibration(unittest.TestCase):
         self.assertEqual(names[0], "ui-motion-specialist")
 
     def test_multi_word_phrase_does_not_match_on_one_token(self) -> None:
-        # "sistema digital" is a computer-engineer phrase; a bare "sistema" prompt
-        # must not score it on the phrase alone.
-        ranked = router.rank(ROOT, "sistema", limit=5)
-        computer = [c for c in ranked if c.name == "computer-engineer"]
-        if computer:
-            self.assertNotIn("sistema digital", computer[0].matched)
+        for prompt, phrase_should_match in (
+            ("sistema com fpga", False),
+            ("sistema digital com fpga", True),
+        ):
+            with self.subTest(prompt=prompt):
+                candidates = {candidate.name: candidate for candidate in router.rank(ROOT, prompt)}
+                matched = candidates["computer-engineer"].matched
+                self.assertIn("fpga", matched)
+                self.assertEqual("sistema digital" in matched, phrase_should_match)
 
     def test_unknown_language_prompt_is_quiet(self) -> None:
         # A prompt with no domain terms should not force a candidate.

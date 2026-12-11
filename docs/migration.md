@@ -214,14 +214,9 @@ the upstream collection assumes its own namespace and output layout:
   project, commit and license; `THIRD-PARTY-NOTICES.md` carries the license text,
   and every file keeps its `sources.lock.json` entry.
 
-The pass is pure text and idempotent. `apply` runs it after copying; the
-`normalize` action runs it against an already-imported corpus (no source
-checkout needed) and records the change as the `adapted:coacus-workflows`
-transform on the affected entries.
-
-```bash
-python3 scripts/coacus_import.py normalize
-```
+Those changes are maintained in the curated workflow sources. The importer
+lists the upstream workflows in its plan as consultative exclusions. The
+legacy normalization command exits with an error and leaves the corpus intact.
 
 ## Running the import
 

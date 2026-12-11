@@ -194,11 +194,8 @@ def parse(text: str) -> Document:
 
     meta, consumed = _parse_block(lines, 1, close)
     if consumed < close:
-        leftover = next(
-            (line for line in lines[consumed:close] if line.strip()), None
-        )
-        if leftover is not None:
-            raise FrontmatterError(f"cannot parse line: {leftover!r}")
+        # A block stops early only at a nonblank line it cannot consume.
+        raise FrontmatterError(f"cannot parse line: {lines[consumed]!r}")
     if not isinstance(meta, dict):
         raise FrontmatterError("frontmatter root must be a mapping")
 

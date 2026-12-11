@@ -67,13 +67,10 @@ class TestMissingHookScripts(unittest.TestCase):
         self.write(self.command("--event", "tool.pre"))
         self.assertEqual(self.missing(), [])
 
-    def test_the_forms_an_install_can_write_are_all_read(self) -> None:
+    def test_plain_isolated_and_optional_hooks_are_read(self) -> None:
         plain = f"{sys.executable} {self.guard.as_posix()} --event tool.pre"
         optional = coacus_install._command([sys.executable, "@optional", self.guard.as_posix(), "--event", "prompt.submit"])
-        with mock.patch.object(coacus_install.os, "name", "nt"):
-            windows = coacus_install._command([sys.executable, self.guard.as_posix(), "--event", "tool.pre"])
-            windows_optional = coacus_install._command([sys.executable, "@optional", self.guard.as_posix()])
-        for form in (plain, self.command(), optional, windows, windows_optional):
+        for form in (plain, self.command(), optional):
             with self.subTest(form=form[:50]):
                 self.write(form)
                 self.assertEqual(self.missing(), [self.guard.as_posix()])

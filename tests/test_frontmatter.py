@@ -40,6 +40,10 @@ class TestFrontmatter(unittest.TestCase):
         self.assertIsInstance(doc, Document)
         self.assertEqual(doc.title, "Example Title")
 
+    def test_title_skips_non_heading_lines(self) -> None:
+        self.assertEqual(Document(body="Paragraph\n## Heading\n# First H1\n# Second H1").title, "First H1")
+        self.assertEqual(Document(body="Paragraph\n## Heading\n").title, "")
+
     def test_missing_opening_delimiter_raises(self) -> None:
         with self.assertRaises(FrontmatterError):
             parse("name: x\n")
@@ -106,6 +110,44 @@ class TestFrontmatter(unittest.TestCase):
     def test_missing_close_when_indented_dash_only(self) -> None:
         with self.assertRaises(FrontmatterError):
             parse("---\nname: x\n  ---\nbody\n")
+
+    def test_blank_lines_preserve_scalar_boundaries_and_empty_values(self) -> None:
+        text = (
+            "---\n"
+            "description: >-\n  First part\n\n  second part.\n\n"
+            "title: A single title\n\n"
+            "optional:\n\n"
+            "metadata:\n\n  tags: []\n\n  owner: Team\n\n  review:\n    pending early next week\n\n"
+            "trailing:\n\n"
+            "---\n\n# Sample\n"
+        )
+        self.assertEqual(
+            parse(text),
+            Document(
+                meta={
+                    "description": "First part second part.",
+                    "title": "A single title",
+                    "optional": "",
+                    "metadata": {"tags": [], "owner": "Team", "review": "pending early next week"},
+                    "trailing": "",
+                },
+                body="# Sample\n",
+            ),
+        )
+
+    def test_list_items_accept_indented_continuation_and_blank_lines(self) -> None:
+        text = "---\nsteps:\n  - First\n    continued.\n\n  - Second.\nname: sample\n---\n"
+        self.assertEqual(parse(text).meta, {"steps": ["First continued.", "Second."], "name": "sample"})
+
+    def test_empty_and_sequence_roots_are_rejected(self) -> None:
+        for root in ("", "\n", "- first\n- second\n"):
+            with self.subTest(root=root):
+                with self.assertRaisesRegex(FrontmatterError, "root must be a mapping"):
+                    parse(f"---\n{root}---\n")
+
+    def test_non_list_line_after_root_sequence_is_reported(self) -> None:
+        with self.assertRaisesRegex(FrontmatterError, "cannot parse line: 'name: sample'"):
+            parse("---\n- item\nname: sample\n---\n")
 
 
 if __name__ == "__main__":

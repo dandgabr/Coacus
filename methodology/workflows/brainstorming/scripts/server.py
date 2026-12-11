@@ -14,6 +14,8 @@ import subprocess
 import sys
 import threading
 import time
+import webbrowser
+from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlsplit
 
@@ -98,38 +100,43 @@ def safe_file_write(target, text, append=False):
             next_fd = os.open(component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory)
             os.close(directory)
             directory = next_fd
-        flags = os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0)
-        fd = os.open(name, flags | (os.O_APPEND if append else 0), 0o600, dir_fd=directory)
+        write_at(directory, name, text, append)
+    finally:
+        os.close(directory)
+
+
+def write_at(directory, name, text, append=False):
+    """Write relative to a directory whose identity is already verified."""
+    flags = os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | getattr(os, 'O_NONBLOCK', 0)
+    fd = os.open(name, flags | (os.O_APPEND if append else 0), 0o600, dir_fd=directory)
+    try:
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            raise OSError('unsafe state file')
+        if append:
+            os.fchmod(fd, 0o600)
+            with os.fdopen(fd, 'w', encoding='utf-8') as file:
+                fd = -1
+                file.write(text)
+    finally:
+        if fd >= 0:
+            os.close(fd)
+    if not append:
+        temporary = '.state-' + secrets.token_hex(16)
+        fd = os.open(temporary, flags | os.O_EXCL, 0o600, dir_fd=directory)
         try:
-            st = os.fstat(fd)
-            if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
-                raise OSError('unsafe state file')
-            if append:
-                os.fchmod(fd, 0o600)
-                with os.fdopen(fd, 'w') as file:
-                    fd = -1
-                    file.write(text)
+            os.fchmod(fd, 0o600)
+            with os.fdopen(fd, 'w', encoding='utf-8') as file:
+                fd = -1
+                file.write(text)
+            os.replace(temporary, name, src_dir_fd=directory, dst_dir_fd=directory)
         finally:
             if fd >= 0:
                 os.close(fd)
-        if not append:
-            temporary = '.state-' + secrets.token_hex(16)
-            fd = os.open(temporary, flags | os.O_EXCL, 0o600, dir_fd=directory)
             try:
-                os.fchmod(fd, 0o600)
-                with os.fdopen(fd, 'w') as file:
-                    fd = -1
-                    file.write(text)
-                os.replace(temporary, name, src_dir_fd=directory, dst_dir_fd=directory)
-            finally:
-                if fd >= 0:
-                    os.close(fd)
-                try:
-                    os.unlink(temporary, dir_fd=directory)
-                except FileNotFoundError:
-                    pass
-    finally:
-        os.close(directory)
+                os.unlink(temporary, dir_fd=directory)
+            except FileNotFoundError:
+                pass
 
 
 def frame(opcode, payload=b''):
@@ -221,20 +228,18 @@ def maybe_open():
     if not os.environ.get('BRAINSTORM_OPEN') or HOST not in ('127.0.0.1', 'localhost') or clients:
         return
     cmd = os.environ.get('BRAINSTORM_OPEN_CMD')
-    if cmd:
-        args = [cmd, url()]
-    elif sys.platform == 'darwin':
-        args = ['open', url()]
-    elif sys.platform == 'win32' or (sys.platform.startswith('linux') and 'microsoft' in os.uname().release.lower()):
-        args = ['rundll32.exe', 'url.dll,FileProtocolHandler', url()]
-    elif os.environ.get('DISPLAY') or os.environ.get('WAYLAND_DISPLAY'):
-        args = ['xdg-open', url()]
-    else:
-        return
-    try:
-        subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    except OSError:
-        pass
+    address = url()
+
+    def open_browser():
+        try:
+            if cmd:
+                subprocess.Popen([cmd, address], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            else:
+                webbrowser.open(address)
+        except (OSError, webbrowser.Error):
+            pass
+
+    threading.Thread(target=open_browser, daemon=True).start()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -385,6 +390,8 @@ def main():
     global token, server
     if not os.environ.get('BRAINSTORM_DIR'):
         raise SystemExit('BRAINSTORM_DIR is required')
+    from server_control import CONTROL_FILE, LOOPBACK, STOP_TIMEOUT, listen_for_stop, open_directory
+
     CONTENT.mkdir(parents=True, exist_ok=True)
     STATE.mkdir(parents=True, exist_ok=True)
     token = os.environ.get('BRAINSTORM_TOKEN', '')
@@ -435,24 +442,54 @@ def main():
             except OSError:
                 pass
     info = dict(type='server-started', port=server.server_port, host=HOST, url_host=URL_HOST, url=url(), screen_dir=str(CONTENT), state_dir=str(STATE), idle_timeout_ms=idle * 1000)
-    safe_state_write('server-info', json.dumps(info) + '\n')
+    control = None
+    resources = ExitStack()
+    try:
+        state_fd = resources.enter_context(open_directory(STATE))
+        if os.environ.get('BRAINSTORM_MANAGED'):
+            control = resources.enter_context(socket.create_server((LOOPBACK, 0)))
+            key = secrets.token_bytes(32)
+            write_at(state_fd, CONTROL_FILE, json.dumps(dict(port=control.getsockname()[1], key=key.hex())) + '\n')
+        write_at(state_fd, 'server-info', json.dumps(info) + '\n')
+    except BaseException:
+        resources.close()
+        server.server_close()
+        raise
     print(json.dumps(info), flush=True)
-    owner = int(os.environ.get('BRAINSTORM_OWNER_PID', '0') or 0)
+    owner = int(positive('BRAINSTORM_OWNER_PID', 0))
+
     def alive(pid):
+        if os.name != 'posix':
+            return True
         try: os.kill(pid, 0); return True
         except PermissionError: return True
         except OSError: return False
     if owner and not alive(owner):
         print(json.dumps(dict(type='owner-pid-invalid', pid=owner, reason='dead at startup')), flush=True)
         owner = 0
+
+    stopping = threading.Event()
+    finished = threading.Event()
+    clean_shutdown = threading.Event()
+    shutdown_lock = threading.Lock()
+    reason_for_stop = 'server interrupted'
+
+    def shut_down(reason):
+        nonlocal reason_for_stop
+        with shutdown_lock:
+            if stopping.is_set():
+                return
+            reason_for_stop = reason
+            stopping.set()
+        server.shutdown()
+
     def monitor():
         nonlocal known
         # Polling cannot observe changes that appear and disappear between scans.
         seen = set(known)
         pending = {}
         check = time.monotonic() + interval
-        while True:
-            time.sleep(.1)
+        while not stopping.wait(.1):
             try:
                 current = {}
                 now = time.monotonic()
@@ -490,22 +527,45 @@ def main():
             if time.monotonic() >= check:
                 reason = 'owner process exited' if owner and not alive(owner) else 'idle timeout' if time.monotonic() - last_activity > idle else None
                 if reason:
-                    print(json.dumps(dict(type='server-stopped', reason=reason)), flush=True)
-                    try:
-                        (STATE / 'server-info').unlink(missing_ok=True)
-                        (STATE / 'server-stopped').write_text(json.dumps(dict(reason=reason, timestamp=int(time.time()*1000))) + '\n')
-                    except OSError as exc:
-                        print('shutdown state error: ' + str(exc), file=sys.stderr, flush=True)
-                    with lock:
-                        snapshot = list(clients)
-                    for client in snapshot:
-                        client.close()
-                    server.shutdown()
+                    shut_down(reason)
                     return
                 check = time.monotonic() + interval
+    listener = None
+    if control is not None:
+        listener = threading.Thread(
+            target=listen_for_stop, args=(control, key, ROOT.absolute(), shut_down, finished, clean_shutdown),
+            daemon=True,
+        )
+        listener.start()
     threading.Thread(target=monitor, daemon=True).start()
-    server.serve_forever()
-    server.server_close()
+    try:
+        server.serve_forever()
+    finally:
+        stopping.set()
+        try:
+            server.server_close()
+            with lock:
+                snapshot = list(clients)
+            for client in snapshot:
+                client.close()
+            write_at(
+                state_fd,
+                'server-stopped', json.dumps(dict(reason=reason_for_stop, timestamp=int(time.time()*1000))) + '\n'
+            )
+            for name in ('server-info', CONTROL_FILE) if listener is not None else ('server-info',):
+                try:
+                    os.unlink(name, dir_fd=state_fd)
+                except FileNotFoundError:
+                    pass
+            clean_shutdown.set()
+        except OSError as exc:
+            print('shutdown state error: ' + str(exc), file=sys.stderr, flush=True)
+        finally:
+            finished.set()
+            if listener is not None:
+                listener.join(timeout=STOP_TIMEOUT)
+            resources.close()
+        print(json.dumps(dict(type='server-stopped', reason=reason_for_stop)), flush=True)
 
 
 def positive(name, default):

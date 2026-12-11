@@ -206,6 +206,12 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(data["agents"][0]["name"], "sample-agent")
         self.assertEqual(data["skills"][0]["name"], "sample-skill")
 
+    def test_catalog_writes_the_published_schema_version(self) -> None:
+        catalog.write(self.root)
+        result = json.loads((self.root / "catalog/catalog.json").read_text(encoding="utf-8"))
+        self.assertIs(type(result["schema"]), int)
+        self.assertEqual(result["schema"], 1)
+
     def test_catalog_has_no_timestamps(self) -> None:
         self.assertNotIn("generated_at", json.dumps(catalog.build(self.root)))
 

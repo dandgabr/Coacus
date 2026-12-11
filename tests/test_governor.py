@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import multiprocessing
+import os
 import subprocess
 import sys
 import tempfile
@@ -9,14 +11,42 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
+from engine.governor import ledger as ledger_module
+from engine.governor import locking
 from engine.governor.ledger import Ledger
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _contend_for_slot(directory: Path, caller: str, channel) -> None:
+    ledger = Ledger(directory, max_total=3)
+    with channel:
+        channel.send("ready")
+        if not channel.poll(10) or channel.recv() != "acquire":
+            raise RuntimeError("Missing acquire command")
+        token = ledger.acquire(caller, timeout=0)
+        channel.send("acquired" if token else "full")
+        if token:
+            try:
+                if not channel.poll(10) or channel.recv() != "release":
+                    raise RuntimeError("Missing release command")
+            finally:
+                ledger.release(caller, token=token)
+
+
 class TestGovernor(unittest.TestCase):
     def setUp(self) -> None:
+        environment = patch.dict(os.environ, {})
+        environment.start()
+        self.addCleanup(environment.stop)
+        for key in tuple(os.environ):
+            if key.startswith("COACUS_MAX_") or key in {
+                "CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY", "GOVERNOR_LEASE_SECONDS",
+                "OLLAMA_NUM_PARALLEL", "ORCH_MAX_CONCURRENT",
+            }:
+                del os.environ[key]
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.dir = Path(self._tmp.name)
@@ -27,6 +57,17 @@ class TestGovernor(unittest.TestCase):
         self.assertEqual(ledger.status()["running"], 1)
         ledger.release("a")
         self.assertEqual(ledger.status()["running"], 0)
+
+    def test_ledger_does_not_read_state_when_lock_cannot_be_acquired(self) -> None:
+        ledger = Ledger(self.dir)
+        with (
+            patch.object(ledger_module, "exclusive_lock", side_effect=OSError("Cannot lock ledger")) as lock,
+            patch.object(ledger, "_read") as read,
+        ):
+            with self.assertRaisesRegex(OSError, "Cannot lock ledger"):
+                ledger.status()
+        lock.assert_called_once_with(self.dir / "ledger.lock")
+        read.assert_not_called()
 
     def test_acquire_is_idempotent_per_exact_caller(self) -> None:
         ledger = Ledger(self.dir, max_total=2)
@@ -59,16 +100,36 @@ class TestGovernor(unittest.TestCase):
     def test_blocked_acquirer_proceeds_after_release(self) -> None:
         ledger = Ledger(self.dir, max_total=1)
         ledger.acquire("a")
+        polling = threading.Event()
+        released = threading.Event()
         result: dict = {}
 
+        def wait_for_release(_seconds: float) -> None:
+            polling.set()
+            if not released.wait(timeout=5):
+                raise TimeoutError("slot holder did not release")
+
         def waiter() -> None:
-            result["token"] = ledger.acquire("b", timeout=5)
+            try:
+                result["token"] = ledger.acquire("b", timeout=10)
+            except Exception as exc:
+                result["error"] = exc
 
         thread = threading.Thread(target=waiter)
-        thread.start()
-        time.sleep(0.4)
-        ledger.release("a")
-        thread.join(timeout=5)
+        clock = Mock(wraps=time)
+        clock.sleep.side_effect = wait_for_release
+        with patch.object(ledger_module, "time", clock):
+            thread.start()
+            try:
+                self.assertTrue(polling.wait(timeout=5), "waiter did not reach the full ledger")
+                self.assertEqual(ledger.status()["running"], 1)
+                self.assertNotIn("token", result)
+                ledger.release("a")
+            finally:
+                released.set()
+                thread.join(timeout=6)
+        self.assertFalse(thread.is_alive())
+        self.assertNotIn("error", result)
         self.assertIsNotNone(result.get("token"))
 
     def test_fail_is_idempotent_and_frees_slot(self) -> None:
@@ -112,8 +173,6 @@ class TestGovernor(unittest.TestCase):
         self.assertEqual(ledger.status()["paused"], 1)
 
     def test_cli_acquire_requires_caller_but_status_and_reset_do_not(self) -> None:
-        import os
-
         env = {**os.environ, "GOVERNOR_STATE_DIR": str(self.dir)}
         script = str(ROOT / "scripts" / "coacus_governor.py")
         def run(*args: str) -> subprocess.CompletedProcess:
@@ -268,10 +327,10 @@ class TestGovernor(unittest.TestCase):
 
     def test_cli_set_max_action(self) -> None:
         from scripts.coacus_governor import main as gov_main
-        rc = gov_main(["set-max", "7", "--scope", "test-cli"])
+        with patch.dict(os.environ, {"GOVERNOR_STATE_DIR": str(self.dir)}):
+            rc = gov_main(["set-max", "7", "--scope", "test-cli"])
         self.assertEqual(rc, 0)
-        l = Ledger(scope="test-cli")
-        self.assertEqual(l.status()["max"], 7)
+        self.assertEqual(Ledger(self.dir, scope="test-cli").status()["max"], 7)
 
     def test_invalid_caller_is_rejected(self) -> None:
         ledger = Ledger(self.dir, max_total=2)
@@ -290,8 +349,46 @@ class TestGovernor(unittest.TestCase):
         self.assertTrue(ledger.status()["orchestrator_present"])
 
 
+class TestGovernorLockCleanup(unittest.TestCase):
+    def setUp(self) -> None:
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.path = Path(directory.name) / "ledger.lock"
+
+    def test_failed_acquire_closes_descriptor_without_unlocking(self) -> None:
+        acquire = Mock(side_effect=OSError("Cannot lock ledger"))
+        unlock = Mock()
+        with (
+            patch.object(locking, "_lock_operations", return_value=(acquire, unlock)),
+            patch.object(locking.os, "close", wraps=os.close) as close,
+        ):
+            with self.assertRaisesRegex(OSError, "Cannot lock ledger"):
+                with locking.exclusive_lock(self.path):
+                    self.fail("Entered ledger transaction without a lock")
+        unlock.assert_not_called()
+        close.assert_called_once_with(acquire.call_args.args[0])
+
+    def test_failed_unlock_still_closes_descriptor(self) -> None:
+        operations = Mock()
+        operations.unlock.side_effect = OSError("Cannot unlock ledger")
+        operations.close.side_effect = os.close
+        with (
+            patch.object(locking, "_lock_operations", return_value=(operations.acquire, operations.unlock)),
+            patch.object(locking.os, "close", operations.close),
+        ):
+            with self.assertRaisesRegex(OSError, "Cannot unlock ledger"):
+                with locking.exclusive_lock(self.path):
+                    operations.transaction()
+        descriptor = operations.acquire.call_args.args[0]
+        self.assertEqual(
+            [call[0] for call in operations.mock_calls], ["acquire", "transaction", "unlock", "close"]
+        )
+        operations.unlock.assert_called_once_with(descriptor)
+        operations.close.assert_called_once_with(descriptor)
+
+
 class TestGovernorCrossProcess(unittest.TestCase):
-    """flock is per open-file-description, so cross-process is the real contract."""
+    """Exercise exclusivity with independently spawned Python processes."""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
@@ -299,44 +396,41 @@ class TestGovernorCrossProcess(unittest.TestCase):
         self.dir = Path(self._tmp.name)
 
     def test_multi_process_cap(self) -> None:
-        # 6 independent processes race for a cap of 3 and HOLD their slots.
-        # Assert the peak observed concurrency never exceeds the cap.
-
-        child = (
-            "import sys, time, os; sys.path.insert(0, '.'); "
-            "from engine.governor.ledger import Ledger; "
-            "t = Ledger().acquire(sys.argv[1], timeout=2); "
-            "print('TOKEN' if t else 'FULL', flush=True); "
-            "time.sleep(6) if t else None"
-        )
-        child_env = {
-            "GOVERNOR_STATE_DIR": str(self.dir),
-            "ORCH_MAX_CONCURRENT": "3",
-            "PATH": "/usr/bin:/bin",
-        }
-        procs = [
-            subprocess.Popen(
-                [sys.executable, "-c", child, f"p{i}"],
-                cwd=ROOT,
-                env=child_env,
-                stdout=subprocess.PIPE,
-                text=True,
-            )
-            for i in range(6)
-        ]
-        # Sample the ledger while the children hold their slots.
         ledger = Ledger(self.dir, max_total=3)
-        peak = 0
-        for _ in range(25):
-            time.sleep(0.15)
-            peak = max(peak, ledger.status()["running"])
-        holders = 0
-        for proc in procs:
-            out, _ = proc.communicate(timeout=15)
-            if out.strip() == "TOKEN":
-                holders += 1
-        self.assertLessEqual(peak, 3, f"peak concurrency {peak} exceeded cap")
-        self.assertEqual(holders, 3, "exactly the cap should acquire, the rest wait")
+        context = multiprocessing.get_context("spawn")
+
+        def cleanup(process) -> None:
+            if process.is_alive():
+                process.kill()
+            process.join(timeout=5)
+            process.close()
+
+        def receive(channel) -> str:
+            self.assertTrue(channel.poll(10), "Child did not send a result")
+            return channel.recv()
+
+        workers = []
+        for index in range(6):
+            parent, child = context.Pipe()
+            self.addCleanup(parent.close)
+            with child:
+                process = context.Process(target=_contend_for_slot, args=(self.dir, f"p{index}", child))
+                process.start()
+            workers.append((process, parent))
+            self.addCleanup(cleanup, process)
+        self.assertEqual([receive(channel) for _, channel in workers], ["ready"] * 6)
+        for _, channel in workers:
+            channel.send("acquire")
+        outcomes = [receive(channel) for _, channel in workers]
+        self.assertCountEqual(outcomes, ["acquired"] * 3 + ["full"] * 3)
+        self.assertEqual(ledger.status()["running"], 3)
+        for (_, channel), outcome in zip(workers, outcomes):
+            if outcome == "acquired":
+                channel.send("release")
+        for process, _ in workers:
+            process.join(timeout=8)
+            self.assertEqual(process.exitcode, 0)
+        self.assertEqual(ledger.status()["running"], 0)
 
 
 if __name__ == "__main__":

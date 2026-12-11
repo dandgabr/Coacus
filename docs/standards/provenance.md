@@ -59,10 +59,9 @@ their imported origin and license through the import pipeline.
 
 An imported workflow helper converted to Python keeps the upstream `source_path`
 and `source_sha256`, records the `.py` target, and adds `converted:python` to
-`transform`. Reimports preserve that reviewed Python implementation while the
-upstream source hash matches. A changed or missing upstream source stops the
-import before copying any action; review and update the conversion before
-advancing its source hash. The text normalizer uses the Python helper commands.
+`transform`. Workflow imports are consultative. Review upstream changes against
+the local Python implementation and update the recorded source and target hashes
+when accepting an adaptation.
 
 ### Location
 

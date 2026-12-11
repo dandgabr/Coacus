@@ -179,11 +179,17 @@ For existing Cursor or Command Code installs, see the
 
 ## Install
 
+Linux is the tested platform. See the [testing standard](docs/standards/testing.md).
+
 ### 🌟 1-Click Universal Bootstrap (Recommended)
 
-Verify Python (3.12+), attempt installation if absent, create an isolated virtual environment (`.venv`),
-install the language-gate dependencies, render artifacts, and install Coacus into
-detected harnesses:
+With Python 3.12 or newer already installed, use the same command on each host.
+
+```bash
+python3 scripts/coacus_bootstrap.py
+```
+
+The launchers below can also locate or install a compatible Python interpreter.
 
 ```bash
 # Linux / macOS

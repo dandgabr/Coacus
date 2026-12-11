@@ -16,14 +16,16 @@ python3 scripts/coacus_eval.py validate
 
 Live runs are opt-in and execute a real harness CLI. They require the selected
 harness and any credentials it needs, so they run locally rather than in CI.
-Live process execution supports POSIX and Windows. On Windows, the runner uses
-a job object for process cleanup. Batch wrappers, including the npm OpenCode
+Linux is the tested platform. The evaluator uses a shared Python supervisor
+for output limits, timeouts and cleanup. Its process adapter uses native
+process containment to reap descendants after the original command exits.
+Batch wrappers, including the npm OpenCode
 shim, reject unsafe arguments with `UNSAFE_CLI_ARGUMENT`. For arbitrary prompts,
 set `COACUS_EVAL_OPENCODE_EXE` to the absolute path of an operator-verified native
 OpenCode `.exe`; this explicitly replaces only the OpenCode command executable.
 The runner never automatically substitutes an adjacent executable. Treat this
 path as trusted code: the runner does not verify the executable's provenance.
-Other platforms fail closed with `UNSUPPORTED_PLATFORM`.
+An unavailable process containment capability returns `UNSUPPORTED_PLATFORM`.
 Examples of live runs:
 
 ```bash

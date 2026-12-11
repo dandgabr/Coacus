@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Coacus Universal Bootstrap Installer (Linux / macOS)
-# Verifies Python 3.12+, installs it if missing, creates a .venv,
-# renders artifacts and installs Coacus into harnesses.
+# Locates or installs Python 3.12+, then delegates to the shared bootstrap.
 
 set -euo pipefail
 
@@ -67,36 +66,4 @@ if [ -z "$PYTHON_BIN" ]; then
   fi
 fi
 
-if ! "$PYTHON_BIN" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'; then
-  echo "❌ Error: Python 3.12+ is required for the language gate. Install it and retry."
-  exit 1
-fi
-
-# 3. Create or reuse virtual environment (.venv)
-VENV_DIR="$SCRIPT_DIR/.venv"
-if [ ! -d "$VENV_DIR" ]; then
-  echo "Creating virtual environment at $VENV_DIR..."
-  "$PYTHON_BIN" -m venv "$VENV_DIR"
-fi
-
-VENV_PY="$VENV_DIR/bin/python"
-if ! "$VENV_PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 12) else 1)'; then
-  echo "❌ Error: Existing .venv requires Python 3.12+. Recreate it with a compatible interpreter."
-  exit 1
-fi
-
-echo "Installing language-gate dependencies..."
-"$VENV_PY" -m pip install --disable-pip-version-check lingua-language-detector==2.2.0 wordfreq==3.1.1
-
-# 4. Generate all Coacus artifacts
-echo "Rendering Coacus artifacts..."
-"$VENV_PY" scripts/coacus.py generate
-
-# 5. Run installation into target harness(es)
-echo "Installing Coacus into harness: $TARGET_HARNESS..."
-"$VENV_PY" scripts/coacus_install.py "$TARGET_HARNESS" --verify-after-install
-
-echo "===================================================="
-echo "✔ Coacus installation and verification completed successfully!"
-echo "Virtual environment ready at: $VENV_DIR"
-echo "===================================================="
+exec "$PYTHON_BIN" scripts/coacus_bootstrap.py -- "$TARGET_HARNESS"

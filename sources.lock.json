@@ -15305,7 +15305,7 @@
       "source_path": "skills/brainstorming/scripts/helper.js",
       "source_sha256": "43c6d69954a46ec34a2a262bcc62a9a7e83e839c739f199cb72646d397c686e3",
       "target_path": "methodology/workflows/brainstorming/scripts/helper.js",
-      "target_sha256": "fd8e224e0c2639373efef4bfa10d93a54db2cc669e28e44d63c0521fc04ee5f1",
+      "target_sha256": "2fd826e9f5ecb43ab64955d1d18c780287571624aad637cf8a1b8df85456a854",
       "origin_license": "MIT",
       "transform": [
         "imported"
@@ -15319,7 +15319,7 @@
       "source_path": "skills/brainstorming/scripts/server.cjs",
       "source_sha256": "805bce24ff505ba125ef34ae80cfcae4a95ebc428553f109a572cb51191b965e",
       "target_path": "methodology/workflows/brainstorming/scripts/server.py",
-      "target_sha256": "bfa622928ddb515d053a5954c3eaff82e68858148270dfe9492ba09d077c130f",
+      "target_sha256": "c743a3f5f19610bcb1bc4081f65bc59b94a8d626d5273983609d3fb91225d55a",
       "origin_license": "MIT",
       "transform": [
         "imported",
@@ -15349,7 +15349,7 @@
       "source_path": "skills/brainstorming/visual-companion.md",
       "source_sha256": "be3d22f6bcea6ed2464d1cd1457dd245da79cf1a598fdc7f8554c046507fe011",
       "target_path": "methodology/workflows/brainstorming/visual-companion.md",
-      "target_sha256": "24ff255bf1cc81a2a205253b1fc38757f3f9cf72e7282765ff60b7aa94c6dccd",
+      "target_sha256": "37b3128003d3b90a4a0ade2bb1c4ad42a654dff7b9555b0e2012262fe0f2057c",
       "origin_license": "MIT",
       "transform": [
         "imported"

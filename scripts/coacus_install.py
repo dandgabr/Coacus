@@ -47,7 +47,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import base64
 import fnmatch
 import hashlib
 import json
@@ -68,6 +67,14 @@ except ModuleNotFoundError:  # Keep the Coacus Python 3.10 floor.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+from engine.desktop_paths import desktop_layout  # noqa: E402
+from engine.hook_commands import (  # noqa: E402
+    OPTIONAL,
+    hook_arguments,
+    paths_match,
+    render_hook_command as _command,
+)
 
 MANIFEST_NAME = "coacus-install.json"
 NOTICE_NAME = "THIRD-PARTY-NOTICES.md"
@@ -321,172 +328,12 @@ HARNESS_DETECTION: dict[str, dict[str, list[str]]] = {
 }
 
 
-def _detect_desktop(harness: str, home: Path) -> bool:
-    """True when an installation or runtime directory for a Desktop/IDE harness is found on this OS."""
-    candidates: list[Path] = []
-    glob_candidates: list[tuple[Path, str]] = []
-
-    if sys.platform == "win32":
-        app_data_env = os.environ.get("APPDATA")
-        local_app_data_env = os.environ.get("LOCALAPPDATA")
-        program_files_env = os.environ.get("ProgramFiles")
-        program_files_x86_env = os.environ.get("ProgramFiles(x86)")
-
-        local_app_data = Path(local_app_data_env) if local_app_data_env else (home / "AppData" / "Local")
-        app_data = Path(app_data_env) if app_data_env else (home / "AppData" / "Roaming")
-        program_files = Path(program_files_env) if program_files_env else Path("C:/Program Files")
-        program_files_x86 = Path(program_files_x86_env) if program_files_x86_env else Path("C:/Program Files (x86)")
-
-        if harness == "antigravity":
-            candidates.extend([
-                local_app_data / "Programs" / "Antigravity" / "Antigravity.exe",
-                local_app_data / "Programs" / "antigravity-ide" / "Antigravity.exe",
-                program_files / "Antigravity" / "Antigravity.exe",
-                program_files_x86 / "Antigravity" / "Antigravity.exe",
-                app_data / "npm" / "agy.cmd",
-                app_data / "npm" / "antigravity.cmd",
-                home / ".gemini" / "antigravity",
-                home / ".gemini" / "antigravity-cli",
-            ])
-        elif harness in ("claude-code", "claude-desktop"):
-            candidates.extend([
-                local_app_data / "AnthropicClaude" / "claude.exe",
-                local_app_data / "Programs" / "Claude" / "Claude.exe",
-                local_app_data / "Programs" / "claude-code" / "claude.exe",
-                app_data / "Claude" / "claude_desktop_config.json",
-                app_data / "Claude",
-                app_data / "npm" / "claude.cmd",
-            ])
-            glob_candidates.append((local_app_data / "Packages", "Claude_*"))
-        elif harness == "codex":
-            candidates.extend([
-                local_app_data / "Programs" / "Codex" / "Codex.exe",
-                local_app_data / "Programs" / "openai-codex" / "codex.exe",
-                program_files / "Codex" / "Codex.exe",
-                program_files_x86 / "Codex" / "Codex.exe",
-                app_data / "npm" / "codex.cmd",
-                home / ".codex" / "app-server-control",
-                home / ".codex" / "app-server-daemon",
-            ])
-            glob_candidates.append((local_app_data / "Packages", "OpenAI.Codex*"))
-        elif harness == "opencode":
-            candidates.extend([
-                local_app_data / "Programs" / "OpenCode" / "OpenCode.exe",
-                local_app_data / "Programs" / "opencode" / "opencode.exe",
-                program_files / "OpenCode" / "OpenCode.exe",
-                program_files_x86 / "OpenCode" / "OpenCode.exe",
-                app_data / "npm" / "opencode.cmd",
-                app_data / "opencode",
-            ])
-    elif sys.platform == "darwin":
-        if harness == "antigravity":
-            candidates.extend([
-                Path("/Applications/Antigravity.app"),
-                Path("/Applications/Antigravity IDE.app"),
-                home / "Applications" / "Antigravity.app",
-                home / "Applications" / "Antigravity IDE.app",
-                home / ".gemini" / "antigravity",
-                home / ".gemini" / "antigravity-cli",
-            ])
-        elif harness in ("claude-code", "claude-desktop"):
-            candidates.extend([
-                Path("/Applications/Claude.app"),
-                home / "Applications" / "Claude.app",
-                home / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json",
-                home / "Library" / "Application Support" / "Claude",
-            ])
-        elif harness == "codex":
-            candidates.extend([
-                Path("/Applications/Codex.app"),
-                home / "Applications" / "Codex.app",
-                home / ".codex" / "app-server-control",
-                home / ".codex" / "app-server-daemon",
-            ])
-        elif harness == "opencode":
-            candidates.extend([
-                Path("/Applications/OpenCode.app"),
-                home / "Applications" / "OpenCode.app",
-                home / "Library" / "Application Support" / "opencode",
-            ])
-    else:  # Linux / other posix
-        if harness == "antigravity":
-            candidates.extend([
-                Path("/opt/Antigravity/antigravity"),
-                Path("/usr/share/antigravity/antigravity"),
-                home / ".gemini" / "antigravity",
-                home / ".gemini" / "antigravity-cli",
-            ])
-        elif harness in ("claude-code", "claude-desktop"):
-            candidates.extend([
-                Path("/opt/Claude/claude"),
-                home / ".config" / "Claude" / "claude_desktop_config.json",
-                home / ".config" / "Claude",
-                Path("/var/lib/flatpak/app/com.anthropic.Claude"),
-                home / ".local" / "share" / "flatpak" / "app" / "com.anthropic.Claude",
-            ])
-        elif harness == "codex":
-            candidates.extend([
-                Path("/opt/Codex/codex"),
-                Path("/usr/share/codex/codex"),
-                home / ".codex" / "app-server-control",
-                home / ".codex" / "app-server-daemon",
-            ])
-        elif harness == "opencode":
-            candidates.extend([
-                Path("/opt/OpenCode/opencode"),
-                Path("/usr/share/opencode/opencode"),
-                Path("/var/lib/flatpak/app/ai.opencode.OpenCode"),
-                home / ".local" / "share" / "flatpak" / "app" / "ai.opencode.OpenCode",
-            ])
-
-    for c in candidates:
-        try:
-            if c.exists():
-                return True
-        except OSError:
-            pass
-
-    for parent, pattern in glob_candidates:
-        try:
-            if parent.is_dir() and any(parent.glob(pattern)):
-                return True
-        except OSError:
-            pass
-
-    return False
-
-
 def _claude_desktop_config_paths(home: Path) -> list[Path]:
-    """Candidate locations for claude_desktop_config.json on this machine."""
-    paths: list[Path] = []
-    if sys.platform == "win32":
-        app_data_env = os.environ.get("APPDATA")
-        local_app_data_env = os.environ.get("LOCALAPPDATA")
-        app_data = Path(app_data_env) if app_data_env else (home / "AppData" / "Roaming")
-        local_app_data = Path(local_app_data_env) if local_app_data_env else (home / "AppData" / "Local")
-        paths.append(app_data / "Claude" / "claude_desktop_config.json")
-        packages = local_app_data / "Packages"
-        if packages.is_dir():
-            try:
-                for pkg in packages.glob("Claude_*"):
-                    paths.append(pkg / "LocalCache" / "Roaming" / "Claude" / "claude_desktop_config.json")
-            except OSError:
-                pass
-    elif sys.platform == "darwin":
-        paths.append(home / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json")
-    else:
-        paths.append(home / ".config" / "Claude" / "claude_desktop_config.json")
-    return paths
+    return desktop_layout(home).claude_configs()
 
 
 def _primary_claude_desktop_config_path(home: Path) -> Path:
-    """The canonical primary claude_desktop_config.json path for the current OS."""
-    if sys.platform == "win32":
-        app_data = Path(os.environ.get("APPDATA") or (home / "AppData" / "Roaming"))
-        return app_data / "Claude" / "claude_desktop_config.json"
-    if sys.platform == "darwin":
-        return home / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json"
-    return home / ".config" / "Claude" / "claude_desktop_config.json"
+    return desktop_layout(home).claude_config
 
 
 def harness_present(harness: str, home: Path | None = None) -> bool:
@@ -504,8 +351,7 @@ def harness_present(harness: str, home: Path | None = None) -> bool:
         return True
     if any(shutil.which(binary) for binary in facts.get("bins", [])):
         return True
-    effective_home = home or _home()
-    return _detect_desktop(harness, effective_home)
+    return desktop_layout(home or _home()).contains(harness)
 
 
 def _split_filter(value: str | None) -> list[str]:
@@ -997,53 +843,6 @@ def _hook_owner_markers(root: Path, harness: str) -> set[str]:
     }
 
 
-OPTIONAL = "@optional"
-# Runs the script in argv[1] when it exists and exits 0 when it does not, so a hook whose
-# script was removed cannot lock the user out of a prompt. The callers are the events that
-# can only block a prompt or add a note; a missing tool.pre guard stays fail-closed on purpose.
-_OPTIONAL_SHIM = (
-    "import os,sys,runpy;p=sys.argv[1];"
-    "os.path.isfile(p) or (sys.stderr.write('coacus: guard script missing, hook skipped\\n'),sys.exit(0));"
-    "sys.argv=sys.argv[1:];runpy.run_path(p,run_name='__main__')"
-)
-
-
-# Entries written by an earlier install keep matching while the launcher text changes.
-_OPTIONAL_SHIM_PREFIX = "import os,sys,runpy;p=sys.argv[1];"
-
-
-def _command(argv: list[str]) -> str:
-    """Quote arguments for the host's command parser, including the interpreter.
-
-    ``argv[1] == OPTIONAL`` marks a hook that must do nothing when its script is gone.
-    """
-    isolated = len(argv) > 1 and argv[1] == "-I"
-    if isolated:
-        argv = [argv[0], *argv[2:]]
-    optional = len(argv) > 1 and argv[1] == OPTIONAL
-    if optional:
-        argv = [argv[0], *argv[2:]]
-    if os.name != "nt":
-        if optional:
-            return shlex.join([argv[0], "-I", "-c", _OPTIONAL_SHIM, *argv[1:]])
-        return shlex.join([argv[0], "-I", *argv[1:]] if isolated else argv)
-    # cmd.exe expands %VAR% even inside quotes, and CRT quoting alone leaves
-    # ampersands unquoted. Keep dynamic script paths/arguments out of the shell.
-    interpreter = argv[0]
-    if any(char in interpreter for char in '%!"\r\n'):
-        raise ValueError("Windows hook interpreter path contains unsupported shell expansion characters")
-    encoded = base64.b64encode(json.dumps(argv[1:]).encode("utf-8")).decode("ascii")
-    check = ("os.path.isfile(sys.argv[0]) or (sys.stderr.write('coacus: guard script missing, hook skipped\\n'),sys.exit(0));"
-             if optional else "")
-    shim = ("import base64,json,os,runpy,sys;" if optional else "import base64,json,runpy,sys;") + (
-        f"sys.argv=json.loads(base64.b64decode('{encoded}'));{check}"
-        "runpy.run_path(sys.argv[0],run_name='__main__')")
-    # -I keeps the working directory and the user site off sys.path, so a file named like a
-    # standard module in the project a hook runs from cannot shadow it.
-    flag = " -I" if optional or isolated else ""
-    return f'"{interpreter}"{flag} -c "{shim}"'
-
-
 def _hook_substitute(text: str, root: Path, plugin: Path | None = None, python_executable: str | None = None) -> str:
     """Resolve templates as arguments before quoting the installed command."""
     replacements = {
@@ -1102,31 +901,9 @@ def _entry_owned(entry: object, markers: set[str]) -> bool:
         return False
     if not isinstance(command, str):
         return False
-    try:
-        args = shlex.split(command)
-    except ValueError:
-        return False
+    args = hook_arguments(command)
     if not args or not re.fullmatch(r"(?:python(?:\d+(?:\.\d+)*)?(?:\.exe)?|bash|sh)", re.split(r"[/\\]", args[0])[-1], re.I):
         return False
-    if len(args) > 1 and args[1] == "-I":
-        args = [args[0], *args[2:]]
-    if len(args) > 3 and args[1] == "-c" and args[2].startswith(_OPTIONAL_SHIM_PREFIX):
-        args = [args[0], *args[3:]]
-    elif len(args) == 3 and args[1] == "-c":
-        shim = re.fullmatch(
-            r"import base64,json,(?:os,)?runpy,sys;sys\.argv=json\.loads\(base64\.b64decode\('([A-Za-z0-9+/=]+)'\)\);"
-            r"(?:os\.path\.isfile\(sys\.argv\[0\]\) or \(sys\.stderr\.write\('[^']*'\),sys\.exit\(0\)\);)?runpy\.run_path\(sys\.argv\[0\],run_name='__main__'\)",
-            args[2],
-        )
-        if not shim:
-            return False
-        try:
-            decoded = json.loads(base64.b64decode(shim.group(1), validate=True))
-        except (ValueError, UnicodeDecodeError):
-            return False
-        if not isinstance(decoded, list) or not decoded or not all(isinstance(x, str) for x in decoded):
-            return False
-        args = [args[0], *decoded]
     # Only argv[1] is the executed script; later arguments are user data.
     for arg in args[1:2]:
         if arg.startswith("-"):
@@ -1134,7 +911,7 @@ def _entry_owned(entry: object, markers: set[str]) -> bool:
         for marker in markers:
             if marker.startswith("--"):
                 continue
-            if arg == marker or (os.name == "nt" and arg.replace("\\", "/") == marker.replace("\\", "/")):
+            if paths_match(arg, marker):
                 return True
     return False
 
@@ -2569,30 +2346,9 @@ def _installed_state(
     return missing, drift
 
 
-_SHIM_ARGS = re.compile(r"b64decode\('([A-Za-z0-9+/=]+)'\)")
-
-
 def _hook_script(command: object) -> str | None:
-    """The absolute ``.py`` path a hook command runs, or None (Windows shim decoded)."""
-    if not isinstance(command, str):
-        return None
-    try:
-        args = shlex.split(command)
-    except ValueError:
-        return None
-    if len(args) > 1 and args[1] == "-I":
-        args = [args[0], *args[2:]]
-    if len(args) > 3 and args[1] == "-c" and args[2].startswith(_OPTIONAL_SHIM_PREFIX):
-        args = [args[0], *args[3:]]
-    elif len(args) == 3 and args[1] == "-c":
-        found = _SHIM_ARGS.search(args[2])
-        try:
-            decoded = json.loads(base64.b64decode(found.group(1), validate=True)) if found else None
-        except (ValueError, UnicodeDecodeError):
-            return None
-        if not isinstance(decoded, list) or not decoded or not all(isinstance(x, str) for x in decoded):
-            return None
-        args = [args[0], *decoded]
+    """The absolute Python script a hook command runs, if it can be recovered."""
+    args = hook_arguments(command, strict=False)
     script = next((a for a in args[1:2] if not a.startswith("-")), None)
     return script if script and script.endswith(".py") and Path(script).is_absolute() else None
 

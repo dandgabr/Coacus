@@ -174,9 +174,14 @@ class TestBootstrapRender(unittest.TestCase):
             },
         )
         outputs = bootstrap.expected_outputs(self.root)
-        payload = json.loads(outputs["harnesses/claude-code/bootstrap/session-start.json"])
+        payload_path = "harnesses/claude-code/bootstrap/session-start.json"
+        hooks_path = "harnesses/claude-code/bootstrap/hooks.json"
+        self.assertEqual(set(outputs), {payload_path, hooks_path})
+        payload = json.loads(outputs[payload_path])
         self.assertEqual(set(payload), {"hookSpecificOutput"})
-        hooks = json.loads(outputs["harnesses/claude-code/bootstrap/hooks.json"])
+        hooks = json.loads(outputs[hooks_path])
+        self.assertEqual(set(hooks), {"hooks"})
+        self.assertNotIn("additional_context", outputs[hooks_path])
         self.assertIn("SessionStart", hooks["hooks"])
 
     def test_shape_a_rejects_native_key_in_forbidden(self) -> None:
@@ -287,32 +292,6 @@ class TestBootstrapRender(unittest.TestCase):
         bootstrap.write_all(self.root)
         self.assertEqual(first, [])
         self.assertEqual(bootstrap.check(self.root), [])
-
-    def test_one_top_level_key_per_bootstrap_output(self) -> None:
-        # Guard against double injection: any rendered JSON bootstrap must carry
-        # exactly one top-level key (session-start-bootstrap).
-        write_harness(
-            self.root,
-            "claude-code",
-            {
-                "name": "claude-code",
-                "bootstrap": {
-                    "supported": True,
-                    "shape": "A",
-                    "native_key": "hookSpecificOutput",
-                    "outputs": [
-                        {"path": "harnesses/claude-code/bootstrap/hooks.json", "format": "json"},
-                    ],
-                },
-                "tool_mapping": {},
-            },
-        )
-        for rel, content in bootstrap.expected_outputs(self.root).items():
-            if rel.endswith(".json") and "bootstrap/" in rel:
-                data = json.loads(content)
-                self.assertNotIn("additional_context", json.dumps(data))
-                self.assertEqual(set(data), {"hooks"})
-
 
 if __name__ == "__main__":
     unittest.main()

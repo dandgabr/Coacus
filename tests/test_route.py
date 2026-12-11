@@ -20,10 +20,16 @@ class RoutingMigrationTests(unittest.TestCase):
             index = root / ROUTING_PATH
             index.parent.mkdir(parents=True, exist_ok=True)
             index.write_text(json.dumps(build(ROOT)))
-            for prompt in ("configure opencode", "claude desktop", "cursor configuration", "codex cli"):
+            for prompt, expected_trigger in (
+                ("configure opencode", "opencode"),
+                ("claude desktop", "claude desktop"),
+                ("codex cli", "codex cli"),
+                ("antigravity cli", "antigravity cli"),
+            ):
                 with self.subTest(prompt=prompt):
-                    self.assertEqual(router.rank(root, prompt)[0].name, "harness-specialist")
-                    self.assertEqual(router.rank(root, prompt), router.rank(root, prompt))
+                    best = router.rank(root, prompt)[0]
+                    self.assertEqual(best.name, "harness-specialist")
+                    self.assertIn(expected_trigger, best.matched)
 
 
 if __name__ == "__main__":
