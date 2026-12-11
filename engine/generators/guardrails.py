@@ -34,11 +34,6 @@ def _hook_fragment(harness: str) -> str:
         f'__COACUS_PYTHON__ "__COACUS_ROOT__/{EVALUATOR}" '
         f'--harness {harness} --event tool.pre --root "__COACUS_ROOT__"'
     )
-    if harness == "cursor":
-        return json.dumps(
-            {"version": 1, "hooks": {"preToolUse": [{"command": command}]}},
-            indent=2,
-        ) + "\n"
     if harness == "antigravity":
         # Antigravity keys PreToolUse by matcher group (a flat handler is the
         # shape of PreInvocation/Stop, not a tool event); ``"*"`` matches every

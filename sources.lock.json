@@ -279,7 +279,7 @@
       "source_path": "agents/core-orchestration/multi-agent-orchestrator/AGENT.md",
       "source_sha256": "d59e667f95cfbea3efc50ed65558aed7076b53cda6475348d6d2e45476506475",
       "target_path": "knowledge/agents/core-orchestration/multi-agent-orchestrator/agent.source.md",
-      "target_sha256": "b5a497a9906909c675b1c45e73a8fb8da9780e4a80c37bd6128687b59aeede8c",
+      "target_sha256": "19837c0ef86383ad7b8c00568c5a86dfe964966b21fe4b46b8cd33798ebc799c",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -15616,7 +15616,7 @@
       "source_path": "skills/diagnosing-superpowers/templates/issue.md",
       "source_sha256": "8f28dbfe60602f77dda76d81815cb4e2dce7d3e2a93348890e1581be8310ac1f",
       "target_path": "methodology/workflows/diagnosing-agent-sessions/templates/issue.md",
-      "target_sha256": "04504331181be79d5000bae60ec19983f2124db91d6e609a6509427c20d2e2a9",
+      "target_sha256": "7ad1b03e004e95106a0375ae326675202f6c6bf7334a5b551d9fa23abf3c6bfb",
       "origin_license": "MIT",
       "transform": [
         "imported"
@@ -21270,9 +21270,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/core-orchestration/harness-specialist/agent.source.md",
-      "source_sha256": "b27eda1ae1b981212d1ed4be9c52ce3dfdae05c374a5b13229303275dc5349ca",
+      "source_sha256": "f22ac03b79583e267dd239d807aa7b07ade75807f4928d0d35850c06446cf933",
       "target_path": "knowledge/agents/core-orchestration/harness-specialist/agent.source.md",
-      "target_sha256": "b27eda1ae1b981212d1ed4be9c52ce3dfdae05c374a5b13229303275dc5349ca",
+      "target_sha256": "f22ac03b79583e267dd239d807aa7b07ade75807f4928d0d35850c06446cf933",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21330,9 +21330,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/platforms/command-code-guide/SKILL.md",
-      "source_sha256": "652f0459d23b382272ac76c72454645230a640e749bddd8d2ef1307948377fb7",
+      "source_sha256": "24bfc3462775fa9ee0056c5eab3ce323406360324ba5c79b05729c659556429d",
       "target_path": "knowledge/skills/platforms/command-code-guide/SKILL.md",
-      "target_sha256": "652f0459d23b382272ac76c72454645230a640e749bddd8d2ef1307948377fb7",
+      "target_sha256": "24bfc3462775fa9ee0056c5eab3ce323406360324ba5c79b05729c659556429d",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21345,9 +21345,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/platforms/cursor-guide/SKILL.md",
-      "source_sha256": "3b1f88b148f8676d11b5ad55bca01cbe0dc252bbf1eab7010218a1391759c214",
+      "source_sha256": "2d8f56ea8f6fc13ae5f8b95847e35b8c007acb15e6d90398d91e704eddd7b663",
       "target_path": "knowledge/skills/platforms/cursor-guide/SKILL.md",
-      "target_sha256": "3b1f88b148f8676d11b5ad55bca01cbe0dc252bbf1eab7010218a1391759c214",
+      "target_sha256": "2d8f56ea8f6fc13ae5f8b95847e35b8c007acb15e6d90398d91e704eddd7b663",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"

@@ -25,8 +25,13 @@ def hook_templates() -> list[Path]:
 
 
 class TestInstalledCommands(unittest.TestCase):
-    def test_there_are_templates_to_check(self) -> None:
-        self.assertGreaterEqual(len(hook_templates()), 6)
+    def test_supported_python_hook_templates_are_present(self) -> None:
+        expected = {"antigravity/bootstrap/guardrail-hooks.json"}
+        for harness in ("claude-code", "codex"):
+            for filename in ("hooks.json", "guardrail-hooks.json"):
+                expected.add(f"{harness}/bootstrap/{filename}")
+        actual = {p.relative_to(REPO / "harnesses").as_posix() for p in hook_templates()}
+        self.assertEqual(expected - actual, set())
 
     def test_every_rendered_python_command_is_isolated(self) -> None:
         for path in hook_templates():

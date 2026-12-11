@@ -92,7 +92,7 @@ class TestNote(Case):
 
     def test_other_harnesses_and_disabled_documents_stay_silent(self) -> None:
         self.put(document(note_policy()))
-        for harness in ("codex", "cursor", "opencode"):
+        for harness in ("codex", "opencode"):
             self.assertEqual(self.run_guard({"tool_response": MARK}, harness=harness), {})
         # Antigravity reads a missing decision as a denial, so it gets an explicit allow.
         self.assertEqual(self.run_guard({"tool_response": MARK}, harness="antigravity"), {"decision": "allow"})
@@ -197,7 +197,7 @@ class TestInstall(Case):
 
     def test_other_harnesses_get_no_post_hook(self) -> None:
         self.put(document(note_policy()))
-        for harness in ("codex", "cursor", "antigravity"):
+        for harness in ("codex", "antigravity"):
             _, fragment = coacus_install._guardrail_artifacts(REPO, harness, self.base / "cfg")
             self.assertNotIn("PostToolUse", json.dumps(fragment))
 

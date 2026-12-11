@@ -61,10 +61,10 @@ class TestAskWarnings(unittest.TestCase):
         self.assertEqual(len(off), 1)
         self.assertIn("COACUS_GUARD_ASK=1", off[0]["reason"])
 
-    def test_cursor_cannot_ask_and_opencode_needs_no_extra_opt_in(self) -> None:
+    def test_codex_cannot_ask_and_opencode_needs_no_extra_opt_in(self) -> None:
         self._write(ask_doc(resource="*.env"))
         env = {"COACUS_GUARD_ASK": "1"}
-        self.assertEqual(len(self._warn(["cursor"], env)), 1)
+        self.assertEqual(len(self._warn(["codex"], env)), 1)
         deferred = self._warn(["opencode"], env)
         self.assertEqual(len(deferred), 1)
         self.assertIn("--auto", deferred[0]["reason"])

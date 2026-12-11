@@ -110,8 +110,7 @@ class TestStopDecision(Case):
     def test_a_harness_without_the_hook_gets_the_explicit_allow_it_expects(self) -> None:
         self.put(document(stop_policy()))
         self.assertEqual(self.run_guard({}, "antigravity"), {"decision": "allow"})
-        for harness in ("cursor", "opencode"):
-            self.assertIn(self.run_guard({}, harness), ({}, {"decision": "allow"}))
+        self.assertEqual(self.run_guard({}, "opencode"), {})
 
     def test_garbage_input_never_raises(self) -> None:
         self.put(document(stop_policy()))
@@ -198,10 +197,8 @@ class TestInstall(Case):
     def test_a_deny_with_no_event_is_refused_where_the_harness_cannot_block_a_stop(self) -> None:
         policy = stop_policy()
         del policy["event"]
-        for harness in ("opencode", "cursor"):
-            with self.subTest(harness=harness):
-                reasons = coacus_install._refuse_unenforceable(REPO, harness, [document(policy)])
-                self.assertTrue(any("turn.stop" in r for r in reasons))
+        reasons = coacus_install._refuse_unenforceable(REPO, "opencode", [document(policy)])
+        self.assertTrue(any("turn.stop" in r for r in reasons))
         self.assertEqual(coacus_install._refuse_unenforceable(REPO, "claude-code", [document(policy)]), [])
 
     def test_disabling_the_policy_removes_both_codex_hooks(self) -> None:
@@ -219,9 +216,8 @@ class TestInstall(Case):
 
     def test_other_harnesses_get_no_stop_hook(self) -> None:
         self.put(document(stop_policy()))
-        for harness in ("cursor", "antigravity"):
-            _, fragment = coacus_install._guardrail_artifacts(REPO, harness, self.base / "cfg")
-            self.assertNotIn("turn.stop", json.dumps(fragment))
+        _, fragment = coacus_install._guardrail_artifacts(REPO, "antigravity", self.base / "cfg")
+        self.assertNotIn("turn.stop", json.dumps(fragment))
 
 
 if __name__ == "__main__":

@@ -68,7 +68,7 @@ EXEC_TOOLS = {"bash", "shell", "shell_command", "run_command", "terminal", "exec
 NETWORK_TOOLS = {"fetch", "webfetch", "web_fetch", "read_url_content", "fetch_url", "websearch",
                  "web_search", "search_web"}
 SPAWN_TOOLS = {"task", "agent", "spawn_agent", "invoke_subagent", "manage_subagents", "subagent"}
-# Tools served by an MCP server: Claude Code sends ``mcp__server__tool``, Cursor ``MCP:tool``.
+# Tools served by an MCP server: Claude Code sends ``mcp__server__tool``.
 MCP_PREFIXES = ("mcp_", "mcp:")
 # OpenCode names an MCP tool ``<server>_<tool>``, so its own tools are told apart by exact
 # name, never by the shared tables: a server called ``web`` serving ``fetch`` arrives as
@@ -302,7 +302,7 @@ def _native(harness: str, decision: str, message: str) -> str:
     """
     if decision == "allow":
         return _allow(harness)
-    if harness in ("claude-code", "codex", "command-code"):
+    if harness in ("claude-code", "codex"):
         return json.dumps(
             {
                 "hookSpecificOutput": {
@@ -311,10 +311,6 @@ def _native(harness: str, decision: str, message: str) -> str:
                     "permissionDecisionReason": message,
                 }
             }
-        )
-    if harness == "cursor":
-        return json.dumps(
-            {"permission": _word(decision), "user_message": message}
         )
     if harness == "antigravity":
         return json.dumps(

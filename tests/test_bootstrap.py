@@ -263,8 +263,8 @@ class TestBootstrapRender(unittest.TestCase):
     def test_unsupported_renders_nothing(self) -> None:
         write_harness(
             self.root,
-            "cursor",
-            {"name": "cursor", "bootstrap": {"supported": False, "shape": "A"}},
+            "example-harness",
+            {"name": "example-harness", "bootstrap": {"supported": False, "shape": "A"}},
         )
         self.assertEqual(bootstrap.expected_outputs(self.root), {})
 

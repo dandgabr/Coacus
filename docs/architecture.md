@@ -190,7 +190,7 @@ flowchart TD
   GEN -->|"registers native sources"| LOCK
   VAL -->|"gates generate"| GEN
   LOCK -->|"target-existence check"| VAL
-  DIST -->|"install"| HARN["harnesses: opencode | claude-code | antigravity | codex | cursor | command-code"]
+  DIST -->|"install"| HARN["harnesses: opencode | claude-code | antigravity | codex"]
   BC --> HARN
   GRD -.->|"evaluates policies on hooks"| HARN
   IMP -.->|"proposes (never applies)"| LIFE

@@ -84,7 +84,7 @@ class TestOpenCodeNames(unittest.TestCase):
 
     def test_only_opencode_gets_the_fallback(self) -> None:
         payload = {"tool": "other_tool"}
-        for harness in ("claude-code", "codex", "cursor", "antigravity", "command-code", ""):
+        for harness in ("claude-code", "codex", "antigravity", ""):
             with self.subTest(harness=harness):
                 self.assertEqual(coacus_guard._actions(payload, harness), [("", "")])
 
@@ -183,7 +183,7 @@ class TestEndToEnd(unittest.TestCase):
 
 class TestDocumentedCoverage(unittest.TestCase):
     def test_every_harness_without_documented_mcp_coverage_declares_a_gap(self) -> None:
-        for harness in ("codex", "opencode", "antigravity", "cursor"):
+        for harness in ("codex", "opencode", "antigravity"):
             data = json.loads((REPO / f"harnesses/{harness}/harness.json").read_text(encoding="utf-8"))
             reasons = [g["reason"] for g in data["lifecycle"]["gaps"] if g["event"] == "tool.pre"]
             with self.subTest(harness=harness):

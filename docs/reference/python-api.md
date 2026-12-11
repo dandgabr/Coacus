@@ -86,8 +86,7 @@ new data file; a new shape is an engine change).
 Shapes:
 - A (hook): a JSON payload emitted by the Python session-start runner, plus the
   harness hook config. Claude Code and Codex read
-  ``hookSpecificOutput.additionalContext``; Cursor reads the top-level
-  ``additional_context``. The native key and the hook config come from
+  ``hookSpecificOutput.additionalContext``. The native key and hook config come from
   ``harness.json``; the forbidden alias is never emitted (session-start-bootstrap).
 - B (in-process): a JS module that injects the bootstrap into the first user
   message, with an anti-reinjection guard.
@@ -1572,16 +1571,6 @@ Mechanisms (verified against vendor docs, see docs/install.md):
 - codex       skills   -> ~/.agents/skills/<skill>/  (Codex scans .agents/skills,
               not ~/.codex/skills); agents -> <config_dir>/agents/<name>.toml;
               plus the SessionStart hook at <config_dir>/hooks.json.
-- cursor      skills   -> ~/.agents/skills/<skill>/; agents ->
-              <config_dir>/agents/<name>.md; plus the sessionStart hook at
-              <config_dir>/hooks.json (snake_case `additional_context`).
-- command-code skills   -> ~/.agents/skills/<skill>/ (a Command Code user scan
-              root); agents -> <config_dir>/agents/<name>.md; the SessionStart
-              bootstrap is merged into <config_dir>/settings.json under the
-              'hooks' key (Command Code has no separate hooks.json); framework
-              MCP servers are merged into <config_dir>/mcp.json under 'mcpServers'; and
-              the Coacus user rules are written to <config_dir>/AGENTS.md when
-              that file does not already exist.
 
 Usage:
     python3 scripts/coacus_install.py <harness|all> [--dry-run] [--uninstall]
@@ -1671,9 +1660,7 @@ Install a harness and write its manifest; report files written.
 
 With ``dry_run``, returns the plan without touching disk. Every target is
 containment-checked first, so an install never writes outside the allowed
-roots (see ``_assert_contained``). For ``command-code`` the user rules
-(``<config>/AGENTS.md``) are written only when absent and are not part of the
-manifest — a pre-existing memory file is left untouched.
+roots (see ``_assert_contained``).
 
 Enforcement is refused, not degraded (D3): a ``deny`` policy the harness
 cannot block aborts the install unless ``allow_advisory`` records the
@@ -1703,13 +1690,14 @@ the manifest keeps the rest and remembers what was removed, so ``--verify``
 does not report it as missing. Merged configuration is left in place by a
 partial removal.
 
+Retired harnesses require a matching manifest and support full removal only.
+
 Deletion is gated on containment under ``config_dir`` or the shared
 ``<config_dir>/../.agents`` tree — not on membership in a freshly re-derived
 plan, which would orphan a file whose repository source was deleted after
 install. Files still claimed by another harness's manifest (the shared
-``.agents/skills`` tree) are skipped, so uninstalling Codex does not break
-Cursor. A path recorded by a doctored manifest but outside the allowed roots
-is skipped, so the manifest cannot delete arbitrary files.
+``.agents/skills`` tree) are skipped, so removing one install preserves the
+others. Paths outside the allowed roots are skipped as well.
 
 #### `def browser_policy_step(root: Path, mode: str, policy_dir: Path, primary: str | None=None, fallback: str | None=None, dry_run: bool=False, ask=input, say=print) -> dict[str, object]`
 
@@ -1794,9 +1782,7 @@ Download the host's verified scanner and return its scan exit status.
 
 SessionStart bootstrap runner for Shape A harnesses (cross-platform, stdlib only).
 
-Emits the exact single-key native JSON payload:
-- hookSpecificOutput.additionalContext (for Claude Code, Codex, Command Code)
-- additional_context (for Cursor)
+Emits the exact single-key native JSON payload declared by the harness.
 
 #### `def main(argv: list[str] | None=None) -> int`
 

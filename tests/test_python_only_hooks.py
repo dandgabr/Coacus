@@ -49,12 +49,12 @@ class TestPythonOnlyHooks(unittest.TestCase):
 
     def test_session_start_payloads_execute_with_python(self) -> None:
         outputs = bootstrap.expected_outputs(ROOT)
-        for harness in ("claude-code", "codex", "cursor", "command-code"):
+        for harness in ("claude-code", "codex"):
             with self.subTest(harness=harness):
                 rel = f"harnesses/{harness}/bootstrap/session-start.json"
                 self.assertIn(rel, list(outputs))
                 payload = json.loads(outputs[rel])
-                expected = "additional_context" if harness == "cursor" else "hookSpecificOutput"
+                expected = "hookSpecificOutput"
                 self.assertEqual(set(payload), {expected})
                 result = subprocess.run(
                     [sys.executable, str(ROOT / "scripts/coacus_session_start.py"), str(ROOT / rel)],

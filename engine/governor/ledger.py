@@ -35,8 +35,6 @@ CALLER_RE = re.compile(r"^[A-Za-z0-9._:-]+$")
 
 HARNESS_CONCURRENCY_MAP: dict[str, int] = {
     "ollama": 2,
-    "command-code": 4,
-    "cursor": 5,
     "opencode": 5,
     "antigravity": 6,
     "claude-code": 8,

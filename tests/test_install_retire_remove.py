@@ -7,7 +7,8 @@ import os
 import shutil
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -45,6 +46,118 @@ class InstallerCase(unittest.TestCase):
 
     def manifest(self) -> dict:
         return json.loads((self.config / coacus_install.MANIFEST_NAME).read_text(encoding="utf-8"))
+
+
+class TestRetiredHarnesses(InstallerCase):
+    targets = {"cursor": ("sessionStart", "hooks.json"),
+               "command-code": ("SessionStart", "settings.json")}
+
+    def test_rejects_install_and_verify_and_omits_retired_targets_from_all(self) -> None:
+        for harness in self.targets:
+            for flags in (["--force"], ["--verify"]):
+                with self.subTest(harness=harness, flags=flags):
+                    with redirect_stderr(StringIO()) as stderr, self.assertRaises(SystemExit) as exc:
+                        coacus_install.main([harness, *flags, "--config-dir", str(self.config)], root=self.root)
+                    self.assertEqual(exc.exception.code, 2)
+                    self.assertIn("retired", stderr.getvalue())
+                    self.assertIn("--uninstall", stderr.getvalue())
+                    self.assertFalse(self.config.exists())
+        with patch.object(coacus_install, "install", return_value={}) as install, redirect_stdout(StringIO()):
+            coacus_install.main(["all", "--dry-run"], root=self.root)
+        self.assertEqual([call.args[0] for call in install.call_args_list],
+                         ["opencode", "claude-code", "antigravity", "codex"])
+
+    def test_removes_legacy_entries_and_preserves_shared_and_edited_files(self) -> None:
+        codex = self.tmp / ".codex"
+        coacus_install.install("codex", self.root, codex, dry_run=False, lock_skills=False)
+        shared = self.tmp / ".agents/skills/lang-python/SKILL.md"
+        self.assertTrue(shared.is_file())
+        for harness, (event, settings) in self.targets.items():
+            with self.subTest(harness=harness):
+                config = self.tmp / harness
+                config.mkdir()
+                shutil.rmtree(self.root / "harnesses" / harness, ignore_errors=True)
+                hooks = config / settings
+                command = f'python "{self.root.as_posix()}/scripts/coacus_session_start.py"'
+                owned = {"command": command}
+                if harness == "command-code":
+                    owned = {"hooks": [{"type": "command", "command": command}]}
+                user = {"command": "my-own-hook"}
+                hooks.write_text(json.dumps({"hooks": {event: [owned, user]}, "user": True}))
+                mcp = config / "mcp.json"
+                mcp.write_text(json.dumps({"mcpServers": {**coacus_install._mcp_servers(self.root),
+                                                          "user-server": {"command": "mine"}}}))
+                edited = config / "edited.md"
+                edited.write_text("my changes")
+                rules = config / "AGENTS.md"
+                rules.write_text("my rules")
+                files = [hooks, mcp, shared, edited]
+                fingerprints = {p.as_posix(): sha256(p.read_bytes()).hexdigest() for p in files}
+                fingerprints[edited.as_posix()] = sha256(b"old content").hexdigest()
+                manifest = config / coacus_install.MANIFEST_NAME
+                manifest.write_text(json.dumps({"harness": harness,
+                                                "files": [p.as_posix() for p in files],
+                                                "file_fingerprints": fingerprints}))
+                before = {p: p.read_bytes() for p in [*files, rules, manifest]}
+                args = [harness, "--remove", "--config-dir", str(config)]
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(coacus_install.main([*args, "--dry-run"], root=self.root), 0)
+                self.assertEqual(before, {p: p.read_bytes() for p in before})
+                with redirect_stdout(StringIO()) as stdout:
+                    self.assertEqual(coacus_install.main(args, root=self.root), 0)
+                self.assertIn(edited.as_posix(), json.loads(stdout.getvalue())[0]["skipped"])
+                self.assertEqual(json.loads(hooks.read_text()), {"hooks": {event: [user]}, "user": True})
+                self.assertEqual(json.loads(mcp.read_text()), {"mcpServers": {"user-server": {"command": "mine"}}})
+                for path in (edited, rules, shared):
+                    self.assertEqual(path.read_bytes(), before[path])
+                self.assertEqual(json.loads(manifest.read_text())["files"], [edited.as_posix()])
+                edited.unlink()
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(coacus_install.main(args, root=self.root), 0)
+                self.assertFalse(manifest.exists())
+                self.assertTrue(coacus_install.verify("codex", self.root, codex)["ok"])
+
+    def test_releasing_both_retired_manifests_cleans_the_last_shared_copy(self) -> None:
+        shared = self.tmp / ".agents/skills/lang-python/SKILL.md"
+        shared.parent.mkdir(parents=True)
+        shared.write_text("managed skill")
+        for harness in self.targets:
+            config = self.tmp / harness
+            config.mkdir()
+            manifest = config / coacus_install.MANIFEST_NAME
+            manifest.write_text(json.dumps({
+                "harness": harness,
+                "files": [shared.as_posix()],
+                "file_fingerprints": {shared.as_posix(): sha256(shared.read_bytes()).hexdigest()},
+            }))
+        coacus_install.uninstall("cursor", self.root, self.tmp / "cursor")
+        self.assertTrue(shared.is_file())
+        self.assertFalse((self.tmp / "cursor" / coacus_install.MANIFEST_NAME).exists())
+        coacus_install.uninstall("command-code", self.root, self.tmp / "command-code")
+        self.assertFalse(shared.exists())
+
+    def test_cleanup_from_a_different_checkout_reports_the_old_hook(self) -> None:
+        self.config.mkdir()
+        hooks = self.config / "hooks.json"
+        old_root = self.tmp / "original checkout"
+        manifest = self.config / coacus_install.MANIFEST_NAME
+        for roots in ([old_root], [old_root, self.root]):
+            with self.subTest(roots=roots):
+                entries = [{"command": f'python "{root.as_posix()}/scripts/coacus_session_start.py"'}
+                           for root in roots]
+                hooks.write_text(json.dumps({"hooks": {"sessionStart": entries}}))
+                original = hooks.read_bytes()
+                manifest.write_text(json.dumps({
+                    "harness": "cursor",
+                    "files": [hooks.as_posix()],
+                    "file_fingerprints": {hooks.as_posix(): sha256(original).hexdigest()},
+                }))
+                for dry_run in (True, False):
+                    result = coacus_install.uninstall("cursor", self.root, self.config, dry_run=dry_run)
+                    self.assertEqual(result["removed"], [])
+                    self.assertEqual(result["skipped"], [hooks.as_posix()])
+                    self.assertEqual(hooks.read_bytes(), original)
+                    self.assertTrue(manifest.exists())
 
 
 class TestRetireRemovedFromCorpus(InstallerCase):

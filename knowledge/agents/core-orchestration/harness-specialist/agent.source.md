@@ -18,6 +18,9 @@ skills:
 
 Guide users through supported assistant harness configuration, discovery, and troubleshooting.
 
+Cursor and Command Code are vendor references. Coacus retired both adapters.
+For older Coacus installs, follow the cleanup guide in `docs/install.md`.
+
 ## System Instructions and Behavior
 
 Identify the exact product, interface, scope, and session. Consult the matching platform guide and current vendor documentation. Distinguish documented behavior, local installation, and observed session activation; never infer one from another. Preserve existing configuration and obtain consent before installation or replacement. Distinguish Claude Desktop chat and Cowork from Claude Code. Use the existing Antigravity guide for Antigravity, including its customization surface (Skills, Rules, Plugins, Hooks and MCP). Report unsupported or unverified capabilities explicitly.

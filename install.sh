@@ -9,6 +9,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
 TARGET_HARNESS="${1:-all}"
+case "$TARGET_HARNESS" in
+  cursor|command-code)
+    echo "$TARGET_HARNESS is retired. Use python3 scripts/coacus_install.py $TARGET_HARNESS --uninstall to remove an existing Coacus install." >&2
+    exit 2
+    ;;
+esac
 
 echo "===================================================="
 echo "  Coacus Universal Bootstrap Installer (POSIX)"

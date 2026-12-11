@@ -116,12 +116,6 @@ class TestGuardRuntime(unittest.TestCase):
         json.loads(out)  # raises if not a single valid document
         self.assertEqual(out.count("\n"), 0)
 
-    def test_cursor_uses_flat_permission_key(self) -> None:
-        out, _ = run_guard("cursor", json.dumps(
-            {"tool": "read", "tool_input": {"filePath": "repo/.env"}}
-        ), self.root)
-        self.assertEqual(json.loads(out)["permission"], "deny")
-
     def test_antigravity_uses_decision_key(self) -> None:
         out, _ = run_guard("antigravity", json.dumps(
             {"tool": "read", "tool_input": {"filePath": "repo/.env"}}
@@ -216,7 +210,7 @@ class TestAskCapability(unittest.TestCase):
         self.assertEqual(decision_of(out), "deny")
 
     def test_opted_in_capable_harnesses_render_ask(self) -> None:
-        caps = {"claude-code": CAN_ASK, "cursor": CAN_ASK, "antigravity": CAN_ASK}
+        caps = {"claude-code": CAN_ASK, "antigravity": CAN_ASK}
         for harness in caps:
             with self.subTest(harness=harness):
                 out = self._run(harness, capabilities=caps, COACUS_GUARD_ASK="1")
@@ -326,7 +320,7 @@ class TestAskCapability(unittest.TestCase):
         self.assertEqual((out, code), ("{}", 0))
 
     def test_native_renders_ask_only_for_an_exact_ask(self) -> None:
-        for harness in ("claude-code", "cursor", "antigravity"):
+        for harness in ("claude-code", "antigravity"):
             with self.subTest(harness=harness):
                 self.assertEqual(decision_of(json.loads(coacus_guard._native(harness, "ask", "m"))), "ask")
                 for odd in ("deny", "weird", "", "ASK"):
@@ -420,8 +414,8 @@ class TestCanAskGate(unittest.TestCase):
                 self.assertTrue(can_ask(self.root, name, COACUS_GUARD_ASK="1"))
 
     def test_shipped_capability_data_matches_the_documented_channels(self) -> None:
-        expected = {"claude-code": True, "cursor": False, "antigravity": True,
-                    "codex": False, "command-code": False, "opencode": False}
+        expected = {"claude-code": True, "antigravity": True,
+                    "codex": False, "opencode": False}
         shipped = {p.name for p in (REPO / "harnesses").iterdir() if p.is_dir()} - {"_template"}
         self.assertEqual(shipped, set(expected), "a new harness must declare its ask channel here")
         for harness, wanted in expected.items():

@@ -31,12 +31,11 @@ VERBS = {
     "dispatch a subagent": "spawn",
 }
 # Documented tools that are neither a file, the network, a shell nor a subagent.
-# ``send_message`` and ``agent_output`` are unverified: what they reach is not documented here.
+# The reach of ``send_message`` is unverified.
 NO_VERB = {
     "antigravity": {"manage_task", "send_message"},
     "claude-code": {"TodoWrite"},
     "codex": {"update_plan"},
-    "command-code": {"todo_write", "agent_output"},
     "opencode": {"todowrite"},
 }
 HARNESSES = tuple(sorted(

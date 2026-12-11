@@ -2,7 +2,7 @@
 
 One portable library of skills, agents, workflows and MCP declarations — rendered
 into the native shape each AI coding harness expects. Write it once; run it in
-OpenCode, Claude Code, Antigravity, Codex and Cursor without a fork per tool.
+OpenCode, Claude Code, Antigravity and Codex without a fork per tool.
 
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-deterministic%20suite-brightgreen.svg)](docs/usage.md)
@@ -98,7 +98,7 @@ flowchart TD
   end
 
   RUN["Runtime: governor · TOON validator · dispatcher · provenance"]
-  HARN["harnesses: opencode, claude-code, antigravity, codex, cursor, command-code"]
+  HARN["harnesses: opencode, claude-code, antigravity, codex"]
 
   K --> GEN
   M --> GEN
@@ -170,11 +170,12 @@ each one gets exactly one rendered bootstrap in its own native format.
 | **claude-code** | A — Python hook | `SessionStart` → `hookSpecificOutput.additionalContext` | `python3 scripts/coacus_install.py claude-code` |
 | **antigravity** | C — plugin rule | compact `rules/coacus.md` with `trigger: always_on`, native agent selectors and an on-demand catalog MCP | `python3 scripts/coacus_install.py antigravity` |
 | **codex** | A — Python hook | `SessionStart` → `hookSpecificOutput.additionalContext` | `python3 scripts/coacus_install.py codex` |
-| **cursor** | A — Python hook | `sessionStart` → top-level `additional_context` | `python3 scripts/coacus_install.py cursor` |
-| **command-code** | A — Python hook | `SessionStart` → `hookSpecificOutput.additionalContext`, merged into `settings.json` | `python3 scripts/coacus_install.py command-code` |
 
 Per-harness tutorials, vendor facts and the evidence class behind each claim:
 [`docs/install.md`](docs/install.md).
+
+For existing Cursor or Command Code installs, see the
+[retired adapter cleanup guide](docs/install.md#removing-older-cursor-and-command-code-installations).
 
 ## Install
 
@@ -204,7 +205,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install --disable-pip-version-check lingua-language-detector==2.2.0 wordfreq==3.1.1
 python3 scripts/coacus.py generate          # render every artifact first
-python3 scripts/coacus_install.py opencode  # or: claude-code | antigravity | codex | cursor | command-code | all
+python3 scripts/coacus_install.py opencode  # or: claude-code | antigravity | codex | all
 python3 scripts/coacus_install.py all --verify-after-install # install and verify detected harnesses
 python3 scripts/coacus_install.py opencode --dry-run   # preview targets
 python3 scripts/coacus_install.py codex --only security,engineering   # partial install

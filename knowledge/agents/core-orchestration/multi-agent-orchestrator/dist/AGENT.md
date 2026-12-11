@@ -95,9 +95,9 @@ This agent operates using the following skills:
 
 ---
 
-## 🚀 How to Run This Agent in Any Harness
+## 🚀 Runtime Entry Points
 
-### 1. Claude Code / OpenCode / Codex / Aider / Cursor / Windsurf
+### 1. OpenCode
 ```bash
 opencode run --system-prompt agents/core-orchestration/multi-agent-orchestrator/AGENT.md
 ```
