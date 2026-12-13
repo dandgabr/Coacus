@@ -45,10 +45,18 @@ dispatch on that adapter is prohibited: report this limitation and use a
 supported foreground dispatch if permitted. Do not claim the gate bounds the
 lifetime of background workers.
 
-The Antigravity hook denies recognized subagent spawn on all platforms until host
-call identity and worker lifetime are verified; recognized list and kill operations
-remain allowed. Live host behavior is unverified. Do not claim runtime enforcement;
-report a blocker rather than dispatching without established governance.
+The Antigravity hook correlates subagent dispatch and worker lifetime across
+`PreToolUse`, `PostToolUse`, and `Stop` using `toolCall.id` and the spawned
+child `conversationId`. On `PreToolUse`, recognized spawn calls require a valid
+`toolCall.id` and acquire a slot from the `antigravity` ledger (denying when
+the cap is saturated or the ledger is unavailable); `manage_subagents` `list`,
+`kill`, and `kill_all` remain allowed. On `PostToolUse`, a spawn error releases
+or parks (on 429) the slot immediately, while a successful `invoke_subagent`
+binds `toolCall.id` to the child `conversationId` from `result` and keeps the
+slot `RUNNING` until the child conversation emits `Stop` (handling early `Stop`
+before `PostToolUse` as well) or `manage_subagents` `kill`/`kill_all` succeeds.
+Missing or unidentifiable call IDs fail closed, and missing child IDs retain
+the slot until reconciled. Verified live on Antigravity CLI 1.5.30 on Linux.
 
 The command surface is `scripts/coacus_governor.py`:
 `acquire`, `release`, `fail`, `paused`, `status`, `health`, `reset`, `set-max`.

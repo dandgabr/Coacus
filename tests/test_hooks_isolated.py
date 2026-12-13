@@ -62,7 +62,7 @@ class TestInstalledCommands(unittest.TestCase):
     def test_the_antigravity_governor_hook_is_isolated_too(self) -> None:
         text = coacus_install._antigravity_hooks_json(REPO, sys.executable)
         events = json.loads(text)["coacus-governor"]
-        self.assertEqual(set(events), {"PreToolUse", "PostToolUse", "PreInvocation"})
+        self.assertEqual(set(events), {"PreToolUse", "PostToolUse", "PreInvocation", "Stop"})
         for event, entries in events.items():
             with self.subTest(event=event):
                 raw = entries[0].get("hooks", entries)[0]["command"]

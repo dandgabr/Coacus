@@ -1677,6 +1677,9 @@ def _antigravity_hooks_json(root: Path, python_executable: str | None = None) ->
                     "PreInvocation": [
                         {"type": "command", "command": _command(argv + ["preinv"])}
                     ],
+                    "Stop": [
+                        {"type": "command", "command": _command(argv + ["stop"])}
+                    ],
                 }
             },
             indent=2,
