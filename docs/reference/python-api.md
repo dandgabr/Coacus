@@ -1498,9 +1498,15 @@ Coacus governor hook for Antigravity (cross-platform, stdlib only).
 
 Bridges Antigravity lifecycle hooks to the shared Coacus governor.
 The payload on stdin is protojson camelCase:
-toolCall.name, conversationId, stepIdx, error.
-  - pretool : deny spawn until host correlation and lifetime are verified.
-  - posttool: preserve existing reservations when correlation is unverified.
+toolCall.id, toolCall.name, toolCall.args, conversationId, rootConversationId,
+stepIdx, result, error.
+  - pretool : acquire a slot correlated by toolCall.id before a subagent spawn;
+              allow manage_subagents list/kill/kill_all without acquiring.
+  - posttool: bind the spawned child conversationId to the acquired slot, or
+              release/park the slot if the spawn itself failed; release slots
+              when manage_subagents kill/kill_all succeeds.
+  - stop    : release (or park on 429) the child subagent's slot when its
+              conversation finishes.
   - preinv  : inject the concurrency budget + retry contract.
 
 #### `def main() -> int`
