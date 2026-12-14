@@ -3401,7 +3401,7 @@
       "description": "Establishes how to work inside a Coacus repository: consult the skill catalog before acting, scan the index once per session, and follow the artifact lifecycle. Use when starting any conversation or task in a Coacus workspace.",
       "type": "archive",
       "url": "methodology/workflows/using-coacus/SKILL.md",
-      "digest": "sha256:7c666c74047349604a9efac6bcc8ddb3fd0b362a9e6257c1116088a3775319a7"
+      "digest": "sha256:63e83db9781e408b54ed04ab9dcf5deb3e5aa26cfc564cffce6d540c35b91609"
     },
     {
       "name": "using-git-worktrees",

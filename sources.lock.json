@@ -17640,9 +17640,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "methodology/workflows/using-coacus/SKILL.md",
-      "source_sha256": "c408bcb2aed146822a727bc1d5d5da6d088834f58398711d162661426d250dbe",
+      "source_sha256": "8c36c367629192c083eb0668c9f6a61b23cfd1dc7a7f9558b3bdcb5ad6b859e2",
       "target_path": "methodology/workflows/using-coacus/SKILL.md",
-      "target_sha256": "c408bcb2aed146822a727bc1d5d5da6d088834f58398711d162661426d250dbe",
+      "target_sha256": "8c36c367629192c083eb0668c9f6a61b23cfd1dc7a7f9558b3bdcb5ad6b859e2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"

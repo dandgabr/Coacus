@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+HOST_CHECK = "process.platform === 'linux' && stdout.trim() === VERIFIED_BACKGROUND_HOST"
 
 
 @unittest.skipUnless(shutil.which('node'), 'Node is required')
@@ -66,7 +67,7 @@ import assert from 'node:assert/strict';
 import plugin from './gate.mjs';
 const hooks = {};
 await plugin.setup({tool:{hook: async (name, fn) => {hooks[name] = fn;}}});
-const call = {tool:'subagent', sessionID:'session', id:'call-1', input:{}};
+const call = {tool:'task', sessionID:'session', id:'call-1', input:{}};
 await hooks['execute.before'](call);
 await assert.rejects(hooks['execute.before'](call), /duplicate/);
 await hooks['execute.after']({...call, status:'completed', result:''});
@@ -124,6 +125,8 @@ await Promise.all([first, second].map(p => new Promise(r => p.exitCode !== null 
             wrapper.write_text('''import os, runpy, sys
 if sys.argv[1] == "release" and os.path.exists(os.environ["FAIL_MARKER"]):
     sys.exit(1)
+if sys.argv[1] == "acquire":
+    sys.argv[4] = "0"
 sys.argv[0] = os.environ["REAL_GOVERNOR"]
 runpy.run_path(sys.argv[0], run_name="__main__")
 ''')
@@ -153,6 +156,13 @@ await assert.rejects(before(fail, {args:{}}), /duplicate/);
 assert.equal(ledger(prefix + "print(l.status()['running'])"), '1');
 unlinkSync(process.env.FAIL_MARKER);
 await after(fail, {output:''});
+assert.equal(ledger(prefix + "print(l.status()['running'])"), '0');
+const waiting = {...call, callID:'waiting'};
+await before(call, {args:{}});
+await assert.rejects(before(waiting, {args:{}}), /concurrency cap reached/);
+await after(call, {output:''});
+await before(waiting, {args:{}});
+await after(waiting, {output:''});
 assert.equal(ledger(prefix + "print(l.status()['running'])"), '0');
 '''
             env = dict(os.environ, GOVERNOR_STATE_DIR=tmp, ORCH_MAX_CONCURRENT='1',
@@ -211,6 +221,7 @@ await after(call, {output:{error:{message:'HTTP 429'}}});
             source = _opencode_governor_gate()
             source = source.replace('"__COACUS_ROOT__"', json.dumps(str(ROOT)))
             source = source.replace('"__COACUS_PYTHON__"', json.dumps(sys.executable))
+            source = source.replace(HOST_CHECK, 'stdout.trim() === process.version')
             plugin_path = Path(tmp) / 'gate.mjs'
             plugin_path.write_text(source)
             script = r'''
@@ -265,7 +276,7 @@ await after({
 });
 
 // Since concurrency cap is 1, a second spawn must be blocked / timeout
-const otherCall = { tool: 'subagent', sessionID: 'parent-1', id: 'call-other', input: {} };
+const otherCall = { tool: 'task', sessionID: 'parent-1', id: 'call-other', input: {} };
 const blockedWait = before(otherCall);
 let otherAcquired = false;
 blockedWait.then(() => { otherAcquired = true; }).catch(() => {});
@@ -298,7 +309,7 @@ await new Promise(r => setTimeout(r, 300));
 // 3. Background subagent spawn failure (error status on tool return)
 const bgCall3 = { tool: 'subagent', sessionID: 'parent-1', id: 'call-bg-3', input: { background: true } };
 await before(bgCall3);
-// Spawn failed at startup (e.g. invalid model) -> slot released immediately
+// A generic tool error does not say whether the child was started.
 await after({
   ...bgCall3,
   status: 'error',
@@ -309,10 +320,149 @@ await after({
             result = subprocess.run([shutil.which('node'), '--input-type=module', '-e', script],
                 cwd=tmp, env=env, text=True, capture_output=True, timeout=20)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('slot retained for reconciliation', result.stderr)
             from engine.governor.ledger import Ledger
             status = Ledger(Path(tmp), scope='opencode').status()
-            self.assertEqual(status['running'], 0)
+            self.assertEqual(status['running'], 1)
             self.assertEqual(status['paused'], 1)
+
+
+    def test_background_is_denied_on_unverified_host(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            from engine.generators.plugins import _opencode_governor_gate
+
+            (Path(tmp) / 'gate.mjs').write_text(_opencode_governor_gate(), encoding='utf-8')
+            script = '''
+import assert from 'node:assert/strict';
+import plugin from './gate.mjs';
+let before;
+const dispose = await plugin.setup({
+  event: {subscribe: async function* () { await new Promise(() => {}); }},
+  tool: {hook: async (name, fn) => { if (name === 'execute.before') before = fn; }}
+});
+await assert.rejects(before({
+  tool: 'subagent', sessionID: 'parent', id: 'call', input: {prompt: 'fixture'}
+}), /unverified OpenCode version/);
+dispose();
+'''
+            result = subprocess.run(
+                [shutil.which('node'), '--input-type=module', '-e', script], cwd=tmp,
+                text=True, capture_output=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_background_event_order_and_uncertain_completion(self):
+        script = r'''
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { unlinkSync, writeFileSync } from 'node:fs';
+import plugin from './gate.mjs';
+
+const [scenario] = process.argv.slice(1);
+const hooks = {};
+let subscriptions = 0;
+let signal;
+let resolveEvent;
+let acknowledge;
+const dispose = await plugin.setup({
+  tool: {hook: async (name, fn) => { hooks[name] = fn; }},
+  event: {subscribe: (options) => {
+    subscriptions++;
+    signal = options.signal;
+    return { [Symbol.asyncIterator]: () => ({
+      next() {
+        acknowledge?.();
+        return new Promise(resolve => { resolveEvent = resolve; });
+      }
+    }) };
+  }}
+});
+const send = (event) => new Promise(resolve => {
+  acknowledge = resolve;
+  resolveEvent({value: event, done: false});
+});
+const terminal = (sessionID) => ({type: 'session.execution.succeeded', data: {sessionID}});
+const before = hooks['execute.before'], after = hooks['execute.after'];
+const call = {tool: 'subagent', sessionID: 'parent', id: 'call', input: {prompt: 'fixture'}};
+const completed = {...call, status: 'completed', result: {metadata: {sessionID: 'child'}}};
+const status = () => JSON.parse(execFileSync(process.env.PYTHON_TEST, [
+  '-c', "import json; from engine.governor.ledger import Ledger; print(json.dumps(Ledger(scope='opencode', max_total=1).status()))"
+], {encoding: 'utf8'}));
+
+await assert.rejects(before({...call, input: {sessionID: 'previous'}}), /follow-up/);
+await before(call);
+assert.equal(status().running, 1);
+if (scenario === 'early' || scenario === 'early rate limit') {
+  await send({type: 'session.created', data: {sessionID: 'child', parentID: 'parent'}});
+  const limited = scenario === 'early rate limit';
+  await send(limited ? {
+    type: 'session.execution.failed',
+    data: {sessionID: 'child', error: {status: 429, message: 'Provider rejected the request'}}
+  } : terminal('child'));
+  await after(completed);
+  assert.equal(status().running, 0);
+  assert.equal(status().paused, limited ? 1 : 0);
+} else if (scenario === 'missing') {
+  await assert.rejects(after({...completed, result: {output: 'sessionID: unrelated'}}), /slot retained/);
+  assert.equal(status().running, 1);
+} else if (scenario === 'closed') {
+  resolveEvent({done: true});
+  await new Promise(setImmediate);
+  await assert.rejects(after(completed), /slot retained/);
+  assert.equal(status().running, 1);
+  await assert.rejects(before({...call, id: 'other'}), /event subscription/);
+} else if (scenario === 'ambiguous') {
+  await assert.rejects(after({...completed, result: {
+    sessionID: 'other', metadata: {sessionID: 'child'}
+  }}), /slot retained/);
+  assert.equal(status().running, 1);
+} else {
+  await after(completed);
+  await send(terminal('unrelated'));
+  await send({type: 'session.execution.interrupted', data: {sessionID: 'child', reason: 'shutdown'}});
+  assert.equal(status().running, 1);
+  if (scenario === 'release failure') writeFileSync(process.env.FAIL_MARKER, '');
+  await send(terminal('child'));
+  if (scenario === 'release failure') {
+    assert.equal(status().running, 1);
+    await assert.rejects(before(call), /duplicate/);
+    unlinkSync(process.env.FAIL_MARKER);
+    await send(terminal('child'));
+  }
+  assert.equal(status().running, 0);
+  await send(terminal('child'));
+  assert.equal(status().running, 0);
+}
+assert.equal(subscriptions, 1);
+dispose();
+assert.equal(signal.aborted, true);
+'''
+        for scenario in ('early', 'early rate limit', 'missing', 'closed', 'ambiguous', 'late', 'release failure'):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as tmp:
+                from engine.generators.plugins import _opencode_governor_gate
+
+                folder = Path(tmp)
+                wrapper = folder / 'wrapper.py'
+                wrapper.write_text(
+                    'import os, runpy, sys\n'
+                    'if sys.argv[1] == "release" and os.path.exists(os.environ["FAIL_MARKER"]):\n'
+                    '    sys.exit(1)\n'
+                    'sys.argv[0] = os.environ["REAL_GOVERNOR"]\n'
+                    'runpy.run_path(sys.argv[0], run_name="__main__")\n',
+                    encoding='utf-8',
+                )
+                source = _opencode_governor_gate().replace('"__COACUS_PYTHON__"', json.dumps(sys.executable))
+                source = source.replace(HOST_CHECK, 'stdout.trim() === process.version')
+                source = source.replace("COACUS_ROOT + '/scripts/coacus_governor.py'", json.dumps(str(wrapper)))
+                (folder / 'gate.mjs').write_text(source, encoding='utf-8')
+                env = dict(os.environ, GOVERNOR_STATE_DIR=tmp, ORCH_MAX_CONCURRENT='1',
+                           FAIL_MARKER=str(folder / 'fail'), PYTHON_TEST=sys.executable,
+                           REAL_GOVERNOR=str(ROOT / 'scripts/coacus_governor.py'), PYTHONPATH=str(ROOT))
+                result = subprocess.run(
+                    [shutil.which('node'), '--input-type=module', '-e', script, scenario],
+                    cwd=tmp, env=env, text=True, capture_output=True, timeout=10,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == '__main__':

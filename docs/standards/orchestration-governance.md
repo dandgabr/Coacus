@@ -39,11 +39,30 @@ existence of a hook or ledger alone does not establish enforcement.
   otherwise retain it and report the blocker. Never reset the ledger or increase
   its cap merely to clear congestion; either action can permit over-cap work.
 
-The OpenCode gate can release a slot when a background spawn returns rather than
-when its worker finishes. Until a runtime fix is verified, governed background
-dispatch on that adapter is prohibited: report this limitation and use a
-supported foreground dispatch if permitted. Do not claim the gate bounds the
-lifetime of background workers.
+The OpenCode gate treats the v2 `subagent` tool as a background dispatch,
+including calls that omit a background flag. It allows fresh child sessions
+on the verified OpenCode release and requires a live event subscription. The
+slot stays RUNNING until a terminal event matches the structured child session
+ID. A terminal event received before the tool returns is used only when the
+gate also observed that child being created by the calling parent during the
+dispatch. An ordinary terminal rate-limit failure parks the slot as PAUSED.
+An interruption for server shutdown retains the slot because the host can
+resume the worker.
+
+A missing or conflicting child ID, a lost event stream, or a failed ledger
+update requires reconciliation. A generic tool error can also retain a slot:
+the host uses the same error type for failures before and after child creation.
+Keep the slot until the worker is known to have stopped. The gate denies
+follow-ups to existing background sessions because a session ID alone cannot
+distinguish successive executions. Use a supported foreground dispatch where
+available on unverified versions.
+
+The verified host is [OpenCode 2.5.1](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)
+on Linux. An isolated run with a simulated
+model and cap 1 observed two native `subagent` calls. The second child started
+after the first child's terminal event, and both slots were released. The
+offline adapter suite additionally exercises early, duplicate, unrelated and
+missing events, shutdown interruption, and ledger failure.
 
 The Antigravity hook correlates subagent dispatch and worker lifetime across
 `PreToolUse`, `PostToolUse`, and `Stop` using `toolCall.id` and the spawned
