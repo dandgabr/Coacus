@@ -11,6 +11,7 @@ is the contract; the rationale lives in [`docs/standards/`](docs/standards/).
   artifact lifecycle.
 - Read the standards in `docs/standards/` before changing structure. The engine is closed for
   modification; most contributions are new data files.
+- Read [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). All participation in issues, pull requests and reviews follows it.
 
 ## The artifact lifecycle
 
@@ -141,6 +142,7 @@ Handlers register themselves; the dispatcher never changes
 ## Reporting and security
 
 - Use the repository's structured issue forms for bugs and feature requests.
+- Report conduct concerns privately as described in [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 - Report suspected vulnerabilities through the private process in
   [`SECURITY.md`](SECURITY.md). Do not put vulnerability details, exploit steps
   or proofs of concept in a public issue.

@@ -1,5 +1,15 @@
 # Security Policy
 
+## Supported versions
+
+Security fixes are applied only to the latest state of the `main` branch. Older
+commits and snapshots are not backported.
+
+Reports apply to Coacus's own engine, scripts, templates and generated
+configurations; vulnerabilities in verbatim third-party assets under
+`methodology/` or in external harnesses and MCP servers should be reported
+upstream.
+
 ## Reporting a vulnerability
 
 Use [GitHub's private vulnerability reporting form](https://github.com/dandgabr/Coacus/security/advisories/new)
