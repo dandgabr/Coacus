@@ -485,16 +485,29 @@ executable counterpart of the AGENTS.md governance rule. Zero dependencies.
 
 Ledger format (text, one record per line):
     MAX <n>                                  # authoritative cap (first line)
-    RUNNING <caller> <yes|no> <token> <pid> <started-unix-ts>
+    RUNNING <caller> <yes|no> <token> <pid> <started-unix-ts> <expires-unix-ts> <owner>
     PAUSED  <caller> <unix-ts> <attempts>
+    RECLAIMED <caller> <reason> <unix-ts>    # bounded audit trail
 
 Callers are validated tokens (``[A-Za-z0-9._:-]+``); matching is EXACT, never
 prefix-based. The cap is persisted and can be changed through the configured
-maximum or the explicit setter. RUNNING rows occupy slots until explicitly
-released, parked, or reset; neither age nor the acquiring CLI PID proves that
-the worker has finished. Crashes may therefore require operator recovery after
-confirming the worker is no longer running. PAUSED rows do not occupy slots.
-The lease setting is retained for compatibility but does not expire slots.
+maximum or the explicit setter. PAUSED rows do not occupy slots.
+
+A RUNNING row occupies a slot until it is released, parked or reset, or until
+the ledger reclaims it. Reclaiming prevents a lost release from blocking a
+scope forever:
+
+- ``expires``: the lease deadline. A holder that is still working renews it.
+  ``0`` means the row never expires (lease disabled with
+  ``GOVERNOR_LEASE_SECONDS=0``). Rows written before leases existed carry no
+  deadline and receive one from the reading instance's lease.
+- ``owner``: ``<pid>:<start-ticks>`` of a long-lived process that owns the
+  worker, such as the harness server. When that process has exited, its
+  workers have exited too, and the row is reclaimed. ``-`` means no owner;
+  the acquiring CLI PID is never used as an owner because it exits at once.
+
+Each scope (harness or provider) has its own ledger file, so one harness's
+work never consumes another harness's slots.
 
 #### `def resolve_concurrency_cap(scope: str='global', model: str | None=None, explicit_max: int | None=None) -> int`
 
@@ -513,17 +526,34 @@ Resolve the concurrency cap dynamically following precedence rules:
 
 The governor's state directory (``GOVERNOR_STATE_DIR`` or a runtime default).
 
+#### `def default_scope() -> str`
+
+The scope used when none is given: ``COACUS_GOVERNOR_SCOPE`` or ``global``.
+
+#### `def owner_identity(pid: int) -> str`
+
+Encode ``pid`` with its start time so a reused PID is not mistaken for it.
+
+#### `def owner_alive(owner: str) -> bool`
+
+Whether the owner process recorded as ``<pid>:<start-ticks>`` still runs.
+
+Unknown or unparsable owners count as alive, so doubt never frees a slot.
+
 #### `class Ledger`
 
 A file-backed slot ledger serialized by an exclusive file lock.
 
 - `def set_max(self, new_max: int) -> int` — Authoritatively set a new maximum concurrency cap in the ledger.
-- `def acquire(self, caller: str, orchestrator: bool=False, timeout: float=30.0) -> str | None` — Reserve a slot. Returns the token, or None if the cap stayed full.
+- `def acquire(self, caller: str, orchestrator: bool=False, timeout: float=30.0, owner_pid: int | None=None, lease_seconds: int | None=None) -> str | None` — Reserve a slot. Returns the token, or None if the cap stayed full.
 - `def release(self, caller: str, token: str | None=None) -> None` — Release caller's slot; if supplied, the token must match atomically.
+- `def renew(self, caller: str, token: str, lease_seconds: int | None=None) -> bool` — Extend the lease of the caller's row held under ``token``.
+- `def reclaim(self) -> list[str]` — Reclaim expired and orphaned rows now; return the callers reclaimed.
 - `def fail(self, caller: str, attempts: int=1, token: str | None=None) -> None` — Park a caller as PAUSED after a rate-limit (429) for retry.
 - `def paused(self) -> list[dict]` — Callers parked for retry, with a backoff hint (2s -> 60s).
 - `def clear_paused(self, caller: str | None=None) -> None` — Drop PAUSED rows for ``caller``, or for every caller when ``None``.
-- `def status(self) -> dict` — Return the current running/paused/slots snapshot without reclaiming slots.
+- `def status(self) -> dict` — Return the running/paused/slots snapshot after reclaiming dead rows.
+- `def scopes(directory: Path | None=None) -> list[str]` — Scopes with a ledger file in ``directory`` (``global`` first).
 - `def reset(self) -> None` — Clear every record, returning the ledger to an idle state.
 
 ### `engine/governor/locking.py`
@@ -1478,15 +1508,21 @@ Thin CLI over the concurrency governor (orchestration-governance).
 Mirrors the reference command surface so harness adapters (the OpenCode gate
 plugin) can call it directly:
 
-    coacus_governor.py acquire <caller> [orchestrator-yes|no] [timeout-secs] [max-total]
+    coacus_governor.py acquire <caller> [orchestrator-yes|no] [timeout-secs] [max-total] [--owner-pid PID] [--lease SECS]
+    coacus_governor.py renew   <caller> --token TOKEN [--lease SECS]
     coacus_governor.py release <caller> [--token TOKEN]
     coacus_governor.py fail    <caller> [--token TOKEN]
+    coacus_governor.py reclaim
     coacus_governor.py paused
-    coacus_governor.py status  [max-total]
+    coacus_governor.py status  [max-total] [--all]
     coacus_governor.py reset
 
+Every command works on one scope: ``--scope``, else ``COACUS_GOVERNOR_SCOPE``,
+else ``global``. Pass the harness name (``claude-code``, ``codex``,
+``opencode``, ``antigravity``) so each harness keeps its own ledger and limit.
+
 ``acquire`` prints the token on success (exit 0) or nothing (exit 1) when the
-cap stayed saturated past the timeout.
+cap stayed saturated past the timeout. ``renew`` exits 1 when the row is gone.
 
 #### `def main(argv: list[str] | None=None) -> int`
 
@@ -1507,6 +1543,9 @@ stepIdx, result, error.
               when manage_subagents kill/kill_all succeeds.
   - stop    : release (or park on 429) the child subagent's slot when its
               conversation finishes.
+  - renewal : a tool call made inside a tracked child conversation renews that
+              child's lease, so a working subagent keeps its slot while a slot
+              whose Stop was lost expires with its lease.
   - preinv  : inject the concurrency budget + retry contract.
 
 #### `def main() -> int`

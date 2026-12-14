@@ -10921,7 +10921,7 @@
       "source_path": "skills/roles/multi-agent-orchestration-supervision/SKILL.md",
       "source_sha256": "c85cb66d3d4dc427db45773fcc25f7a76348599bdd1a7d1925de750f8f1c3517",
       "target_path": "knowledge/skills/roles/multi-agent-orchestration-supervision/SKILL.md",
-      "target_sha256": "be35bd2220ece64da502421b838d97ce9ec57d3f5b2082c8a77279c8fb4db5de",
+      "target_sha256": "ecc446f3917c5064e6517d63abc7ef421a465323542b751bf362211518984431",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -17640,9 +17640,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "methodology/workflows/using-coacus/SKILL.md",
-      "source_sha256": "8c36c367629192c083eb0668c9f6a61b23cfd1dc7a7f9558b3bdcb5ad6b859e2",
+      "source_sha256": "d16ec01855c1313ebe6e7ea3dd84a5a1dcc1e523932e8244cadd8687436af866",
       "target_path": "methodology/workflows/using-coacus/SKILL.md",
-      "target_sha256": "8c36c367629192c083eb0668c9f6a61b23cfd1dc7a7f9558b3bdcb5ad6b859e2",
+      "target_sha256": "d16ec01855c1313ebe6e7ea3dd84a5a1dcc1e523932e8244cadd8687436af866",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"

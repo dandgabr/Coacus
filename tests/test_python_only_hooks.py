@@ -138,7 +138,12 @@ class TestPythonOnlyHooks(unittest.TestCase):
                 env=env, capture_output=True, text=True, timeout=10,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(Ledger(state, scope="opencode", max_total=3).status()["running"], 1)
+            rows = (state / "ledger-opencode").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len([r for r in rows if r.startswith("RUNNING ")]), 1)
+            # The node process owned the slot and has exited, so the slot is free.
+            status = Ledger(state, scope="opencode", max_total=3).status()
+            self.assertEqual(status["running"], 0)
+            self.assertIn("owner-exited", " ".join(status["ledger"]))
 
 
 if __name__ == "__main__":

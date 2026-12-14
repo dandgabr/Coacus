@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -329,6 +330,26 @@ class TestGovernorHook(unittest.TestCase):
             self.assertTrue(response.get("reason"))
             self.assertNotIn("synthetic secret token", result.stdout + result.stderr)
 
+
+
+class ChildLeaseRenewalTests(unittest.TestCase):
+    def test_child_tool_call_renews_its_slot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, GOVERNOR_STATE_DIR=tmp, COACUS_GOVERNOR_ACQUIRE_TIMEOUT="0.1",
+                       GOVERNOR_LEASE_SECONDS="60")
+            ledger = Ledger(Path(tmp), scope="antigravity", lease_seconds=60)
+            spawn = {"toolCall": {"name": "invoke_subagent", "id": "renew-1"}, "conversationId": "parent"}
+            self.assertEqual(json.loads(_run_hook("pretool", spawn, env).stdout)["decision"], "allow")
+            _run_hook("posttool", {**spawn, "result": {"conversationId": "child-1"}}, env)
+            parts = ledger.path.read_text(encoding="utf-8").splitlines()[1].split()
+            parts[6] = str(int(time.time()) + 5)
+            ledger.path.write_text("MAX 6\n" + " ".join(parts) + "\n", encoding="utf-8")
+            call = {"toolCall": {"name": "read_file", "id": "x"}, "conversationId": "child-1"}
+            self.assertEqual(json.loads(_run_hook("pretool", call, env).stdout)["decision"], "allow")
+            expires = int(ledger.path.read_text(encoding="utf-8").splitlines()[1].split()[6])
+            self.assertGreaterEqual(expires, int(time.time()) + 55)
+            other = {"toolCall": {"name": "read_file", "id": "y"}, "conversationId": "unknown"}
+            self.assertEqual(json.loads(_run_hook("pretool", other, env).stdout)["decision"], "allow")
 
 if __name__ == "__main__":
     unittest.main()

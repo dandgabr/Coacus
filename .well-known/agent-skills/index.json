@@ -2043,7 +2043,7 @@
       "description": "Specialist in Orchestration, Supervision, and Governance of Multi-Agent Systems. Focused on anchoring initial objectives, continuously detecting scope drift (Agent Drift and Role Drift), proactive intervention (Self-Correction), gradual containment, and applying kill-switch/safe termination to non-compliant agents.",
       "type": "archive",
       "url": "knowledge/skills/roles/multi-agent-orchestration-supervision/SKILL.md",
-      "digest": "sha256:ac7d12ef97f1e1a3e8da817668452913d0fbc4910b9616fcdb854d042c99b7ed"
+      "digest": "sha256:fd21d3e8d6103830eb7acaaeade06dfcc87ef20d2792e4d20f153abb1f01bcb2"
     },
     {
       "name": "mutation-fuzzing-testing",
@@ -3401,7 +3401,7 @@
       "description": "Establishes how to work inside a Coacus repository: consult the skill catalog before acting, scan the index once per session, and follow the artifact lifecycle. Use when starting any conversation or task in a Coacus workspace.",
       "type": "archive",
       "url": "methodology/workflows/using-coacus/SKILL.md",
-      "digest": "sha256:63e83db9781e408b54ed04ab9dcf5deb3e5aa26cfc564cffce6d540c35b91609"
+      "digest": "sha256:90c342d7c56e4848b3fef2d29e3a2cf1e19635dd0ae2fd6fe4469729c64ec8ba"
     },
     {
       "name": "using-git-worktrees",

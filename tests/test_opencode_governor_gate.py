@@ -151,7 +151,7 @@ ledger(prefix + "_, rows=l._read(); p=rows[0].split(); l.release(p[1], token=p[3
 const fail = {...call, callID:'failure'};
 await before(fail, {args:{}});
 writeFileSync(process.env.FAIL_MARKER, '');
-await assert.rejects(after(fail, {output:''}), /slot retained/);
+await assert.rejects(after(fail, {output:''}), /reclaimed when its lease ends/);
 await assert.rejects(before(fail, {args:{}}), /duplicate/);
 assert.equal(ledger(prefix + "print(l.status()['running'])"), '1');
 unlinkSync(process.env.FAIL_MARKER);
@@ -309,7 +309,7 @@ await new Promise(r => setTimeout(r, 300));
 // 3. Background subagent spawn failure (error status on tool return)
 const bgCall3 = { tool: 'subagent', sessionID: 'parent-1', id: 'call-bg-3', input: { background: true } };
 await before(bgCall3);
-// A generic tool error does not say whether the child was started.
+// No child session was created since acquisition, so no worker exists.
 await after({
   ...bgCall3,
   status: 'error',
@@ -320,12 +320,41 @@ await after({
             result = subprocess.run([shutil.which('node'), '--input-type=module', '-e', script],
                 cwd=tmp, env=env, text=True, capture_output=True, timeout=20)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn('slot retained for reconciliation', result.stderr)
+            self.assertNotIn('before child confirmation', result.stderr)
             from engine.governor.ledger import Ledger
             status = Ledger(Path(tmp), scope='opencode').status()
-            self.assertEqual(status['running'], 1)
+            self.assertEqual(status['running'], 0)
             self.assertEqual(status['paused'], 1)
 
+
+    def test_heartbeat_renews_a_running_call_and_records_the_owner(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            from engine.generators.plugins import _opencode_governor_gate
+            source = _opencode_governor_gate().replace('"__COACUS_ROOT__"', json.dumps(str(ROOT)))
+            source = source.replace('"__COACUS_PYTHON__"', json.dumps(sys.executable))
+            (Path(tmp) / 'gate.mjs').write_text(source)
+            script = r'''
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { CoacusGovernor } from './gate.mjs';
+const hooks = await CoacusGovernor();
+const call = {tool:'task', sessionID:'session', callID:'long'};
+await hooks['tool.execute.before'](call, {args:{}});
+const row = () => readFileSync('ledger-opencode', 'utf8').split('\n')[1].split(' ');
+assert.equal(row()[7].split(':')[0], String(process.pid));
+const first = Number(row()[6]);
+await new Promise(r => setTimeout(r, 2500));
+assert.ok(Number(row()[6]) > first, 'lease was not renewed');
+await hooks['tool.execute.after'](call, {output:''});
+process.exit(0);
+'''
+            env = dict(os.environ, GOVERNOR_STATE_DIR=tmp, ORCH_MAX_CONCURRENT='1',
+                       GOVERNOR_LEASE_SECONDS='3')
+            result = subprocess.run([shutil.which('node'), '--input-type=module', '-e', script],
+                cwd=tmp, env=env, text=True, capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            from engine.governor.ledger import Ledger
+            self.assertEqual(Ledger(Path(tmp), scope='opencode').status()['running'], 0)
 
     def test_background_is_denied_on_unverified_host(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -403,18 +432,18 @@ if (scenario === 'early' || scenario === 'early rate limit') {
   assert.equal(status().running, 0);
   assert.equal(status().paused, limited ? 1 : 0);
 } else if (scenario === 'missing') {
-  await assert.rejects(after({...completed, result: {output: 'sessionID: unrelated'}}), /slot retained/);
+  await assert.rejects(after({...completed, result: {output: 'sessionID: unrelated'}}), /reclaimed when its lease ends/);
   assert.equal(status().running, 1);
 } else if (scenario === 'closed') {
   resolveEvent({done: true});
   await new Promise(setImmediate);
-  await assert.rejects(after(completed), /slot retained/);
+  await assert.rejects(after(completed), /reclaimed when its lease ends/);
   assert.equal(status().running, 1);
   await assert.rejects(before({...call, id: 'other'}), /event subscription/);
 } else if (scenario === 'ambiguous') {
   await assert.rejects(after({...completed, result: {
     sessionID: 'other', metadata: {sessionID: 'child'}
-  }}), /slot retained/);
+  }}), /reclaimed when its lease ends/);
   assert.equal(status().running, 1);
 } else {
   await after(completed);

@@ -1,6 +1,9 @@
 // Coacus governor gate for opencode (generated — do not edit).
 // Foreground calls release on tool completion. Background calls keep the slot
-// until the child's execution settles or the operator reconciles the ledger.
+// until the child's execution settles. Healthy slots renew their lease; a slot
+// whose completion is unknown stops renewing and the ledger reclaims it when
+// the lease ends. Every slot names this server process as its owner, so a
+// server exit frees its slots.
 
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -9,7 +12,10 @@ import { createHash, randomBytes } from 'node:crypto';
 const COACUS_ROOT = "__COACUS_ROOT__";
 const PYTHON = "__COACUS_PYTHON__";
 const GOVERNOR = COACUS_ROOT + '/scripts/coacus_governor.py';
-const MAX_TOTAL = String(process.env.ORCH_MAX_CONCURRENT ?? 5);
+const MAX_TOTAL = String(process.env.COACUS_MAX_OPENCODE ?? process.env.ORCH_MAX_CONCURRENT ?? 5);
+const leaseRaw = Number.parseInt(process.env.GOVERNOR_LEASE_SECONDS ?? '', 10);
+const LEASE_SECONDS = Number.isFinite(leaseRaw) && leaseRaw >= 0 ? leaseRaw : 7200;
+const RELEASE_RETRIES = 3;
 const VERIFIED_BACKGROUND_HOST = 'opencode v2.5.1';
 const SPAWN_TOOLS = new Set(['task', 'subagent']);
 const TERMINAL_EVENTS = new Set([
@@ -55,15 +61,17 @@ const backgroundHostVerified = async () => {
   }
 };
 
-const gov = async (action, caller, timeout = '5', token = '') => {
+const gov = async (action, caller, timeout = '5', token = '', extra = []) => {
   const { stdout } = await exec(PYTHON,
-    ['-I', GOVERNOR, action, caller, 'no', timeout, MAX_TOTAL, '--scope', 'opencode', ...(token ? ['--token', token] : [])],
+    ['-I', GOVERNOR, action, caller, 'no', timeout, MAX_TOTAL, '--scope', 'opencode',
+      ...(token ? ['--token', token] : []), ...extra],
     { encoding: 'utf8', timeout: 70000 });
   return stdout.trim();
 };
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 const reconciliation = (reason) => new Error(
-  'Coacus governor: ' + reason + '; slot retained for reconciliation.'
+  'Coacus governor: ' + reason + '; the slot stops renewing and is reclaimed when its lease ends.'
 );
 
 const createGovernor = (ctx, {v2 = false, verified = false} = {}) => {
@@ -82,17 +90,48 @@ const createGovernor = (ctx, {v2 = false, verified = false} = {}) => {
     return 'oc-' + createHash('sha256').update(key).digest('hex');
   };
 
-  const finish = async (caller, entry, paused) => {
-    entry.completing = true;
-    try {
-      await gov(paused ? 'fail' : 'release', caller, '5', entry.token);
-    } catch {
-      entry.completing = false;
-      throw reconciliation('completion failed');
-    }
+  const forget = (caller, entry) => {
     held.delete(caller);
+    awaitingChild.delete(entry);
     if (entry.child) children.delete(entry.child);
   };
+
+  const finish = async (caller, entry, paused) => {
+    entry.completing = true;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await gov(paused ? 'fail' : 'release', caller, '5', entry.token);
+        break;
+      } catch {
+        if (attempt >= RELEASE_RETRIES) {
+          // Stop renewing: the ledger reclaims the slot when its lease ends.
+          entry.completing = false;
+          entry.healthy = false;
+          throw reconciliation('completion failed');
+        }
+        await sleep(250 * 2 ** attempt);
+      }
+    }
+    forget(caller, entry);
+  };
+
+  // Renew only slots whose completion will be observed. A slot in doubt is
+  // left to expire instead of blocking the scope.
+  const renewHealthy = async () => {
+    for (const [caller, entry] of [...held]) {
+      if (!entry.token || entry.completing || entry.healthy === false) continue;
+      if (entry.background && !eventStreamActive) continue;
+      try {
+        await gov('renew', caller, '5', entry.token);
+      } catch (error) {
+        if (error?.code === 1) forget(caller, entry);
+      }
+    }
+  };
+  const heartbeat = LEASE_SECONDS
+    ? setInterval(() => void renewHealthy(), Math.max(1000, Math.min(LEASE_SECONDS * 1000 / 3, 600000)))
+    : null;
+  heartbeat?.unref?.();
 
   const handleEvent = async (event) => {
     const sid = event?.data?.sessionID;
@@ -146,6 +185,7 @@ const createGovernor = (ctx, {v2 = false, verified = false} = {}) => {
       } finally {
         eventStreamActive = false;
         earlyChildren.clear();
+        for (const entry of held.values()) if (entry.background) entry.healthy = false;
         if (awaitingChild.size || children.size) {
           console.warn(reconciliation('event subscription ended with background work').message);
         }
@@ -173,11 +213,12 @@ const createGovernor = (ctx, {v2 = false, verified = false} = {}) => {
     const entry = {background, parent: input.sessionID};
     held.set(caller, entry);
     try {
-      entry.token = await gov('acquire', caller, '30');
+      entry.token = await gov('acquire', caller, '30', '', ['--owner-pid', String(process.pid)]);
     } catch (error) {
       // The governor reports a clean capacity timeout with exit 1 and no output.
       if (error.code !== 1 || error.stdout !== '' || error.stderr !== '') {
-        throw new Error('Coacus governor: slot acquisition failed; spawn denied; state may require reconciliation.');
+        held.delete(caller);
+        throw new Error('Coacus governor: slot acquisition failed; spawn denied; an orphaned row expires with its lease or this server.');
       }
     }
     if (!entry.token) {
@@ -208,17 +249,30 @@ const createGovernor = (ctx, {v2 = false, verified = false} = {}) => {
     if (!awaitingChild.delete(entry)) return;
     const sid = childSessionID(result);
     const early = earlyChildren.get(sid);
-    if (!awaitingChild.size) earlyChildren.clear();
     if (input.status === 'error' || result.error) {
       // Preserve the original tool failure for the caller and other hooks.
+      // With a live stream, no other pending dispatch from this parent and no
+      // child created since acquisition, no worker exists: free the slot now.
+      const created = [...earlyChildren.values()].some(child =>
+        !child.used && child.parent === entry.parent && child.created > entry.startedAfter);
+      const siblingPending = [...awaitingChild].some(other => other.parent === entry.parent);
+      if (!awaitingChild.size) earlyChildren.clear();
+      if (eventStreamActive && !entry.earlyEventsLost && !created && !siblingPending) {
+        await finish(caller, entry, rateLimited(result.output)).catch(error => console.warn(error.message));
+        return;
+      }
+      entry.healthy = false;
       console.warn(reconciliation('background tool failed before child confirmation').message);
       return;
     }
+    if (!awaitingChild.size) earlyChildren.clear();
     if (!eventStreamActive || entry.earlyEventsLost || !sid || sid === entry.parent) {
+      entry.healthy = false;
       throw reconciliation('background child could not be correlated');
     }
     if (children.delete(sid) ||
         (early && (early.used || early.parent !== entry.parent || early.created <= entry.startedAfter))) {
+      entry.healthy = false;
       throw reconciliation('background child identity is ambiguous');
     }
     if (early) early.used = true;
@@ -228,6 +282,7 @@ const createGovernor = (ctx, {v2 = false, verified = false} = {}) => {
   };
 
   const dispose = () => {
+    if (heartbeat) clearInterval(heartbeat);
     eventStreamActive = false;
     controller.abort();
     earlyChildren.clear();

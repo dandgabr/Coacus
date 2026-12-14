@@ -23,6 +23,10 @@ existence of a hook or ledger alone does not establish enforcement.
   shared global bottleneck. An exhausted local model (e.g. Ollama cap = 2) does not
   starve cloud harnesses (Antigravity cap = 6, Claude Code cap = 8, Codex cap = 10).
 - For unlisted or custom harnesses/providers, the default fallback cap is 6.
+- Adapters name their scope (`opencode`, `antigravity`). Manual acquisition must
+  name the harness too, with `--scope <harness>` or `COACUS_GOVERNOR_SCOPE`.
+  Without either, the caller uses the shared `global` ledger, where harnesses
+  that omit the scope compete for one cap. `status --all` reports every scope.
 - The cap is dynamically configurable via environment variables (`COACUS_MAX_<SCOPE>`,
   `COACUS_MAX_<MODEL>`, `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY`, `OLLAMA_NUM_PARALLEL`,
   `ORCH_MAX_CONCURRENT`) or authoritatively updated via `coacus_governor.py set-max <n> [--scope <scope>]`.
@@ -34,10 +38,20 @@ existence of a hook or ledger alone does not establish enforcement.
 - A caller parks as PAUSED on a 429 rate-limit and reports the backoff hint the
   orchestrator uses to retry (2s → 60s).
 - The adapter releases a slot after the task when its lifecycle is supported.
-  RUNNING slots are not reaped by age: a crash can leave a stale slot. Recover
-  a stale slot only after independently verifying that its worker has stopped;
-  otherwise retain it and report the blocker. Never reset the ledger or increase
-  its cap merely to clear congestion; either action can permit over-cap work.
+- Every RUNNING slot carries a lease deadline (`GOVERNOR_LEASE_SECONDS`, default
+  7200; `0` disables expiry). A holder that still observes its worker renews the
+  lease. A holder that loses track of its worker stops renewing, and the ledger
+  reclaims the slot when the deadline passes. A lost release therefore costs at
+  most one lease period, never a permanently blocked scope.
+- A slot may name an owner process (`--owner-pid`), such as a harness server
+  whose exit also ends its workers. The ledger reclaims the slot as soon as that
+  process exits, using the process start time to reject a reused PID. The
+  short-lived acquiring CLI is never an owner.
+- Reclaimed rows are listed as `RECLAIMED <caller> <reason>` (bounded history).
+  A reclaim can briefly admit over-cap work if a worker outlives its lease
+  without renewal. Prefer a longer lease to disabling expiry. Never reset the
+  ledger or increase its cap merely to clear congestion; use `reclaim` and
+  `status` to see whether a slot is really held.
 
 The OpenCode gate treats the v2 `subagent` tool as a background dispatch,
 including calls that omit a background flag. It allows fresh child sessions
@@ -46,13 +60,17 @@ slot stays RUNNING until a terminal event matches the structured child session
 ID. A terminal event received before the tool returns is used only when the
 gate also observed that child being created by the calling parent during the
 dispatch. An ordinary terminal rate-limit failure parks the slot as PAUSED.
-An interruption for server shutdown retains the slot because the host can
-resume the worker.
+An interruption for server shutdown keeps the slot because the host can resume
+the worker. The gate names the server process as owner, so a server that exits
+frees its slots at once.
 
-A missing or conflicting child ID, a lost event stream, or a failed ledger
-update requires reconciliation. A generic tool error can also retain a slot:
-the host uses the same error type for failures before and after child creation.
-Keep the slot until the worker is known to have stopped. The gate denies
+The gate renews the lease of every call it still tracks. A missing or
+conflicting child ID, a lost event stream, or a release that still fails after
+retries stops renewal, and the slot is reclaimed when its lease ends. A tool
+error before child confirmation releases the slot immediately when the live
+stream shows that no child was created for that parent since acquisition and no
+other dispatch from that parent is pending. Otherwise the slot stops renewing
+and expires with its lease. The gate denies
 follow-ups to existing background sessions because a session ID alone cannot
 distinguish successive executions. Use a supported foreground dispatch where
 available on unverified versions.
@@ -74,11 +92,15 @@ or parks (on 429) the slot immediately, while a successful `invoke_subagent`
 binds `toolCall.id` to the child `conversationId` from `result` and keeps the
 slot `RUNNING` until the child conversation emits `Stop` (handling early `Stop`
 before `PostToolUse` as well) or `manage_subagents` `kill`/`kill_all` succeeds.
-Missing or unidentifiable call IDs fail closed, and missing child IDs retain
-the slot until reconciled. Verified live on Antigravity CLI 1.5.30 on Linux.
+Missing or unidentifiable call IDs fail closed. A tool call made inside a
+tracked child conversation renews that child's lease (at most once per third of
+the lease), so a working child keeps its slot. A slot whose child ID was missing,
+whose `Stop` was lost, or whose spawn never ran expires with its lease. Verified
+live on Antigravity CLI 1.5.30 on Linux; lease renewal is covered offline.
 
 The command surface is `scripts/coacus_governor.py`:
-`acquire`, `release`, `fail`, `paused`, `status`, `health`, `reset`, `set-max`.
+`acquire`, `renew`, `release`, `fail`, `reclaim`, `paused`, `status` (`--all`),
+`health`, `reset`, `set-max`.
 
 ### The orchestrator
 

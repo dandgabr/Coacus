@@ -80,7 +80,8 @@ specialists when permitted and available. This is not a delegation mandate for
 leaf workers, including review workers. Dispatch independent ready tasks in
 parallel up to actual free governor capacity and any lower applicable limit; each
 dispatch requires one slot: use adapter-managed acquisition when available, or
-manual acquisition otherwise, never both. OpenCode background dispatch requires a
+manual acquisition otherwise, never both. Manual acquisition names the current
+harness with `--scope`, so harnesses never share one cap. OpenCode background dispatch requires a
 verified host release and a live event subscription. Use supported foreground
 dispatch when either is unavailable. Queue the remainder. Report an explicit blocker if
 delegation is unavailable, prohibited, or cannot be governed; do not silently

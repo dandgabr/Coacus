@@ -12,6 +12,9 @@ stepIdx, result, error.
               when manage_subagents kill/kill_all succeeds.
   - stop    : release (or park on 429) the child subagent's slot when its
               conversation finishes.
+  - renewal : a tool call made inside a tracked child conversation renews that
+              child's lease, so a working subagent keeps its slot while a slot
+              whose Stop was lost expires with its lease.
   - preinv  : inject the concurrency budget + retry contract.
 """
 
@@ -36,7 +39,7 @@ RATE_RE = re.compile(
 )
 SAFE_ID_RE = re.compile(r"^[A-Za-z0-9._:-]+$")
 CHILD_CONV_RE = re.compile(r'"conversationId"\s*:\s*"([^"]+)"')
-EARLY_STOP_TTL_SECONDS = 120.0
+EARLY_STOP_TTL_SECONDS = 900.0
 DEFAULT_ACQUIRE_TIMEOUT = 2.0
 
 
@@ -172,6 +175,41 @@ def _release_or_fail(ledger, slot: str, token: str | None, rate_limited: bool) -
         ledger.release(slot, token=token)
 
 
+def _renew_child_lease(payload: dict) -> None:
+    """Renew the slot of the child conversation making this tool call.
+
+    Throttled to once per third of the lease; never blocks the tool call.
+    """
+    conv_id = _valid_identifier(payload.get("conversationId"))
+    if not conv_id:
+        return
+    try:
+        from engine.governor.locking import exclusive_lock
+
+        ledger, _ = _open_ledger()
+        if not ledger.lease_seconds:
+            return
+        state_path, lock_path = _state_paths(ledger.dir)
+        if not state_path.is_file():
+            return
+        now = time.time()
+        renewal = None
+        with exclusive_lock(lock_path):
+            state = _load_state(state_path)
+            call_id = state["children"].get(conv_id)
+            entry = state["calls"].get(call_id) if call_id else None
+            if isinstance(entry, dict) and entry.get("slot") and entry.get("token"):
+                last = float(entry.get("renewed", 0) or 0)
+                if now - last >= ledger.lease_seconds / 3:
+                    entry["renewed"] = now
+                    _save_state(state_path, state)
+                    renewal = (entry["slot"], entry["token"])
+        if renewal:
+            ledger.renew(*renewal)
+    except Exception:  # nosec B110  # Renewal is best-effort; the lease bounds a miss.
+        pass
+
+
 def _handle_pretool(payload: dict) -> int:
     tool = _valid_identifier(_get_nested(payload, "toolCall.name"))
     if not tool:
@@ -188,6 +226,7 @@ def _handle_pretool(payload: dict) -> int:
             return 0
 
     if tool not in ("invoke_subagent", "manage_subagents", "task"):
+        _renew_child_lease(payload)
         sys.stdout.write('{"decision": "allow"}\n')
         return 0
 

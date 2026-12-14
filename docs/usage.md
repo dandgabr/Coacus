@@ -293,18 +293,22 @@ The governor tracks slots for cooperating dispatchers and records rate-limit pau
 It cannot stop workers that bypass it or verify that a worker is still running.
 
 ```bash
-python3 scripts/coacus_governor.py acquire <caller> [orchestrator-yes|no] [timeout-secs] [max-total]
+python3 scripts/coacus_governor.py acquire <caller> [orchestrator-yes|no] [timeout-secs] [max-total] [--owner-pid PID] [--lease SECS]
+python3 scripts/coacus_governor.py renew <caller> --token TOKEN [--lease SECS]
 python3 scripts/coacus_governor.py release <caller> [--token TOKEN]
 python3 scripts/coacus_governor.py fail <caller> [--token TOKEN]
+python3 scripts/coacus_governor.py reclaim
 python3 scripts/coacus_governor.py paused
-python3 scripts/coacus_governor.py status
+python3 scripts/coacus_governor.py status [--all]
 python3 scripts/coacus_governor.py health
 python3 scripts/coacus_governor.py set-max <max-total>
 python3 scripts/coacus_governor.py reset
 ```
 
 Commands accept `--scope SCOPE` and `--model MODEL`; use the same scope for
-operations on a ledger. `acquire` prints a token and exits 0 on success. It
+operations on a ledger. Without `--scope`, the scope is `COACUS_GOVERNOR_SCOPE`,
+then `global`. Name your harness (`claude-code`, `codex`, ...) so harnesses do
+not share one cap; `status --all` lists every scope. `acquire` prints a token and exits 0 on success. It
 returns the existing token if the caller already holds a slot. If the cap stays
 full past the acquisition timeout, it prints nothing and exits 1. The timeout
 does not limit worker runtime. A supplied token makes `release` or `fail`
@@ -321,16 +325,18 @@ context to inspect the effective `max` and available slots. The orchestrator
 occupies a slot only when registered as running. `GOVERNOR_STATE_DIR` selects
 the ledger directory; see [orchestration-governance](standards/orchestration-governance.md).
 
-Running slots do not expire by age or by the acquiring CLI process exiting.
-`GOVERNOR_LEASE_SECONDS` is retained for compatibility and does not reap slots.
-After a crash, inspect `status` and independently confirm the worker has stopped
-before releasing its caller with the recorded token. Use `reset` only after
-confirming that no workers tracked by that ledger are running; it clears all
-records. Tokenless cleanup can affect a newer acquisition for the same caller.
+Each running slot has a lease (`GOVERNOR_LEASE_SECONDS`, default 7200 seconds;
+`0` disables expiry). A holder renews it with `renew`, which exits 1 once the
+row is gone. An expired row is reclaimed on the next `acquire`, `status`,
+`renew` or `reclaim`. With `--owner-pid`, the row is also reclaimed as soon as
+that process exits; the acquiring CLI process itself is never treated as the
+owner. Reclaimed rows appear as `RECLAIMED` lines in `status`. Use `reset` only
+after confirming that no workers tracked by that ledger are running; it clears
+all records. Tokenless cleanup can affect a newer acquisition for the same caller.
 
-The OpenCode gate rejects background subagent spawns and requires a stable session
-or call ID. Its cleanup currently calls `release` and `fail` without the token;
-do not assume those calls are token-fenced. Gate behavior applies only when the
+The OpenCode gate requires a stable session or call ID, fences `release`, `fail`
+and `renew` with the acquisition token, and renews the slots it still tracks.
+Gate behavior applies only when the
 plugin is installed and invoked, not to every possible dispatch path.
 
 ## Behavior evals

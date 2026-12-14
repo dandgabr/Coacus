@@ -44,6 +44,7 @@ class TestGovernor(unittest.TestCase):
         for key in tuple(os.environ):
             if key.startswith("COACUS_MAX_") or key in {
                 "CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY", "GOVERNOR_LEASE_SECONDS",
+                "COACUS_GOVERNOR_SCOPE",
                 "OLLAMA_NUM_PARALLEL", "ORCH_MAX_CONCURRENT",
             }:
                 del os.environ[key]
@@ -217,18 +218,111 @@ class TestGovernor(unittest.TestCase):
         self.assertEqual(row["caller"], "a")
         self.assertGreaterEqual(row["retry_after_s"], 2)
 
-    def test_aged_running_slot_remains_occupied_until_release(self) -> None:
-        ledger = Ledger(self.dir, max_total=1, lease_seconds=1)
+    def test_lease_expiry_reclaims_a_lost_slot(self) -> None:
+        ledger = Ledger(self.dir, max_total=1, lease_seconds=60)
+        ledger.acquire("holder")
+        parts = ledger.path.read_text(encoding="utf-8").splitlines()[1].split()
+        parts[6] = str(int(time.time()) - 1)
+        ledger.path.write_text("MAX 1\n" + " ".join(parts) + "\n", encoding="utf-8")
+        self.assertIsNotNone(ledger.acquire("other", timeout=0))
+        records = ledger.status()["ledger"]
+        self.assertIn("RECLAIMED holder lease-expired", " ".join(records))
+
+    def test_renew_keeps_a_working_slot_and_reports_a_lost_one(self) -> None:
+        ledger = Ledger(self.dir, max_total=1, lease_seconds=60)
         token = ledger.acquire("holder")
         parts = ledger.path.read_text(encoding="utf-8").splitlines()[1].split()
-        parts[4] = "999999"  # Acquiring CLI PID is not the worker's identity.
-        parts[5] = str(int(time.time()) - 3600)
+        parts[6] = str(int(time.time()) + 1)
         ledger.path.write_text("MAX 1\n" + " ".join(parts) + "\n", encoding="utf-8")
-        self.assertEqual(ledger.status()["slots_free"], 0)
-        self.assertEqual(ledger.acquire("holder", timeout=0), token)
+        self.assertTrue(ledger.renew("holder", token))
+        expires = int(ledger.path.read_text(encoding="utf-8").splitlines()[1].split()[6])
+        self.assertGreaterEqual(expires, int(time.time()) + 59)
+        self.assertFalse(ledger.renew("holder", "stale-token"))
+        ledger.release("holder", token=token)
+        self.assertFalse(ledger.renew("holder", token))
+
+    def test_disabled_lease_keeps_aged_rows_until_release(self) -> None:
+        ledger = Ledger(self.dir, max_total=1, lease_seconds=0)
+        token = ledger.acquire("holder")
+        parts = ledger.path.read_text(encoding="utf-8").splitlines()[1].split()
+        self.assertEqual(parts[6], "0")
+        parts[5] = str(int(time.time()) - 86400)
+        ledger.path.write_text("MAX 1\n" + " ".join(parts) + "\n", encoding="utf-8")
         self.assertIsNone(ledger.acquire("other", timeout=0))
-        ledger.release("holder")
+        self.assertEqual(ledger.acquire("holder", timeout=0), token)
+
+    def test_legacy_row_without_deadline_expires_by_reader_lease(self) -> None:
+        old = int(time.time()) - 600
+        (self.dir / "ledger").write_text(f"MAX 1\nRUNNING legacy no t 1 {old}\n", encoding="utf-8")
+        self.assertIsNone(Ledger(self.dir, lease_seconds=3600).acquire("other", timeout=0))
+        self.assertIsNotNone(Ledger(self.dir, lease_seconds=60).acquire("other", timeout=0))
+
+    def test_exited_owner_frees_its_slots_and_live_owner_keeps_them(self) -> None:
+        child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        try:
+            ledger = Ledger(self.dir, max_total=2)
+            ledger.acquire("live", owner_pid=os.getpid())
+            ledger.acquire("child", owner_pid=child.pid)
+            self.assertEqual(ledger.status()["running"], 2)
+        finally:
+            child.kill()
+            child.wait()
+        status = ledger.status()
+        self.assertEqual(status["running"], 1)
+        self.assertIn("RECLAIMED child owner-exited", " ".join(status["ledger"]))
+        self.assertIsNotNone(ledger.acquire("next", timeout=0))
+
+    @unittest.skipUnless(Path("/proc/self/stat").is_file(), "Linux start ticks")
+    def test_reused_owner_pid_is_not_mistaken_for_the_owner(self) -> None:
+        ledger = Ledger(self.dir, max_total=1)
+        ledger.acquire("holder", owner_pid=os.getpid())
+        parts = ledger.path.read_text(encoding="utf-8").splitlines()[1].split()
+        parts[7] = f"{os.getpid()}:1"
+        ledger.path.write_text("MAX 1\n" + " ".join(parts) + "\n", encoding="utf-8")
         self.assertIsNotNone(ledger.acquire("other", timeout=0))
+
+    def test_reclaim_history_is_bounded(self) -> None:
+        ledger = Ledger(self.dir, max_total=50, lease_seconds=60)
+        past = int(time.time()) - 1
+        rows = [f"RUNNING c{i} no t{i} 1 {past} {past} -" for i in range(30)]
+        ledger.path.write_text("MAX 50\n" + "\n".join(rows) + "\n", encoding="utf-8")
+        self.assertEqual(len(ledger.reclaim()), 20)
+        history = [r for r in ledger.status()["ledger"] if r.startswith("RECLAIMED ")]
+        self.assertEqual(len(history), ledger_module.RECLAIM_HISTORY)
+
+    def test_scope_comes_from_environment_so_harnesses_do_not_share_slots(self) -> None:
+        env = {**os.environ, "GOVERNOR_STATE_DIR": str(self.dir)}
+        script = str(ROOT / "scripts" / "coacus_governor.py")
+
+        def run(scope: str, *args: str) -> subprocess.CompletedProcess:
+            return subprocess.run([sys.executable, script, *args], cwd=ROOT,
+                                  env={**env, "COACUS_GOVERNOR_SCOPE": scope},
+                                  capture_output=True, text=True)
+
+        self.assertEqual(run("claude-code", "acquire", "a", "no", "0", "1").returncode, 0)
+        self.assertEqual(run("claude-code", "acquire", "b", "no", "0", "1").returncode, 1)
+        self.assertEqual(run("codex", "acquire", "b", "no", "0", "1").returncode, 0)
+        self.assertEqual(Ledger(self.dir, scope="claude-code").status()["running"], 1)
+        self.assertEqual(Ledger(self.dir, scope="codex").status()["running"], 1)
+        self.assertEqual(Ledger(self.dir, scope="global").status()["running"], 0)
+        everything = run("global", "status", "--all").stdout
+        for scope in ("scope=claude-code", "scope=codex"):
+            self.assertIn(scope, everything)
+
+    def test_cli_renew_and_reclaim(self) -> None:
+        env = {**os.environ, "GOVERNOR_STATE_DIR": str(self.dir)}
+        script = str(ROOT / "scripts" / "coacus_governor.py")
+
+        def run(*args: str) -> subprocess.CompletedProcess:
+            return subprocess.run([sys.executable, script, *args], cwd=ROOT, env=env,
+                                  capture_output=True, text=True)
+
+        token = run("acquire", "a", "--lease", "60").stdout.strip()
+        self.assertEqual(run("renew", "a", "--token", token).returncode, 0)
+        self.assertEqual(run("renew", "a", "--token", "stale").returncode, 1)
+        self.assertNotEqual(run("renew", "a").returncode, 0)
+        self.assertNotEqual(run("release", "a", "--owner-pid", "1").returncode, 0)
+        self.assertEqual(run("reclaim").returncode, 0)
 
     def test_departed_acquiring_process_does_not_free_slot(self) -> None:
         code = (

@@ -381,8 +381,10 @@ policy denies it; an `ask` degrades to `deny` there because OpenCode cannot ask.
 second plugin, `coacus-governor.js`, is
 the governor gate: it intercepts subagent spawns, enforces the concurrency cap,
 and parks a caller as PAUSED when it sees a rate limit. Knobs:
-`ORCH_MAX_CONCURRENT` (default 5), `GOVERNOR_STATE_DIR`, `GOVERNOR_LEASE_SECONDS`.
-Inspect the ledger with `python3 scripts/coacus_governor.py status`.
+`COACUS_MAX_OPENCODE` or `ORCH_MAX_CONCURRENT` (default 5), `GOVERNOR_STATE_DIR`,
+`GOVERNOR_LEASE_SECONDS` (default 7200). The gate uses the `opencode` scope, so it
+never shares slots with another harness. Inspect every scope with
+`python3 scripts/coacus_governor.py status --all`.
 
 The governor permits fresh background dispatch on the
 [verified OpenCode release](standards/orchestration-governance.md#the-governor)
@@ -391,7 +393,8 @@ terminal event arrives. Use supported foreground dispatch when background
 dispatch cannot be governed.
 Each dispatch requires one slot: use adapter-managed acquisition when available or
 manual acquisition otherwise, never both. If the event stream closes or fails,
-new background dispatches are rejected; existing leases require reconciliation.
+new background dispatches are rejected; existing background slots stop renewing
+and are reclaimed when their lease ends. A server exit frees its slots at once.
 Ledger health and an installed plugin do not establish that the stream is live.
 
 **Manual equivalent.** Copy `harnesses/opencode/bootstrap/coacus.js` and
