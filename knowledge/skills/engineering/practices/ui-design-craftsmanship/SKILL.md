@@ -71,7 +71,7 @@ Before completing any frontend delivery, run these 5 deterministic mental audits
 
 ## 🧪 Rendered Interface Verification
 
-When a UI has multiple themes, responsive layouts, scroll reveals, or dialogs with explicit choices, verify the rendered behavior against the actual DOM. Use [rendered-interface verification](references/rendered-interface-verification.md) for the checks and release evidence. To exercise a checker outside the product, use the [interface fixture exercises](references/interface-fixture-exercises.md).
+When a UI has multiple themes, responsive layouts, scroll reveals, or dialogs with explicit choices, verify the rendered behavior against the actual DOM. Use [rendered-interface verification](references/rendered-interface-verification.md) for the checks and release evidence. To exercise a checker outside the product, use the [interface fixture exercises](references/interface-fixture-exercises.md). When one markup set renders under many themes or styles, audit selector coverage, the shape language of shared primitives and nested-surface contrast with [multi-theme control coverage](references/multi-theme-control-coverage.md).
 
 ---
 

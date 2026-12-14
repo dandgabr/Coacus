@@ -105,6 +105,14 @@ Mobile ergonomics are dictated by hardware physics and one-handed thumb interact
 4. **Bottom Sheets (Action Drawers)**:
    - Complex menus, filters, and forms on mobile should slide up from the bottom as interactive sheets rather than opening centered modal dialogues.
 
+5. **Secondary Tab Rows on Narrow Screens**:
+   - A row of in-page tabs that wraps to a second line produces a ragged, theme-dependent layout. Below the breakpoint, keep the row on one line with `flex-wrap: nowrap; overflow-x: auto`, `flex: 0 0 auto` tabs and optional `scroll-snap-type: x proximity`.
+   - Pad the scroller (with a matching negative margin) so focus rings and borders are not clipped.
+   - When a tab is selected, scroll only the row, not the page, so the active tab is fully visible.
+6. **Grids and Action Groups That Shrink**:
+   - Write responsive grids as `repeat(auto-fit, minmax(min(240px, 100%), 1fr))`, so a minimum column width never exceeds a 320px viewport.
+   - Let button groups inside cards wrap (`flex-wrap: wrap`), with `min-width: 0` and wrapping labels, so actions stay inside their card.
+
 ---
 
 ## 🖥️ Viewport Budgeting & Responsive Breakpoints

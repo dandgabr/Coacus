@@ -103,6 +103,12 @@ A guided tour is a state machine with strict transition guards:
   [ Completion Confetti / Dismissal & Telemetry Record ]
 ```
 
+### 3. First-Run Trigger
+- An automatic first-run start is a separate code path from the manual replay, and it can regress while the replay keeps working.
+- Offer the tour only when the persisted "seen" flag is absent and storage is readable. When storage throws, skip the automatic start so the tour does not repeat on every visit.
+- Start after the initial view renders, and never over an open dialog or an active tour.
+- Verify in clean profiles across engine families (Chromium, Gecko, WebKit), not by changing the user agent. The contract and the test are in [first-run trigger verification](references/first-run-trigger-verification.md).
+
 ---
 
 ## 🧠 Cognitive UX: From Intrusive Tours to "Everboarding"

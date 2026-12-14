@@ -2715,7 +2715,7 @@
       "description": "Provides structural interface patterns for modern Web App Shells and Mobile application layouts. Covers navigation topologies (collapsible sidebars, nav rails, top navigation, bottom bar tab bars), multi-pane patterns (Master-Detail, Split-View, Inspector Drawers), responsive density transitions, viewport budgeting, safe-area mobile insets (env(safe-area-inset-*)), and touch ergonomics. Use when designing web application shells, desktop software, mobile apps, or multi-panel productivity suites.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-app-layout-architectures/SKILL.md",
-      "digest": "sha256:eb5c0fa6b272f46920a4d5882350237b4025c1d23d996852cb563e0dd598e647"
+      "digest": "sha256:1d77cacb6eed4f6b3ebd67cd1b02fdafa23f9701da55402fc88340792c943fc2"
     },
     {
       "name": "ui-data-tables-dashboards",
@@ -2729,7 +2729,7 @@
       "description": "Provides interface design direction, heuristic critique and rendered verification when designing or refining visual, responsive and interaction quality.",
       "type": "archive",
       "url": "knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md",
-      "digest": "sha256:b6ba267e266315825dc903de58919f26f1bf51ae19b3026b5a7605222d3094b8"
+      "digest": "sha256:6350cbcc239939a0dbd65d1a3cec3cd63aa161b132e830ac969e356b37d469e4"
     },
     {
       "name": "ui-designer",
@@ -2769,9 +2769,9 @@
     {
       "name": "ui-onboarding-tours",
       "description": "Provides architecture and UX engineering patterns for product tours, contextual walkthroughs, and UI feature highlights modeled after Driver.js paradigms. Covers SVG cutout spotlight masks, target element alignment and positioning, popover step choreography, keyboard navigation (Esc, Tab, Arrow keys), focus management, progressive disclosure, and everboarding telemetry. Use when implementing interactive onboarding tours, guided product walkthroughs, contextual feature announcements, or help popovers.",
-      "type": "skill-md",
+      "type": "archive",
       "url": "knowledge/skills/domains/design/ui-onboarding-tours/SKILL.md",
-      "digest": "sha256:14ba5a64d04244d9e46447408603f5d0894a54d8bef89586703b144240b50e81"
+      "digest": "sha256:1aed12d0263b296606f9b09bb8b55b4990cc92ae92fafbd60407b23af65847f2"
     },
     {
       "name": "ui-presentation-slides",
