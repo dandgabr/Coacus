@@ -193,6 +193,7 @@ Dracula is an iconic, universal dark theme created by Zeno Rocha in 2013, design
 
 - **Luminescent Accent Hover:** Primary buttons and interactive chips expand a faint neon aura (8–16px blur) in their respective token color.
 - **Syntax Pulse:** Hovering over code blocks subtly highlights connected syntax tokens without jarring layout shifts.
+- **Rich-Style Progress:** Long tasks show the terminal line `━━━━╺━━━ 61% 0:00:03` with the completed part in the purple accent, the remainder in the comment colour and a green Braille spinner; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#text-and-ascii).
 
 ---
 

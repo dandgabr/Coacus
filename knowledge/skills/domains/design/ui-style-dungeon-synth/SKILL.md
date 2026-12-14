@@ -145,6 +145,7 @@ Dungeon Synth is a musical and visual subgenre emerging in the early 1990s from 
 
 - **Candle Flicker:** Ambient highlights gently vary in intensity (3–5s non-repeating cycle).
 - **Cassette Tape Click:** Triggers depress with firm mechanical resistance.
+- **Rune Progress:** Progress lights a row of runes one by one; use only runes the font stack renders and verify them in screenshots; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#glyph-and-symbol-coverage).
 
 ---
 

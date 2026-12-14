@@ -42,6 +42,7 @@ A state transition explains a change: where an element went, what replaced it, w
 | Section or media reveals | `clip-path` / `mask-image` reveal | [reveal-collapse-loading.md](references/reveal-collapse-loading.md) |
 | Decorative cutout, layered mask or embossed emblem | CSS mask composition or SVG filter primitives | [CSS and SVG compositing](references/css-svg-compositing.md) |
 | Data is in flight | Skeleton matching the final layout, optional shimmer | [reveal-collapse-loading.md](references/reveal-collapse-loading.md) |
+| Work reports a fraction or a step count (download, import, multi-step job) | Determinate progress drawn in the style's idiom (chunks, ASCII bar, gauge, wavy line) | [progress-indicators.md](references/progress-indicators.md) |
 | Icon or shape changes form, outline traces itself | SVG `d` morph / MorphSVG; `stroke-dashoffset` line drawing | [svg-path-animation.md](references/svg-path-animation.md) |
 
 Rule of thumb: a View Transition animates **snapshots** while the live DOM is already final; FLIP animates the **live elements**. Choose FLIP when the user may keep interacting during the motion; choose a View Transition when the swap is atomic.
@@ -108,6 +109,7 @@ The canonical success criteria, levels and tests are in the "Motion and Animatio
 - Single-action feedback style: [ui-style-micro-interactions](../ui-style-micro-interactions/SKILL.md).
 - Draw-on strokes in a sketch voice: [ui-style-hand-drawn-sketch](../ui-style-hand-drawn-sketch/SKILL.md).
 - Table and dashboard loading states: [ui-data-tables-dashboards](../ui-data-tables-dashboards/SKILL.md).
+- Era-specific progress idioms for each `ui-style-*` skill: [progress-indicators.md](references/progress-indicators.md#style-vocabulary).
 - Forced reflow and main-thread budgets: [javascript-high-performance](../../../languages/javascript-high-performance/SKILL.md).
 - Scroll-linked variants (a path drawn by scroll position) belong to [ui-scroll-driven-motion](../ui-scroll-driven-motion/SKILL.md).
 

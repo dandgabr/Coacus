@@ -118,6 +118,7 @@ description: "Provides the canonical Steampunk & Victorian Industrial UI style (
 - **Needle Damping & Overshoot:** Pressure needles respond to state changes with physical spring damping (`transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1)`), momentarily overshooting before settling.
 - **Tactile Valve Clicks:** Button active states depress physically into the chassis (`transform: translate(2px, 2px)`), accompanied by shadow collapse.
 - **Motion Reduction:** When `prefers-reduced-motion: reduce` is active, gear rotations halt immediately and pressure needles transition without overshoot.
+- **Gauge Progress:** The pressure gauge and needle recipe for determinate progress is in [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#gauge-dial-and-ring).
 
 ---
 

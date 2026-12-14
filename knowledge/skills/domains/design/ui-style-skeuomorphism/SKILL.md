@@ -119,6 +119,7 @@ description: "Provides the canonical Skeuomorphism & Tactile Physical UI style (
 - **Rotary Knob Pointer Tracking:** Knurled dials rotate smoothly in response to radial or vertical mouse drags, displaying live numeric telemetry tooltips.
 - **Toggle Switch Snapping:** Mechanical toggles flip between ON and OFF states with snappy, damped spring physics (`cubic-bezier(0.2, 1.4, 0.5, 1)`).
 - **Motion Reduction:** When `prefers-reduced-motion: reduce` is detected, dial rotations and toggle sweeps resolve instantaneously into discrete static positions.
+- **Aqua Progress:** Determinate progress is a glossy blue candy-striped gel inside a bevelled pill; the indeterminate form is the animated barber pole. Stripes stop under reduced motion; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#continuous-fill).
 
 ---
 

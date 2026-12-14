@@ -118,6 +118,7 @@ description: "Provides the canonical Web Brutalism & Data-Dense Console UI style
 - **Keyboard Accelerators:** Actions display their direct keyboard shortcut in brackets (e.g. `[Q]uit`, `[B]uy`, `[R]efresh`).
 - **Data Flash Telemetry:** When live cell values update, the cell background briefly flashes white or amber for 100ms before returning to black.
 - **Motion Reduction:** Because Web Brutalism naturally avoids animation, it fully conforms to `prefers-reduced-motion` out of the box.
+- **Honest Progress, No Placeholders:** The skeleton veto does not forbid measured progress. Show the raw system bar: a sunken frame of square chunks that light one at a time, the percentage and a plain byte counter, updated only when the task reports progress. See [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#chunked-cells).
 
 ---
 

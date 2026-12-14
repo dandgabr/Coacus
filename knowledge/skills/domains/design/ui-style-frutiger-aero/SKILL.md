@@ -183,6 +183,7 @@ Structured in standard 3-tier token architecture (Primitives, Semantics, Compone
 - **Sound Design Identity (The Sonic Frutiger Aesthetic):**
   - Soundscape championed by Kazumi Totaka (Nintendo Wii Channels), Robert Fripp (Windows Vista startup chord), and Teiyu Goto (Sony PS3 XMB).
   - Sound palette relies on plucky organic acoustic elements (marimbas, bells, electric pianos, acoustic guitars) blended with airy reverb synth pads and soft, rounded confirmation chimes (flute-like marimba tones, gentle water droplet blips). Avoids harsh mechanical buzzes or abrasive error klaxons.
+- **Vista Gel Progress:** Progress bars use glossy green gel with a highlight band and a periodic travelling glint that stops under reduced motion; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#continuous-fill).
 
 ---
 

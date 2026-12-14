@@ -114,6 +114,7 @@ description: "Provides the canonical Biopunk & Synthetic Biology UI style (1988-
 - **Gel Electrophoresis Progress:** Loading bars advance as migrating translucent protein bands under simulated ultraviolet light.
 - **Bioluminescent Pulse:** Status indicators breathe with slow, circadian biological rhythm (3-4 second cycle periods).
 - **Motion Reduction:** When `prefers-reduced-motion: reduce` is detected, fluid membrane morphing and pulsing glows halt into stable static borders.
+- **Gel Progress:** Shared determinate-progress contract for the electrophoresis rail: [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md).
 
 ---
 

@@ -41,6 +41,7 @@ Interface as a grid of character cells: one monospace font, box-drawing frames, 
 - Keyboard first: visible shortcuts, vim/arrow navigation, command palette; mouse optional.
 - Motion is discrete: blinking cursor, typed output, line-by-line reveal, spinners of braille or ASCII frames; stepped timing (`steps()`), never eased.
 - Selection by inverse video, not color alone; focus always a visible cell-aligned block.
+- **Progress Is Text:** Draw determinate progress with characters on the cell grid, `[████░░░░] 47%`, beside a Braille spinner (`⠋⠙⠹…` at 80 ms) and a byte or item counter; never a rounded CSS bar. Keep bar plus value within about 34 columns on narrow screens; recipe in [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#text-and-ascii).
 
 ---
 

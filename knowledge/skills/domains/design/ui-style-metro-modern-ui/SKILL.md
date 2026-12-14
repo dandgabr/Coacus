@@ -136,6 +136,7 @@ Metro's core soul is **Segoe UI** (authored by Steve Matteson):
 - **The Metro 3D Press Tilt:** When the user clicks or presses a tile, the tile recedes slightly on a 3D Z-plane pivoted from the cursor contact point (`transform: perspective(600px) rotateX(4deg) scale(0.98)`).
 - **Live Tile Flip:** Background tiles cycle information by performing a continuous 180-degree vertical flip on the X-axis every 5 to 10 seconds.
 - **Audio Feedback:** Sharp, crisp, high-frequency single-click acoustic feedback: a clean 5ms glass-click sound upon tile activation.
+- **Flat Progress and Moving Dots:** Determinate progress is a flat accent line with no rounding; unknown durations use the row of small dots that accelerate across the track one behind another; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#style-vocabulary).
 
 ---
 

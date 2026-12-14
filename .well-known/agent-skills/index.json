@@ -2792,7 +2792,7 @@
       "description": "Provides the mechanics for animating UI state and layout changes on the web: same-document and cross-document View Transitions, FLIP and shared-element layout animation (vanilla WAAPI, GSAP Flip, Motion layout and layoutId), entry and exit primitives (@starting-style, transition-behavior: allow-discrete, popover and dialog), auto-height accordions, clip-path and mask reveals, layered cutouts and SVG relief, skeleton and shimmer loaders, and SVG morphing and line drawing. Use when building a page transition or shared element transition, when a list reorders, a card expands into a detail view, a route or tab changes, an overlay opens or closes, a panel collapses, content loads behind a skeleton loader, or an SVG path must morph or draw itself.",
       "type": "archive",
       "url": "knowledge/skills/domains/design/ui-state-layout-transitions/SKILL.md",
-      "digest": "sha256:d8eae7d07d00dcee549b50836fe4f5dd438f594b245dac957ce2d507bcba96d7"
+      "digest": "sha256:6130a2037c0b847a867a78cb9370c23b503942c09e4aca543bedacb84a2bde14"
     },
     {
       "name": "ui-style-3d-immersive-webgl",
@@ -2883,7 +2883,7 @@
       "description": "Provides the canonical Biopunk & Synthetic Biology UI style (1988-present): biological sci-fi and DIY-bio culture featuring dark sterile laboratory slate, fluorescent GFP bioluminescence, cellular membrane optics, DNA sequence ribbons, gel electrophoresis progress meters, and ethical lab telemetry. Use when designing synthetic biology platforms, genomics tools, citizen science labs, or genetic sci-fi entertainment portals.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-biopunk/SKILL.md",
-      "digest": "sha256:a68c95884a15c85c9638638267a2c736005706f0dff39e0604656ffedcb2d451"
+      "digest": "sha256:2734ebb0f8b72bd34b3ed50daf6c5437e6ed761ef7ebcdd566348c999276e481"
     },
     {
       "name": "ui-style-blueprint-cad-schematic",
@@ -2925,7 +2925,7 @@
       "description": "Provides the authentic Cassette Futurism UI style (1975-1985 analog sci-fi and industrial microcomputing): curved phosphor CRT monitors, mechanical rocker switches, GaAs red LED segment displays, Ron Cobb semiotic hazard striping, magnetic tape reel indicators, and heavy beige polycarbonate chassis. Use when designing retro sci-fi space mission consoles, audio synthesizer interfaces, hardware diagnostics, or laboratory instrument emulators.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-cassette-futurism/SKILL.md",
-      "digest": "sha256:bf289758f4384314301c362eb36d5c72887fff4659634ff58065e01d6dcd6796"
+      "digest": "sha256:6b165f5f4379f35bd0f19366426229fc9a3154a86d18793f8214754ab8242ca6"
     },
     {
       "name": "ui-style-claymorphism",
@@ -2939,7 +2939,7 @@
       "description": "Provides the canonical Clockpunk & Renaissance Horology UI style: Early Modern (16th-18th century) retrofuturism of mainsprings, escapements, astronomical orreries, Leonardo da Vinci codex marginalia, iron-gall ink on laid parchment, and interlocking gear ratios. Use when designing museum archives, horology portals, astronomy calculators, educational explainers, or puzzle interfaces.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-clockpunk/SKILL.md",
-      "digest": "sha256:1f9f5c3e5a2e6b500eb3466670d7f21e1f9948ef775892d7bb218b184b8929b5"
+      "digest": "sha256:cb02ccce8442719d3064a2a76e12b0326ed87205b7dea469a6b286c1d5047113"
     },
     {
       "name": "ui-style-collage-scrapbook",
@@ -2988,14 +2988,14 @@
       "description": "Provides the canonical Dieselpunk & Interwar Machine Age UI style (1918\u20131950s): Art Deco geometry, Streamline Moderne curves, heavy naval armor plates, diesel soot, combustion engines, noir shadowplay, military dossiers, and bold condensed typography. Use when designing alternate-history games, aviation or racing hubs, speakeasy noir experiences, or heavy industrial brand platforms.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-dieselpunk/SKILL.md",
-      "digest": "sha256:0fcbf90d32c6632a2dcc8bb26a77b2255d37c69386a27242f4614672784ddc87"
+      "digest": "sha256:54323d7d09a1ca608c13108cb7231b9dc690010a111f8c881a50546c7be7fc5e"
     },
     {
       "name": "ui-style-dracula",
       "description": "Provides the official Dracula Theme UI style created by Zeno Rocha: iconic dark palette with high-contrast pastel accents (Dracula Purple, Pink, Cyan, Green, Orange, and Yellow) over deep obsidian backgrounds. Features WCAG 2.2 AA calibrated comment tokens (#96a7dd), satin dark surfaces, and syntax highlighting ergonomics. Use when designing developer tools, code editors, dashboards, terminal interfaces, or dark-mode first applications.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-dracula/SKILL.md",
-      "digest": "sha256:4cc02204c7a79a945f13e665cc0d9a3606add8da235222db50b6cd8dc6059863"
+      "digest": "sha256:9034c790dca378a0d36e5d85817148776e77d4399e9974796257cef25617d8b6"
     },
     {
       "name": "ui-style-dreamcore",
@@ -3009,7 +3009,7 @@
       "description": "Provides the authentic Dungeon Synth UI style (lo-fi medieval ambient microgenre of the 1990s): subterranean stone crypts, early 80s/90s consumer keyboard synthesizers (Casio, Yamaha), monochrome black-ink woodcut illustrations, moss green and stone grey palettes, and DIY black metal cassette fanzines. Use when designing indie game interfaces, atmospheric music players, tabletop RPG tools, and underground medieval fantasy archives.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-dungeon-synth/SKILL.md",
-      "digest": "sha256:a228085eaf4f562d5e9db80039490e37989132be08189ae6c342e69ace5c25e3"
+      "digest": "sha256:491bf51affb11a0a14b069b8f6b8b6506b7422bd12adf3c10cc7c59b1f714bba"
     },
     {
       "name": "ui-style-editorial-archive-luxury",
@@ -3044,7 +3044,7 @@
       "description": "Provides the Frutiger Aero and Web 2.0 Gloss UI style (2004-2013): glossy skeuomorphic nature-tech interfaces, 50% specular splits, glass translucency, design tokens, pure CSS components, and WCAG 2.2 accessibility. Use when designing retro-optimistic marketing campaigns, casual games, media players, or analyzing pre-flat glossy ergonomics.",
       "type": "archive",
       "url": "knowledge/skills/domains/design/ui-style-frutiger-aero/SKILL.md",
-      "digest": "sha256:f92d1714dc70e7040bd7e81684e7820827a07fb9a3f61c24c7f2862e2bf3c37b"
+      "digest": "sha256:0ed1997d9a162dd1aa271b71bf7152170d8f269da84a153d4f830124532e8c6c"
     },
     {
       "name": "ui-style-glassmorphism",
@@ -3135,14 +3135,14 @@
       "description": "Provides the canonical Lunarpunk & Nocturnal Cryptographic UI style (2022-present): solarpunk's nocturnal sibling combining bioluminescent forest flora, lunar phase cycles, midnight violet grounds, zero-knowledge privacy veils, and cryptographic defense. Use when designing privacy-first platforms, cryptographic tools, nighttime meditation apps, or nocturnal ecological worldbuilding experiences.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-lunarpunk/SKILL.md",
-      "digest": "sha256:e50f1dfb5a602f56f508cd7b0ef8acd6c5758d0a322c6649d5cdebe7fc184bfd"
+      "digest": "sha256:c7c587e15ffe45bdfe58f45bcd6ce8b7c43e1ad3fa763da5766325e11271b4e1"
     },
     {
       "name": "ui-style-material-you",
       "description": "Provides Material Design 3 / Material You (2021-present): Google's dynamic-color design system with HCT tonal palettes, shape and type tokens, tonal elevation and expressive motion, covering the token architecture, material-color-utilities engine, web theming strategy and the dynamic-color trade-offs. Use when implementing M3 theming on the web or in Flutter, or evaluating dynamic color for a product.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-material-you/SKILL.md",
-      "digest": "sha256:de7a82e88a642db104fb55dab99e31dd0f3f18b1ee2baa092cde2fefcf4249fe"
+      "digest": "sha256:311c4fc15be38c8f2dbcaa2223b2308f4f5ef903c00896134dc81d6ced6ecf3f"
     },
     {
       "name": "ui-style-maximalism",
@@ -3163,7 +3163,7 @@
       "description": "Provides the Metro / Microsoft Design Language style (2010-2015): typography-first flat design with content-before-chrome, live tiles and motion as a first-class principle, covering the Zune-to-Windows-8 lineage, Segoe type identity, Nielsen's Windows 8 usability verdict and CSS reconstruction. Use when designing typography-led dashboards or studying flat design's true origin.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-metro-modern-ui/SKILL.md",
-      "digest": "sha256:0388f5cc8d3b333607b110c408841b983cc8edce1aaba9e4c91c4725fc16ed32"
+      "digest": "sha256:c3191130cf4e60fb9287bb34a07b1b6cb767757d6aa608302c06498e6ba191c4"
     },
     {
       "name": "ui-style-micro-interactions",
@@ -3226,7 +3226,7 @@
       "description": "Provides the authentic Pixel Art UI style (8-bit and 16-bit video game console aesthetics): strict indexed color palettes, nearest-neighbor integer scaling, manual checkerboard dithering, crisp 1px sprite outlines, stepped frame animations, and retro gaming HUD interfaces. Use when designing video game hubs, interactive gamified dashboards, indie studio showcases, or nostalgic chiptune music players.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "digest": "sha256:5cc91e813c62c4eacc8e8d764d9a51f370a470512b8e199196199e8bffa60e08"
+      "digest": "sha256:a7e6b05c071c23f3c64a0d8bf7bf6812665a00a4168bcf8e1332f4cd1c2012d2"
     },
     {
       "name": "ui-style-pop-art-halftone",
@@ -3247,7 +3247,7 @@
       "description": "Provides the authentic Retro Computing UI style (1970s-1980s microcomputer and terminal hardware): monochrome P1 green and P3 amber phosphor CRTs, 80x25 character grid cells, blinking block cursors, ANSI/ASCII box-drawing dialogs, and vintage beige plastic chassis accents. Use when designing developer tools, low-level system emulators, retro command centers, hardware nostalgia archives, or an Amiga Workbench-inspired retro desktop.",
       "type": "archive",
       "url": "knowledge/skills/domains/design/ui-style-retro-computing/SKILL.md",
-      "digest": "sha256:180ac35ed6d57c2a65082adf81c846e3847722d9262a3e74e2c58353391ea2eb"
+      "digest": "sha256:247da6444d4a011ffd40182b4ba269f66ee11cde32a3ffdf39ac3ef410074af9"
     },
     {
       "name": "ui-style-risograph",
@@ -3282,7 +3282,7 @@
       "description": "Provides the canonical Skeuomorphism & Tactile Physical UI style (2007-present): real-world tactile physical metaphors, stitched leather, brushed aluminum, rotary knurled dials, early-2000s Mac OS X Aqua jelly gloss, and debossed letterpress typography. Covers Apple iOS 1-6 lineage, modern audio plugin interfaces, tactile affordance ergonomics, design tokens, and WCAG 2.2 accessibility. Use when designing tactile audio plugins, musical instrument software, physical hardware emulations, or metaphor-first onboarding interfaces.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-skeuomorphism/SKILL.md",
-      "digest": "sha256:d7525999648bacf6108aae28277bd465d85ad5199a85e0c65c826e35ad6b5589"
+      "digest": "sha256:ebfe352d4271aaf6e8eed50c17e456a2008e699f96379bbd902c68a19a247582"
     },
     {
       "name": "ui-style-solarpunk",
@@ -3303,7 +3303,7 @@
       "description": "Provides the canonical Steampunk & Victorian Industrial UI style (1987-present): Victorian engineering retrofuturism of polished brass, hammered copper, riveted boiler plates, aged oxblood leather, analog pressure gauges, mechanical lever toggles, and differential gear trains. Use when designing alternate-19th-century product worlds, maker storefronts, heritage brands, or narrative game interfaces.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-steampunk/SKILL.md",
-      "digest": "sha256:5ef5e13700164ebb8daf7a40cb038ac7b0fcc42b50cbca15b1e88ead17600673"
+      "digest": "sha256:f65ed7299076575ffbce76694df687e87213a4bccaac94d15702d2d9ef90f731"
     },
     {
       "name": "ui-style-swiss-web-minimalism",
@@ -3324,21 +3324,21 @@
       "description": "Provides the terminal / TUI UI style (1970s-present, web revival 2015-present): monospace cell grid, box-drawing frames, ANSI palettes and keyboard-first interaction, covering the character-cell layout model, ANSI color tiers, block-cursor and prompt motion, and accessible web emulation. Use when designing developer tools, CLI-adjacent dashboards, terminal-themed marketing pages or real terminal applications.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md",
-      "digest": "sha256:5d9e7a3811a06727d17dd5b539b40f42497f5281932bb3dbe79dec7974aed70c"
+      "digest": "sha256:642eb093af80f8aaf1ad85599e45283e602b89988dc2453e1f883c5bb37e2a58"
     },
     {
       "name": "ui-style-vaporwave",
       "description": "Provides the authentic Vaporwave UI style (early-to-mid 2010s internet aesthetic rooted in late-80s/early-90s consumerism): marble classical sculptures, Japanese typography, Windows 95 chrome, pastel sunset gradients, lo-fi VHS dithering, and consumer melancholy. Use when designing ironic retro-digital art platforms, chillwave music players, vaporwave community hubs, or nostalgic early-web experiments.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-vaporwave/SKILL.md",
-      "digest": "sha256:f3405644d45902bae7dd25e2f2f90758263ca4a8486c8dc54d168cfc19b877b4"
+      "digest": "sha256:45a9709350b41441ed30af8d05508622d7108fc11814bbf16e5836d219800955"
     },
     {
       "name": "ui-style-web-brutalism",
       "description": "Provides the canonical Web Brutalism & Data-Dense Console UI style (2014-present): raw HTML document structure, native browser styling, unadorned blue hyperlinks (#0000EE), default monospaced typography, Bloomberg Terminal data density, tabular matrix layouts, and zero decorative padding waste. Use when building anti-corporate cultural statements, financial trading orderbooks, infrastructure telemetry consoles, or performance-critical low-tech platforms.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-web-brutalism/SKILL.md",
-      "digest": "sha256:32013b0adfe0f1f9426d37199c6408267c09945cfeeab5a6f2939d7501aad20e"
+      "digest": "sha256:0df53e5f7cc120ffbb00db5921428df5c2b3222fdcd7bdb699224b396856025c"
     },
     {
       "name": "ui-style-weirdcore",
@@ -3352,7 +3352,7 @@
       "description": "Provides the authentic Windows XP Luna Blue & Royale UI style (2001\u20132006): molded plastic aesthetics, bevels, drop shadows, glossy jelly buttons, the iconic emerald Start button, Tahoma typography, asymmetrical title bars, and Bliss rolling hills. Use when building early-2000s skeuomorphic operating system mockups, nostalgic desktop applications, devtools, or retro web applications.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-windows-xp/SKILL.md",
-      "digest": "sha256:1925b4739e5fe16654c48f3e4d1334944a6a23c6458e0443aab419bee714132e"
+      "digest": "sha256:1ebbfd389003c8a8a6f465c6df364aea64a606e7afabeef3b6d60baddb37d784"
     },
     {
       "name": "ui-style-y2k-revival",

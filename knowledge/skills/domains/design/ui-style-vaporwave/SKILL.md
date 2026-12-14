@@ -161,6 +161,7 @@ Vaporwave is an internet-native microgenre and aesthetic movement originating ar
 
 - **Slow Tape Warble:** Floating elements drift with slow sinusoidal breathing (`animation: float 8s ease-in-out infinite`).
 - **Lo-Fi Scanline Glitch:** Hovering actionable triggers creates brief horizontal chromatic displacement.
+- **Win95 Progress Quote:** Loading reuses the bevelled Windows 95 bar of separate blocks, recoloured in the neon palette; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#chunked-cells).
 
 ---
 

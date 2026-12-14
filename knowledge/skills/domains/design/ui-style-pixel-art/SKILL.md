@@ -213,6 +213,7 @@ Pixel Art is a digital discipline originating in the memory- and hardware-constr
 
 - **Stepped Animation Frames:** Animations must use `animation-timing-function: steps(...)` at 4 to 8 frames per cycle, completely eliminating smooth cubic-bezier interpolation.
 - **2px Button Press Displacement:** Pressing a pixel button snaps it 2px down and right while inverting the inset border bevels.
+- **Health-Bar Progress:** Progress is a stepped-corner pixel frame whose fill advances in whole cells with hard edges, never interpolated; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#chunked-cells).
 
 ---
 

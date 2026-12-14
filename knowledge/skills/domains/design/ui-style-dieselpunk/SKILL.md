@@ -121,6 +121,7 @@ description: "Provides the canonical Dieselpunk & Interwar Machine Age UI style 
 - **Heavy Shutter Wipes:** Drawer panels and modal dialogues transition with rapid, mechanical shutter slides mimicking heavy steel blast doors.
 - **Chrome Sheen Sweep:** On initial load or state completion, a single specular light highlight sweeps across metallic header bands.
 - **Motion Reduction:** When `prefers-reduced-motion: reduce` is enabled, shutter wipes and metallic sheen animations are bypassed in favor of instant state toggles.
+- **Needle Progress:** Shared determinate-progress contract (value source, completion, reduced motion): [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md).
 
 ---
 

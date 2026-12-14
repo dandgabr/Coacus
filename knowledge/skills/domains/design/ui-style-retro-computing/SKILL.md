@@ -230,6 +230,7 @@ Retro Computing captures the direct physical experience of 1970s and 1980s micro
 - **Instantaneous Character Printing:** Transitions between states occur line-by-line with no opacity fades.
 - **Phosphor Persistence Decay:** Fast scrolling leaves a faint 150ms green decay ghosting trail.
 - **Character Printing Mechanics:** typed and line-by-line reveals follow the accessible-text contract in [text-effect-recipes.md](../ui-motion-interaction/references/text-effect-recipes.md).
+- **Installer Progress:** Copy and load operations show a box-drawn DOS frame filled with `█` over `░`, the percentage at its side and a `| / - \` spinner; recipe in [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#text-and-ascii).
 
 ---
 

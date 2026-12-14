@@ -118,6 +118,7 @@ description: "Provides the canonical Lunarpunk & Nocturnal Cryptographic UI styl
 - **Reveal-on-Intent for Private Fields:** Sensitive account balances or cryptographic secrets blur by default and un-blur only upon explicit user click (never on mere mouse hover).
 - **Lunar Cycle Transition:** Tabs and progress stages advance with circular celestial phase sweeps.
 - **Motion Reduction:** When `prefers-reduced-motion: reduce` is enabled, all background star drift and breathing glows freeze into static, soothing dark layouts.
+- **Phase Progress:** Shared determinate-progress contract and symbol-coverage checks for the moon-phase dial: [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#glyph-and-symbol-coverage).
 
 ---
 

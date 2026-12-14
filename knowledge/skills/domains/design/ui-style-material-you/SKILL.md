@@ -163,6 +163,7 @@ M3 specifies a rigorous 15-role typographic system:
 - **State Layer Architecture:** Every interactive surface renders a dedicated CSS `::before` state overlay layer that shifts from `opacity: 0` to `0.08` (hover), `0.12` (focus), and triggers a radial CSS ripple on press.
 - **Container Morphing:** Modal dialogs and detail screens morph outwards directly from the clicked card or FAB using `clip-path` and `--md-sys-motion-easing-emphasized`.
 - **Audio Feedback:** Soft organic water-drop acoustic feedback: a warm 12ms pop (`240Hz`) for FAB activations.
+- **Expressive Progress:** Use the wavy linear indicator: a sine wave for the completed part, a gap, a flat track and a stop dot, flattening near 0 and 100%; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#wavy-linear-indicator).
 
 ---
 

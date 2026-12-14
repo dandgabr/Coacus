@@ -115,6 +115,7 @@ description: "Provides the canonical Clockpunk & Renaissance Horology UI style: 
 - **Gear Train Coupling:** When one gear rotates by user interaction, all connected secondary dials rotate proportionally according to exact physical gear ratios (e.g. 12:1 hour/minute ratio).
 - **Ink Underline Draw:** Hovering over links or buttons animates an ink stroke drawing horizontally across the base.
 - **Motion Reduction:** When `prefers-reduced-motion: reduce` is enabled, all gear rotations and ticking animations freeze into pristine, static vector diagrams.
+- **Dial Progress:** Generic dial and ring recipes complementing the escapement wheel: [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#gauge-dial-and-ring).
 
 ---
 

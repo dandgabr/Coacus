@@ -213,6 +213,7 @@ Windows XP represents the definitive consumer transition from the flat grey boxe
 - **Jelly Button Pulse:** Controls display a smooth glow intensification on hover (150ms ease).
 - **Tooltip Balloon:** Speech-bubble tooltips with rounded corners (4px) and a bottom pointer beak slide up 4px with a 100ms fade.
 - **Audio Affordances:** Crisp UI clicks on button release and error "ding" chimes.
+- **Luna Progress Bar:** Determinate progress fills a rounded white trough with separate green gel chunks, never a smooth gradient bar; see [progress-indicators.md](../ui-state-layout-transitions/references/progress-indicators.md#chunked-cells).
 
 ---
 

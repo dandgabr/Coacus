@@ -243,6 +243,7 @@ details[open]::details-content { block-size: auto; }   /* animates where interpo
 - **Completion (4.1.3 Status Messages):** update the `role="status"` text ("12 orders loaded") when data arrives; do not rely on the visual swap.
 - **Indefinite loaders (2.2.2):** a shimmer or spinner that can run longer than 5 seconds alongside other content needs to stop or offer a pause; the finite iteration count above stops it. A loader is exempt only when it is essential (interaction cannot happen during the phase).
 - **Reduced motion:** a static skeleton, no shimmer.
+- **Measurable work:** when the task reports a fraction, show a determinate indicator instead of, or below, the skeleton: [progress-indicators.md](progress-indicators.md).
 - Table-specific loading states: [ui-data-tables-dashboards](../../ui-data-tables-dashboards/SKILL.md). Full criteria: the "Motion and Animation" section of [web-accessibility-wcag](../../../../engineering/practices/web-accessibility-wcag/SKILL.md).
 
 ---
