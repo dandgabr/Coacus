@@ -10,15 +10,19 @@ from __future__ import annotations
 
 import argparse
 import html
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosec B405
 from typing import Any, TextIO
+from xml.parsers import expat
 
 MAX_RESULTS = 10
 DEFAULT_LIMIT = 5
@@ -42,6 +46,9 @@ _ARXIV_NS = {
 }
 _ARXIV_SORT_VALUES = frozenset({"relevance", "lastUpdatedDate", "submittedDate"})
 _ARXIV_FIELD_PREFIX_RE = re.compile(r"\b(?:ti|au|abs|co|jr|cat|rn|id|all):")
+_SENSITIVE_HEADERS = frozenset(
+    {"x-subscription-token", "x-api-key", "authorization", "cookie"}
+)
 
 TOOLS: list[dict[str, Any]] = [
     {
@@ -149,11 +156,140 @@ TOOLS: list[dict[str, Any]] = [
 ]
 
 
-def _validate_http_url(url: str) -> str:
-    parsed = urllib.parse.urlparse(url.strip())
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        raise ValueError(f"URL must use http or https scheme with a valid host: {url!r}")
+def _safe_error_url(url: str) -> str:
+    """Return scheme://host/path without userinfo, query, or fragment for error messages."""
+    parsed = urllib.parse.urlparse(str(url or "").strip())
+    return f"{parsed.scheme}://{parsed.hostname or ''}{parsed.path}"
+
+
+def _validate_http_url(url: str, *, allow_private: bool = False) -> str:
+    """Validate that a URL uses http/https, has a non-empty host, and has no userinfo."""
+    _ = allow_private
+    raw = str(url or "").strip()
+    if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in raw):
+        raise ValueError("URL must not contain control or formatting characters")
+    parsed = urllib.parse.urlparse(raw)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError(f"URL must use http or https scheme with a valid host: {_safe_error_url(raw)!r}")
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError("URL must not contain embedded credentials")
+    _ = parsed.port  # Validates port range if present
     return parsed.geturl()
+
+
+def _check_destination_ips(hostname: str, port: int, *, allow_private: bool = False) -> None:
+    """Resolve hostname and block forbidden IP ranges (SSRF protection)."""
+    try:
+        infos = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
+    except OSError as exc:
+        raise RuntimeError(f"DNS resolution failed for {hostname!r}: {exc}") from exc
+    if not infos:
+        raise ValueError(f"no IP addresses resolved for {hostname!r}")
+    for info in infos:
+        ip_str = info[4][0]
+        addr = ipaddress.ip_address(ip_str)
+        addrs = [addr]
+        if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:
+            addrs.append(addr.ipv4_mapped)
+        for candidate in addrs:
+            if (
+                candidate.is_link_local
+                or candidate.is_multicast
+                or candidate.is_unspecified
+                or candidate.is_reserved
+            ):
+                raise ValueError(f"blocked destination IP address for {hostname!r}: {candidate}")
+            if not allow_private and (candidate.is_private or candidate.is_loopback):
+                raise ValueError(f"blocked private/loopback IP address for {hostname!r}: {candidate}")
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-validate redirect targets against SSRF rules and strip credentials cross-origin."""
+
+    def __init__(self, *, allow_private: bool = False, max_redirects: int = 3) -> None:
+        super().__init__()
+        self._allow_private = allow_private
+        self._max_redirects = max_redirects
+        self._redirect_count = 0
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        self._redirect_count += 1
+        if self._redirect_count > self._max_redirects:
+            raise ValueError(f"too many HTTP redirects (max {self._max_redirects})")
+        resolved_url = urllib.parse.urljoin(req.full_url, newurl)
+        safe_new = _validate_http_url(resolved_url, allow_private=self._allow_private)
+        old_p = urllib.parse.urlparse(req.full_url)
+        new_p = urllib.parse.urlparse(safe_new)
+        old_port = old_p.port or (443 if old_p.scheme == "https" else 80)
+        new_port = new_p.port or (443 if new_p.scheme == "https" else 80)
+        _check_destination_ips(new_p.hostname or "", new_port, allow_private=self._allow_private)
+
+        new_req = super().redirect_request(req, fp, code, msg, headers, safe_new)
+        if new_req is None:
+            return None
+        old_origin = (old_p.scheme.lower(), (old_p.hostname or "").lower(), old_port)
+        new_origin = (new_p.scheme.lower(), (new_p.hostname or "").lower(), new_port)
+        if old_origin != new_origin:
+            for hdr_map in (new_req.headers, new_req.unredirected_hdrs):
+                for key in list(hdr_map.keys()):
+                    if key.lower() in _SENSITIVE_HEADERS:
+                        del hdr_map[key]
+        return new_req
+
+
+def _parse_xml_safe(body: str) -> ET.Element:
+    """Parse XML while forbidding DTD and entity declarations at the Expat layer."""
+    expat_parser = expat.ParserCreate()
+
+    def _forbid_dtd(*_args: Any, **_kwargs: Any) -> None:
+        raise ValueError("XML DTD and entity declarations are forbidden")
+
+    expat_parser.StartDoctypeDeclHandler = _forbid_dtd
+    expat_parser.EntityDeclHandler = _forbid_dtd
+    expat_parser.UnparsedEntityDeclHandler = _forbid_dtd
+    expat_parser.ExternalEntityRefHandler = _forbid_dtd
+    if hasattr(expat_parser, "SetParamEntityParsing"):
+        expat_parser.SetParamEntityParsing(0)
+
+    try:
+        expat_parser.Parse(body.encode("utf-8"), True)
+    except expat.ExpatError as exc:
+        raise ET.ParseError(str(exc)) from exc
+    # DTD and entity declarations were rejected by Expat above.
+    return ET.fromstring(body)  # nosec B314
+
+
+def _strip_control_and_bidi(text: str) -> str:
+    """Remove Unicode control (Cc) and format/bidi (Cf) characters."""
+    return "".join(
+        " " if ch in ("\n", "\r", "\t") else ch
+        for ch in text
+        if ch in ("\n", "\r", "\t") or unicodedata.category(ch) not in ("Cc", "Cf")
+    )
+
+
+def _sanitize_result_url(url: Any, max_len: int = 2048) -> str:
+    """Return url only if it is an http(s) URL without control/bidi chars and within max_len."""
+    raw = str(url or "").strip()
+    if not raw or len(raw) > max_len:
+        return ""
+    if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in raw):
+        return ""
+    try:
+        parsed = urllib.parse.urlparse(raw)
+    except ValueError:
+        return ""
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return ""
+    return raw
 
 
 def _require_query(query: Any) -> str:
@@ -175,7 +311,7 @@ def _clamp_limit(limit: Any) -> int:
 def _strip_markup(text: Any) -> str:
     raw = str(text or "")
     stripped = _TAG_RE.sub(" ", raw)
-    return re.sub(r"\s+", " ", html.unescape(stripped)).strip()
+    return re.sub(r"\s+", " ", _strip_control_and_bidi(html.unescape(stripped))).strip()
 
 
 def _truncate(text: Any, max_chars: int = MAX_ABSTRACT_CHARS) -> str:
@@ -207,8 +343,13 @@ def _http_fetch(
     *,
     headers: dict[str, str] | None = None,
     timeout: int = REQUEST_TIMEOUT,
+    allow_private: bool = False,
 ) -> tuple[int, str]:
-    safe_url = _validate_http_url(url)
+    safe_url = _validate_http_url(url, allow_private=allow_private)
+    parsed = urllib.parse.urlparse(safe_url)
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    _check_destination_ips(parsed.hostname or "", port, allow_private=allow_private)
+
     req_headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json, application/atom+xml;q=0.9, application/xml;q=0.8",
@@ -216,15 +357,20 @@ def _http_fetch(
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(safe_url, headers=req_headers, method="GET")
+    opener = urllib.request.build_opener(
+        _SafeRedirectHandler(allow_private=allow_private, max_redirects=3)
+    )
+    err_url = _safe_error_url(safe_url)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        # Scheme, destination IP, and redirect validation enforced above.
+        with opener.open(req, timeout=timeout) as resp:  # nosec B310
             status = int(getattr(resp, "status", 200))
             raw = resp.read(MAX_RESPONSE_BYTES)
             return status, raw.decode("utf-8", errors="replace")
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"HTTP {exc.code} fetching {safe_url}: {exc.reason}") from exc
+        raise RuntimeError(f"HTTP {exc.code} fetching {err_url}: {exc.reason}") from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Network error fetching {safe_url}: {exc.reason}") from exc
+        raise RuntimeError(f"Network error fetching {err_url}: {exc.reason}") from exc
 
 
 def _normalize_record(
@@ -239,14 +385,21 @@ def _normalize_record(
     abstract: Any,
     open_access: bool,
 ) -> dict[str, Any]:
+    clean_authors: list[str] = []
+    for author in authors:
+        cleaned = _truncate(author, 120)
+        if cleaned:
+            clean_authors.append(cleaned)
+        if len(clean_authors) >= MAX_AUTHORS:
+            break
     return {
-        "id": str(record_id or "").strip(),
+        "id": _truncate(record_id, 128),
         "title": _truncate(title, 260),
-        "authors": [str(a).strip() for a in authors if str(a).strip()][:MAX_AUTHORS],
+        "authors": clean_authors,
         "year": year,
         "venue": _truncate(venue, 140),
-        "doi": _clean_doi(doi),
-        "url": str(url or "").strip(),
+        "doi": _truncate(_clean_doi(doi), 128),
+        "url": _sanitize_result_url(url),
         "abstract_snippet": _truncate(abstract, MAX_ABSTRACT_CHARS),
         "open_access": bool(open_access),
     }
@@ -310,7 +463,7 @@ def search_arxiv(
     url = f"https://export.arxiv.org/api/query?{params}"
     _, body = _http_fetch(url, headers={"Accept": "application/atom+xml"})
     try:
-        root = ET.fromstring(body)
+        root = _parse_xml_safe(body)
     except ET.ParseError as exc:
         raise RuntimeError(f"arXiv returned invalid XML: {exc}") from exc
 

@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from engine import router
 from engine.search import (
     BM25Index,
     english_minimal_stem,
@@ -308,6 +309,22 @@ class TestEvalCalibrationAndPaired(unittest.TestCase):
         )
         self.assertEqual(healthy["netDelta"], 1.0)
         self.assertEqual(healthy["diagnostics"], [])
+
+
+class TestSecurityHardeningBenchAndRouter(unittest.TestCase):
+    def test_bench_retrieval_rejects_option_like_and_control_git_refs(self) -> None:
+        for bad_ref in ("", "--upload-pack=id", "-n", "HEAD\n--evil"):
+            with self.subTest(ref=bad_ref):
+                with self.assertRaises(ValueError):
+                    bench._eval_in_worktree(ROOT, bad_ref, ROOT)
+
+    def test_router_rerank_fails_open_on_unbalanced_quotes_or_empty_command(self) -> None:
+        cands = [
+            router.Candidate(name="a", category="cat", score=2.0, matched=["x"], description="first candidate description"),
+            router.Candidate(name="b", category="cat", score=1.0, matched=["y"], description="second candidate description"),
+        ]
+        self.assertEqual(router.rerank(cands, "test prompt", "   "), cands)
+        self.assertEqual(router.rerank(cands, "test prompt", 'python3 "unclosed'), cands)
 
 
 if __name__ == "__main__":

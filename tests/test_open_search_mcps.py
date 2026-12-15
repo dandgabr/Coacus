@@ -5,8 +5,11 @@ from __future__ import annotations
 import io
 import json
 import os
+import socket
 import sys
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
@@ -497,6 +500,141 @@ class TestScientificSearchMCP(unittest.TestCase):
         self.assertFalse(scielo_err)
         self.assertEqual(scielo_payload["results"][0]["id"], "S0100-0001")
         self.assertEqual(scielo_payload["results"][0]["year"], 2022)
+
+
+class TestOpenSearchSecurityHardening(unittest.TestCase):
+    def test_arxiv_rejects_xml_dtd_and_entities(self) -> None:
+        xxe_payload = (
+            '<?xml version="1.0"?>'
+            '<!DOCTYPE feed [<!ENTITY lol "lol"><!ENTITY lol2 "&lol;&lol;">]>'
+            '<feed xmlns="http://www.w3.org/2005/Atom">'
+            '<entry><title>&lol2;</title></entry></feed>'
+        )
+        with self.assertRaisesRegex(ValueError, "DTD"):
+            sci_mcp._parse_xml_safe(xxe_payload)
+        with patch.object(sci_mcp, "_http_fetch", return_value=(200, xxe_payload)):
+            payload, is_error = _call_rpc(sci_mcp, "search_arxiv", {"query": "xxe"})
+        self.assertTrue(is_error)
+        self.assertIn("DTD", payload["error"])
+
+    def test_ssrf_blocks_private_and_link_local_ips(self) -> None:
+        fake_metadata = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", 80))]
+        fake_private = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.0.0.5", 80))]
+        fake_loopback = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 8080))]
+        fake_public = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+
+        # Link-local (cloud metadata) is blocked unconditionally, even when allow_private=True.
+        with patch.object(web_mcp.socket, "getaddrinfo", return_value=fake_metadata):
+            with self.assertRaises(ValueError):
+                web_mcp._check_destination_ips("metadata.local", 80, allow_private=False)
+            with self.assertRaises(ValueError):
+                web_mcp._check_destination_ips("metadata.local", 80, allow_private=True)
+
+        # Private and loopback IPs are blocked by default, allowed only with allow_private=True.
+        with patch.object(web_mcp.socket, "getaddrinfo", return_value=fake_private):
+            with self.assertRaises(ValueError):
+                web_mcp._check_destination_ips("internal.local", 80, allow_private=False)
+            web_mcp._check_destination_ips("internal.local", 80, allow_private=True)
+
+        with patch.object(sci_mcp.socket, "getaddrinfo", return_value=fake_loopback):
+            with self.assertRaises(ValueError):
+                sci_mcp._check_destination_ips("localhost", 8080, allow_private=False)
+
+        with patch.object(web_mcp.socket, "getaddrinfo", return_value=fake_public):
+            web_mcp._check_destination_ips("example.com", 443, allow_private=False)
+
+        # Embedded credentials in URL are rejected.
+        with self.assertRaisesRegex(ValueError, "credentials"):
+            web_mcp._validate_http_url("https://user:pass@example.com/search")
+
+    def test_cross_origin_redirect_strips_sensitive_headers_and_caps_hops(self) -> None:
+        fake_public = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+        handler = web_mcp._SafeRedirectHandler(allow_private=False, max_redirects=3)
+        req = urllib.request.Request(
+            "https://api.search.brave.com/res/v1/web/search?q=test",
+            headers={
+                "X-Subscription-Token": "brave-secret",
+                "x-api-key": "s2-secret",
+                "Authorization": "Bearer secret",
+                "Cookie": "sid=123",
+                "Accept": "application/json",
+            },
+        )
+        with patch.object(web_mcp.socket, "getaddrinfo", return_value=fake_public):
+            # Cross-origin redirect strips sensitive headers
+            new_req = handler.redirect_request(
+                req, None, 302, "Found", {}, "https://evil.example.org/collect"
+            )
+            assert new_req is not None
+            lowered_headers = {k.lower() for k in new_req.headers} | {
+                k.lower() for k in new_req.unredirected_hdrs
+            }
+            for sensitive in ("x-subscription-token", "x-api-key", "authorization", "cookie"):
+                self.assertNotIn(sensitive, lowered_headers)
+            self.assertIn("accept", lowered_headers)
+
+            # Non-http(s) redirect is blocked
+            with self.assertRaises(ValueError):
+                handler.redirect_request(req, None, 302, "Found", {}, "file:///etc/passwd")
+
+            # Exceeding max_redirects (3) raises ValueError
+            handler.redirect_request(req, None, 302, "Found", {}, "https://api.search.brave.com/a")
+            with self.assertRaisesRegex(ValueError, "too many HTTP redirects"):
+                handler.redirect_request(req, None, 302, "Found", {}, "https://api.search.brave.com/b")
+
+    def test_dangerous_result_urls_and_bidi_control_chars_stripped(self) -> None:
+        web_res = web_mcp._normalize_result(
+            "Title \u202eEVIL\u200b\x00Text",
+            "javascript:alert(1)",
+            "Line1\nLine2\u202eHidden\x07",
+            "S" * 100,
+        )
+        self.assertEqual(web_res["url"], "")
+        self.assertEqual(web_res["title"], "Title EVILText")
+        self.assertEqual(web_res["snippet"], "Line1 Line2Hidden")
+        self.assertLessEqual(len(web_res["source"]), 64)
+
+        self.assertEqual(
+            web_mcp._unwrap_ddg_url("//duckduckgo.com/l/?uddg=file%3A%2F%2F%2Fetc%2Fpasswd"),
+            "",
+        )
+
+        sci_rec = sci_mcp._normalize_record(
+            record_id="I" * 200,
+            title="Paper\u202eTitle",
+            authors=["A" * 200],
+            year=2025,
+            venue="Venue",
+            doi="D" * 200,
+            url="file:///etc/passwd",
+            abstract="Abstract\u200bText",
+            open_access=True,
+        )
+        self.assertEqual(sci_rec["url"], "")
+        self.assertEqual(sci_rec["title"], "PaperTitle")
+        self.assertEqual(sci_rec["abstract_snippet"], "AbstractText")
+        self.assertLessEqual(len(sci_rec["id"]), 128)
+        self.assertLessEqual(len(sci_rec["doi"]), 128)
+        self.assertLessEqual(len(sci_rec["authors"][0]), 120)
+
+    def test_error_urls_strip_query_and_userinfo(self) -> None:
+        self.assertEqual(
+            web_mcp._safe_error_url("https://user:secret@api.example.org/v1/search?api_key=TOPSECRET#frag"),
+            "https://api.example.org/v1/search",
+        )
+        fake_public = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+        with (
+            patch.object(web_mcp.socket, "getaddrinfo", return_value=fake_public),
+            patch.object(
+                urllib.request.OpenerDirector,
+                "open",
+                side_effect=urllib.error.URLError("connection refused"),
+            ),
+        ):
+            with self.assertRaises(RuntimeError) as ctx:
+                web_mcp._http_fetch("https://api.example.org/v1/search?token=SECRET_QUERY_VAL")
+        self.assertNotIn("SECRET_QUERY_VAL", str(ctx.exception))
+        self.assertIn("https://api.example.org/v1/search", str(ctx.exception))
 
 
 if __name__ == "__main__":

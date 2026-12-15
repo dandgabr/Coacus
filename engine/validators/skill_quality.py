@@ -35,7 +35,8 @@ DESCRIPTION_MAX = 1024
 BODY_WORD_WARN = 3500
 BAD_DESCRIPTION_OPENER = re.compile(r"(?i)^\s*(use this skill|load when)\b")
 _FENCE_CANDIDATE = re.compile(r"^( *)(`{3,}|~{3,})(.*)$")
-_H1_LINE = re.compile(r"^ {0,3}#[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
+_H1_LINE = re.compile(r"^ {0,3}#[ \t]+(.+)$")
+_TRAILING_HASHES = re.compile(r"[ \t]+#+$")
 VAGUE_H1_TITLES = frozenset(
     {"overview", "guide", "introduction", "documentation", "readme", "untitled"}
 )
@@ -110,9 +111,9 @@ def _first_h1(body: str) -> str | None:
                     open_char = fence[0]
                     open_len = len(fence)
                     continue
-            h1 = _H1_LINE.match(line)
+            h1 = _H1_LINE.match(line.rstrip(" \t"))
             if h1:
-                return h1.group(1).strip()
+                return _TRAILING_HASHES.sub("", h1.group(1)).strip()
         else:
             if match:
                 indent_str, fence, trailing = match.groups()

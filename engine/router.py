@@ -378,8 +378,14 @@ def rerank(
         }
     )
     try:
+        argv = shlex.split(command)
+    except ValueError:
+        return candidates
+    if not argv:
+        return candidates
+    try:
         proc = subprocess.run(
-            shlex.split(command),
+            argv,
             input=payload,
             capture_output=True,
             text=True,

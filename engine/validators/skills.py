@@ -24,7 +24,8 @@ KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+?)(?:\s+\"[^\"]*\")?\)")
 SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "tel:")
 _FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-_ATX_HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
+_ATX_HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+)$")
+_TRAILING_HASHES = re.compile(r"[ \t]+#+$")
 _MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 _HTML_TAG = re.compile(r"<[^>]+>")
 _INLINE_CODE = re.compile(r"`[^`]*`")
@@ -82,10 +83,11 @@ def _heading_slugs(body: str) -> set[str]:
     slugs: set[str] = set()
     counts: dict[str, int] = {}
     for line in _strip_fenced_blocks(body).splitlines():
-        match = _ATX_HEADING.match(line)
+        match = _ATX_HEADING.match(line.rstrip(" \t"))
         if not match:
             continue
-        base = _github_slug(match.group(1))
+        heading = _TRAILING_HASHES.sub("", match.group(1)).rstrip(" \t")
+        base = _github_slug(heading)
         if not base:
             continue
         if base not in slugs:
@@ -159,6 +161,7 @@ def validate(root: Path) -> list[str]:
             f"({', '.join(SKILL_ROOTS)}) — it is never registered or installed (I1)"
         )
     discovered = discover_skills(root)
+    resolved_root = root.resolve()
     skill_dirs = {source.parent for source in discovered}
     seen: set[str] = set()
 
@@ -226,8 +229,12 @@ def validate(root: Path) -> list[str]:
                     errors.append(f"{rel}: broken internal anchor link: {link}")
                 continue
             path_part = link.split("#", 1)[0]
+            if not path_part:
+                continue
             target = (source.parent / path_part).resolve()
-            if path_part and not target.exists():
+            if not target.is_relative_to(resolved_root):
+                errors.append(f"{rel}: local link escapes repository root: {link}")
+            elif not target.exists():
                 errors.append(f"{rel}: broken local link: {link}")
     return errors
 

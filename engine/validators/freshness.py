@@ -38,7 +38,7 @@ SCAN_GLOBS = (
 # a current-version claim and is deliberately absent.
 PIN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("nist", re.compile(r"\bNIST\s+SP\s+\d{3}-\d+[A-Za-z]*(?:r\d+|[\s,]*Rev\.?\s*\d+)")),
-    ("owasp", re.compile(r"\bOWASP\s+[A-Za-z0-9][A-Za-z0-9 /-]*?\s+\d{4}\b")),
+    ("owasp", re.compile(r"\bOWASP[ \t]+[A-Za-z0-9/-]+(?:[ \t]+[A-Za-z0-9/-]+){0,8}[ \t]+\d{4}\b")),
     ("masvs", re.compile(r"\bMASVS\s+v?\d+(?:\.\d+)+")),
     ("semver", re.compile(r"\bv\d+\.\d+(?:\.\d+)?\b")),
     ("csf", re.compile(r"\bCSF\s+\d+\.\d+")),

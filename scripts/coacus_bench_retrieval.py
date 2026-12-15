@@ -24,6 +24,7 @@ import argparse
 import json
 import math
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -269,13 +270,35 @@ def evaluate_corpus(
 
 def _eval_in_worktree(repo_root: Path, ref: str, dataset_root: Path) -> dict[str, Any]:
     """Checkout ``ref`` into a temporary git worktree and evaluate it in a subprocess."""
+    if not isinstance(ref, str) or not ref or ref.startswith("-") or any(ord(c) < 32 for c in ref):
+        raise ValueError(f"invalid git ref: {ref!r}")
+    rev = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo_root),
+            "rev-parse",
+            "--verify",
+            "--end-of-options",
+            f"{ref}^{{commit}}",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    commit_sha = rev.stdout.strip()
+    if not re.fullmatch(r"[0-9a-f]{40,64}", commit_sha):
+        raise ValueError(f"unexpected commit hash for ref {ref!r}: {commit_sha!r}")
+
     with tempfile.TemporaryDirectory(prefix="coacus-bench-") as tmp:
         wt_dir = Path(tmp) / "wt"
         subprocess.run(
-            ["git", "-C", str(repo_root), "worktree", "add", "--detach", str(wt_dir), ref],
+            ["git", "-C", str(repo_root), "worktree", "add", "--detach", str(wt_dir), commit_sha],
             check=True,
             capture_output=True,
             text=True,
+            timeout=30,
         )
         try:
             runner = (
@@ -290,6 +313,7 @@ def _eval_in_worktree(repo_root: Path, ref: str, dataset_root: Path) -> dict[str
                 check=True,
                 capture_output=True,
                 text=True,
+                timeout=120,
             )
             return json.loads(proc.stdout)
         finally:
@@ -298,6 +322,7 @@ def _eval_in_worktree(repo_root: Path, ref: str, dataset_root: Path) -> dict[str
                 check=False,
                 capture_output=True,
                 text=True,
+                timeout=30,
             )
 
 

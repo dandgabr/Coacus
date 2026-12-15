@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -189,6 +190,46 @@ class TestFreshnessBrowserSupport(unittest.TestCase):
         )
         _write_skill(self.root, "baseline-legit", body)
         self.assertEqual(freshness.warnings(self.root), [])
+
+
+class TestValidatorSecurityHardening(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name) / "repo"
+
+    def test_local_link_escaping_repo_root_fails(self) -> None:
+        _write_skill(
+            self.root,
+            "escape-link",
+            "Read [secret](../../../../../../../etc/passwd) for details.",
+        )
+        errors = skills.validate(self.root)
+        self.assertTrue(
+            any("escapes repository root" in e for e in errors),
+            errors,
+        )
+
+    def test_linear_heading_parsing_handles_adversarial_input_fast(self) -> None:
+        adversarial = "# " + ("a " * 2500) + ("#" * 100) + (" " * 500) + "x"
+        start = time.monotonic()
+        slugs = skills._heading_slugs(adversarial + "\n## Normal Heading ###  \n")
+        h1 = skill_quality._first_h1(adversarial + "\n")
+        elapsed = time.monotonic() - start
+        self.assertLess(elapsed, 0.5)
+        self.assertIn("normal-heading", slugs)
+        self.assertIsNotNone(h1)
+
+    def test_owasp_pin_regex_matches_valid_and_avoids_backtracking(self) -> None:
+        owasp_re = dict(freshness.PIN_PATTERNS)["owasp"]
+        self.assertIsNotNone(owasp_re.search("Follow OWASP Top 10 2025 guidelines."))
+        self.assertIsNotNone(owasp_re.search("Audit against OWASP API Security Top 10 2023."))
+        adversarial = "OWASP " + ("a " * 5000) + "notayear"
+        start = time.monotonic()
+        match = owasp_re.search(adversarial)
+        elapsed = time.monotonic() - start
+        self.assertIsNone(match)
+        self.assertLess(elapsed, 0.5)
 
 
 if __name__ == "__main__":

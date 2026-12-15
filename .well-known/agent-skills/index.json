@@ -3576,7 +3576,7 @@
       "description": "Specialist in WebAssembly (Wasm) based on the official MDN Web Docs documentation (developer.mozilla.org/pt-BR/docs/WebAssembly), complemented by WebAssembly: The Definitive Guide (Brian Sletten), Programming WebAssembly with Rust (Kevin Hoffman), and Learn WebAssembly (Mike Rourke). Covers concepts (Module, Instance, Memory, Table, multiplicity), the JavaScript WebAssembly API (instantiateStreaming, compileStreaming, Global, Tag/Exception, JSPI with Suspending/promising), compilation from C/C++ (Emscripten), Rust (wasm-pack), and AssemblyScript, the .wat/WABT text format, SIMD, types (i32/i64/f32/v128/funcref/externref), IndexedDB caching, execution in Workers, shared memory (SharedArrayBuffer/Atomics), dynamic linking, and security/sandboxing.",
       "type": "archive",
       "url": "knowledge/skills/languages/webassembly/SKILL.md",
-      "digest": "sha256:f34ad00dc0e8cfa687fddd02f2ddf9fe1943d3cb9e85a05b1452f39b4222f645"
+      "digest": "sha256:47b20a49d2cfef66ef925ae6331562c1025109b3b7ea1fc7841ebfb99ba41929"
     },
     {
       "name": "windows-internals-security",

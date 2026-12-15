@@ -10,10 +10,13 @@ from __future__ import annotations
 
 import argparse
 import html
+import ipaddress
 import json
 import os
 import re
+import socket
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -35,6 +38,9 @@ SUPPORTED_PROTOCOLS = frozenset(
 PROTOCOL_FALLBACK = "2025-11-25"
 
 _WIKI_LANG_RE = re.compile(r"^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$")
+_SENSITIVE_HEADERS = frozenset(
+    {"x-subscription-token", "x-api-key", "authorization", "cookie"}
+)
 _CAPTCHA_MARKERS = (
     "anomaly-modal",
     "challenge-form",
@@ -136,12 +142,118 @@ TOOLS: list[dict[str, Any]] = [
 ]
 
 
-def _validate_http_url(url: str) -> str:
-    """Validate that a URL uses an http or https scheme with a non-empty host."""
-    parsed = urllib.parse.urlparse(url.strip())
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        raise ValueError(f"URL must use http or https scheme with a valid host: {url!r}")
+def _safe_error_url(url: str) -> str:
+    """Return scheme://host/path without userinfo, query, or fragment for error messages."""
+    parsed = urllib.parse.urlparse(str(url or "").strip())
+    return f"{parsed.scheme}://{parsed.hostname or ''}{parsed.path}"
+
+
+def _validate_http_url(url: str, *, allow_private: bool = False) -> str:
+    """Validate that a URL uses http/https, has a non-empty host, and has no userinfo."""
+    _ = allow_private
+    raw = str(url or "").strip()
+    if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in raw):
+        raise ValueError("URL must not contain control or formatting characters")
+    parsed = urllib.parse.urlparse(raw)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        raise ValueError(f"URL must use http or https scheme with a valid host: {_safe_error_url(raw)!r}")
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError("URL must not contain embedded credentials")
+    _ = parsed.port  # Validates port range if present
     return parsed.geturl()
+
+
+def _check_destination_ips(hostname: str, port: int, *, allow_private: bool = False) -> None:
+    """Resolve hostname and block forbidden IP ranges (SSRF protection)."""
+    try:
+        infos = socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
+    except OSError as exc:
+        raise RuntimeError(f"DNS resolution failed for {hostname!r}: {exc}") from exc
+    if not infos:
+        raise ValueError(f"no IP addresses resolved for {hostname!r}")
+    for info in infos:
+        ip_str = info[4][0]
+        addr = ipaddress.ip_address(ip_str)
+        addrs = [addr]
+        if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:
+            addrs.append(addr.ipv4_mapped)
+        for candidate in addrs:
+            if (
+                candidate.is_link_local
+                or candidate.is_multicast
+                or candidate.is_unspecified
+                or candidate.is_reserved
+            ):
+                raise ValueError(f"blocked destination IP address for {hostname!r}: {candidate}")
+            if not allow_private and (candidate.is_private or candidate.is_loopback):
+                raise ValueError(f"blocked private/loopback IP address for {hostname!r}: {candidate}")
+
+
+class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-validate redirect targets against SSRF rules and strip credentials cross-origin."""
+
+    def __init__(self, *, allow_private: bool = False, max_redirects: int = 3) -> None:
+        super().__init__()
+        self._allow_private = allow_private
+        self._max_redirects = max_redirects
+        self._redirect_count = 0
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        self._redirect_count += 1
+        if self._redirect_count > self._max_redirects:
+            raise ValueError(f"too many HTTP redirects (max {self._max_redirects})")
+        resolved_url = urllib.parse.urljoin(req.full_url, newurl)
+        safe_new = _validate_http_url(resolved_url, allow_private=self._allow_private)
+        old_p = urllib.parse.urlparse(req.full_url)
+        new_p = urllib.parse.urlparse(safe_new)
+        old_port = old_p.port or (443 if old_p.scheme == "https" else 80)
+        new_port = new_p.port or (443 if new_p.scheme == "https" else 80)
+        _check_destination_ips(new_p.hostname or "", new_port, allow_private=self._allow_private)
+
+        new_req = super().redirect_request(req, fp, code, msg, headers, safe_new)
+        if new_req is None:
+            return None
+        old_origin = (old_p.scheme.lower(), (old_p.hostname or "").lower(), old_port)
+        new_origin = (new_p.scheme.lower(), (new_p.hostname or "").lower(), new_port)
+        if old_origin != new_origin:
+            for hdr_map in (new_req.headers, new_req.unredirected_hdrs):
+                for key in list(hdr_map.keys()):
+                    if key.lower() in _SENSITIVE_HEADERS:
+                        del hdr_map[key]
+        return new_req
+
+
+def _strip_control_and_bidi(text: str) -> str:
+    """Remove Unicode control (Cc) and format/bidi (Cf) characters."""
+    return "".join(
+        " " if ch in ("\n", "\r", "\t") else ch
+        for ch in text
+        if ch in ("\n", "\r", "\t") or unicodedata.category(ch) not in ("Cc", "Cf")
+    )
+
+
+def _sanitize_result_url(url: Any, max_len: int = 2048) -> str:
+    """Return url only if it is an http(s) URL without control/bidi chars and within max_len."""
+    raw = str(url or "").strip()
+    if not raw or len(raw) > max_len:
+        return ""
+    if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in raw):
+        return ""
+    try:
+        parsed = urllib.parse.urlparse(raw)
+    except ValueError:
+        return ""
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return ""
+    return raw
 
 
 def _require_query(query: Any) -> str:
@@ -161,8 +273,8 @@ def _clamp_limit(limit: Any) -> int:
 
 
 def _truncate(text: Any, max_chars: int = MAX_SNIPPET_CHARS) -> str:
-    """Collapse whitespace and bound snippet length to at most max_chars."""
-    clean = re.sub(r"\s+", " ", html.unescape(str(text or ""))).strip()
+    """Strip control/bidi chars, collapse whitespace, and bound length to max_chars."""
+    clean = re.sub(r"\s+", " ", _strip_control_and_bidi(html.unescape(str(text or "")))).strip()
     if len(clean) <= max_chars:
         return clean
     if max_chars <= 3:
@@ -175,9 +287,14 @@ def _http_fetch(
     *,
     headers: dict[str, str] | None = None,
     timeout: int = REQUEST_TIMEOUT,
+    allow_private: bool = False,
 ) -> tuple[int, str]:
-    """Perform a bounded HTTP GET request using urllib.request."""
-    safe_url = _validate_http_url(url)
+    """Perform a bounded HTTP GET request with SSRF and redirect validation."""
+    safe_url = _validate_http_url(url, allow_private=allow_private)
+    parsed = urllib.parse.urlparse(safe_url)
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    _check_destination_ips(parsed.hostname or "", port, allow_private=allow_private)
+
     req_headers = {
         "User-Agent": USER_AGENT,
         "Accept": "application/json, text/html;q=0.9",
@@ -185,8 +302,13 @@ def _http_fetch(
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(safe_url, headers=req_headers, method="GET")
+    opener = urllib.request.build_opener(
+        _SafeRedirectHandler(allow_private=allow_private, max_redirects=3)
+    )
+    err_url = _safe_error_url(safe_url)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        # Scheme, destination IP, and redirect validation enforced above.
+        with opener.open(req, timeout=timeout) as resp:  # nosec B310
             status = int(getattr(resp, "status", 200))
             raw = resp.read(MAX_RESPONSE_BYTES)
             return status, raw.decode("utf-8", errors="replace")
@@ -198,9 +320,9 @@ def _http_fetch(
             body = ""
         if exc.code in (403, 429) and any(m in body.lower() for m in _CAPTCHA_MARKERS):
             return exc.code, body
-        raise RuntimeError(f"HTTP {exc.code} fetching {safe_url}: {exc.reason}") from exc
+        raise RuntimeError(f"HTTP {exc.code} fetching {err_url}: {exc.reason}") from exc
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Network error fetching {safe_url}: {exc.reason}") from exc
+        raise RuntimeError(f"Network error fetching {err_url}: {exc.reason}") from exc
 
 
 def _format_response(engine: str, query: str, results: list[dict[str, str]]) -> dict[str, Any]:
@@ -220,9 +342,9 @@ def _format_response(engine: str, query: str, results: list[dict[str, str]]) -> 
 def _normalize_result(title: Any, url: Any, snippet: Any, source: str) -> dict[str, str]:
     return {
         "title": _truncate(title, 200),
-        "url": str(url or "").strip(),
+        "url": _sanitize_result_url(url),
         "snippet": _truncate(snippet, MAX_SNIPPET_CHARS),
-        "source": str(source or "").strip(),
+        "source": _truncate(source, 64),
     }
 
 
@@ -243,7 +365,7 @@ def search_searxng(
             "SEARXNG_URL environment variable is not set. Set SEARXNG_URL to your "
             "SearXNG instance base URL (for example, https://searx.example.org)."
         )
-    safe_base = _validate_http_url(base_url).rstrip("/")
+    safe_base = _validate_http_url(base_url, allow_private=True).rstrip("/")
     params: dict[str, str] = {"q": q, "format": "json"}
     if engines:
         params["engines"] = str(engines).strip()
@@ -255,7 +377,7 @@ def search_searxng(
         params["language"] = str(language).strip()
 
     url = f"{safe_base}/search?{urllib.parse.urlencode(params)}"
-    _, body = _http_fetch(url, headers={"Accept": "application/json"})
+    _, body = _http_fetch(url, headers={"Accept": "application/json"}, allow_private=True)
     try:
         payload = json.loads(body)
     except json.JSONDecodeError as exc:
@@ -393,8 +515,8 @@ def _unwrap_ddg_url(href: str) -> str:
         qs = urllib.parse.parse_qs(parsed.query)
         target = qs.get("uddg", [""])[0]
         if target:
-            return target
-    return raw
+            return _sanitize_result_url(target)
+    return _sanitize_result_url(raw)
 
 
 def search_duckduckgo(

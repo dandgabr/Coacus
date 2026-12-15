@@ -17,6 +17,7 @@ from pathlib import Path, PurePosixPath
 from typing import TextIO
 
 MAX_RESULTS = 10
+MAX_FILE_BYTES = 2_000_000
 RRF_K = 60
 _BM25_FIELD_WEIGHTS = {"name": 3.5, "category": 2.0, "tags": 1.5, "description": 1.0}
 SUPPORTED_PROTOCOLS = frozenset(
@@ -362,7 +363,9 @@ class Catalog:
                 rel = sf.relative_to(self.install_root).as_posix()
             except ValueError:
                 continue
-            text = sf.read_text(encoding="utf-8")
+            safe_sf = self._safe_path(rel)
+            raw_bytes = safe_sf.read_bytes()
+            text = raw_bytes.decode("utf-8")
             meta = _get_frontmatter(text)
             name = str(meta.get("name") or sf.parent.name)
             if rel.startswith("knowledge/skills/"):
@@ -377,9 +380,8 @@ class Catalog:
                 "description": str(meta.get("description") or ""),
                 "source": rel,
                 "payload": rel,
-                "fingerprint": hashlib.sha256(sf.read_bytes()).hexdigest(),
+                "fingerprint": hashlib.sha256(raw_bytes).hexdigest(),
             }
-            self._safe_path(rel)
             self._entries["skill"][name] = entry
 
         agents_dir = self.install_root / "knowledge" / "agents"
@@ -392,7 +394,9 @@ class Catalog:
                 rel = af.relative_to(self.install_root).as_posix()
             except ValueError:
                 continue
-            text = af.read_text(encoding="utf-8")
+            safe_af = self._safe_path(rel)
+            raw_bytes = safe_af.read_bytes()
+            text = raw_bytes.decode("utf-8")
             meta = _get_frontmatter(text)
             name = str(meta.get("name") or af.parent.name)
             category = str(af.relative_to(agents_dir).parts[0])
@@ -413,10 +417,9 @@ class Catalog:
                 "description": str(meta.get("description") or ""),
                 "source": rel,
                 "payload": rel,
-                "fingerprint": hashlib.sha256(af.read_bytes()).hexdigest(),
+                "fingerprint": hashlib.sha256(raw_bytes).hexdigest(),
                 "skills": associated_skills,
             }
-            self._safe_path(rel)
             self._entries["agent"][name] = entry
 
     def search(self, query: str, kind: str = "all", limit: int = MAX_RESULTS) -> list[dict]:
@@ -487,10 +490,16 @@ class Catalog:
         """Return a canonical body and metadata for one exact capability."""
         row = self._entry(name, kind)
         path = self._safe_path(str(row["payload"]))
+        if not path.is_file():
+            raise FileNotFoundError(f"installed source for {kind} {name!r} is unavailable")
         try:
+            if path.stat().st_size > MAX_FILE_BYTES:
+                raise ValueError(
+                    f"installed source for {kind} {name!r} exceeds maximum allowed size ({MAX_FILE_BYTES} bytes)"
+                )
             content = path.read_text(encoding="utf-8")
-        except OSError as exc:
-            raise FileNotFoundError(f"installed source for {kind} {name!r} is unavailable") from exc
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ValueError(f"cannot read installed source for {kind} {name!r}: {exc}") from exc
         return {
             "name": name,
             "kind": kind,
@@ -520,7 +529,15 @@ class Catalog:
             raise ValueError("reference path escapes the capability directory")
         if not candidate.is_file():
             raise FileNotFoundError(f"reference {relative_path!r} was not found for {kind} {name!r}")
-        return {"name": name, "kind": kind, "path": relative_path, "content": candidate.read_text(encoding="utf-8")}
+        try:
+            if candidate.stat().st_size > MAX_FILE_BYTES:
+                raise ValueError(
+                    f"reference {relative_path!r} exceeds maximum allowed size ({MAX_FILE_BYTES} bytes)"
+                )
+            content = candidate.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ValueError(f"cannot read reference {relative_path!r}: {exc}") from exc
+        return {"name": name, "kind": kind, "path": relative_path, "content": content}
 
     def _entry(self, name: str, kind: str) -> dict:
         if kind not in self._entries:
