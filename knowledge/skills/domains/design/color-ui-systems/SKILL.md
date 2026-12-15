@@ -40,6 +40,7 @@ How color becomes architecture: tokens, roles, themes and the conventions that m
 
 - **One role set, N themes.** A theme is a collection of token *values* (light, dark, high-contrast, brand) bound over the same semantic layer (Atlassian's definition).
 - **Light/dark mechanics:** swap custom properties under `prefers-color-scheme`; `color-scheme: light dark` fixes UA controls and scrollbars; `light-dark()` gives compact two-value form (Baseline May 2024). Primer inverts neutral scales between modes so one functional token serves both.
+- **CSS relative color syntax (`from ...`) & `contrast-color()`:** derive hover, muted, or alpha variants directly from semantic tokens via `oklch(from var(--accent) calc(l - 0.08) c h)` or `rgb(from var(--surface) r g b / 0.85)` (CSS Color Level 5, https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors, `resolved 2026-12-15`). `contrast-color(var(--surface))` (CSS Color Level 5) selects black or white for maximum contrast automatically, but browser support remains **limited / experimental** (`resolved 2026-12-15`, https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/contrast-color) — pair it with explicit fallback foreground tokens and `@supports (color: contrast-color(white))`.
 - **Brand theming** = alias re-binding: keep components pointed at semantic tokens and swap the value layer (`$extends` per-brand packs; Tailwind v4 `@theme inline` over `[data-theme]`; Radix mutable aliases). Polaris narrows brand expression to token-driven props (`tone`, `color`, `variant`) and locks custom CSS out — theming authority moved into the platform.
 - **Dynamic color (Material You):** source color (wallpaper quantized via Celebi, in-app content, or hand-picked) → five key colors → tonal palettes (tones 0–100) → tone-to-role assignment; error roles stay static. Implement with Material Color Utilities (HCT = CAM16 hue/chroma + CIELAB L\*); theme with Material Theme Builder.
 - **Performance:** split per-mode stylesheets behind `<link media>`; use client hints to avoid a flash of the wrong theme.
@@ -94,6 +95,7 @@ For inherited surfaces, native controls or appearances that retain another theme
 - Thomas Steiner, "Improve dark mode default with color-scheme", web.dev, 2020 — https://web.dev/articles/color-scheme
 - Bramus, "CSS color-scheme-dependent colors with light-dark()", web.dev, 2024 — https://web.dev/articles/light-dark
 - Material Foundation, "Material Color Utilities" — https://github.com/material-foundation/material-color-utilities
+- W3C CSS Color Module Level 5 (`from` relative colors, `contrast-color()`) (`resolved 2026-12-15`) — https://drafts.csswg.org/css-color-5/
 
 ---
 

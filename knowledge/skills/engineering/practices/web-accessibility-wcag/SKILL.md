@@ -113,6 +113,7 @@ WCAG 3.0 is a W3C Working Draft (10 September 2026) and does not replace WCAG 2;
 - If a navigation has fewer than about five items, show it — hiding content behind a menu button is a last resort, and when used must pair the icon with a visible text label.
 - Use the simplest interactive pattern that meets the need; complexity must match necessity.
 - Apply test-driven markup: write CSS selectors that intentionally match malformed ARIA structures and flag them visually, keeping complex widget patterns honest as they evolve.
+- For modern HTML/CSS/ARIA platform details (`:user-invalid` + `aria-invalid`/`aria-describedby` sync, CSS `content: url(...) / "alt"`, `<meta name="text-scale">`, `ariaNotify()`, `disabled` vs `aria-disabled`, Safari `list-style: none` `role="list"`, and `<summary>` heading-role stripping), see [modern-html-aria-patterns.md](references/modern-html-aria-patterns.md).
 
 ---
 

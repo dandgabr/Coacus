@@ -67,6 +67,8 @@ Resolved against web-features and MDN browser-compat-data (see Version Sources).
 | `clip-path` animation; `shape()` | Widely available; `shape()` Baseline newly 2026-02-24 | `inset()` / `polygon()` |
 | CSS `d: path()` | Chrome 52, Firefox 97; Safari parses it with no effect | JS morph or crossfade two paths |
 | Web Animations API (FLIP) | Widely available | Instant reflow |
+| `Element.moveBefore()` (atomic DOM move preserving state/top-layer) | Limited: Chromium 133+; not yet Baseline (`resolved 2026-12-15`) | Standard `insertBefore()` / `append()` (re-initializes iframe/media/popover state) |
+| CSS `linear()` easing function (physics/spring curves) | Baseline newly available (`resolved 2026-12-15`) | `cubic-bezier()` approximation |
 
 ---
 
@@ -79,6 +81,7 @@ Resolved against web-features and MDN browser-compat-data (see Version Sources).
 5. **Define interruption per technique.** A CSS transition reverses from its current value; a View Transition is skipped or replaced when a new one starts (the old snapshot jumps to final); FLIP must read the element's current transformed box before computing the next inversion; GSAP Flip and Motion retarget from the in-flight state. Follow the retargeting rules in [motion-timing-engines.md](../ui-motion-interaction/references/motion-timing-engines.md).
 6. **Use the house timing tokens.** Write durations as `var(--motion-state)`, `var(--motion-layout)`, `var(--motion-route)` (and `var(--motion-narrative)` only for decorative, non-blocking draws), with `--ease-enter` / `--ease-exit`, as defined in [motion-timing-engines.md](../ui-motion-interaction/references/motion-timing-engines.md); never invent values per component.
 7. **Measure what repaints.** `clip-path`, `mask-image`, SVG `d` and `stroke-dashoffset` repaint every frame; profile on a mid-range device before shipping a large or long-running one.
+8. **Preserve live state across reparenting and use `linear()` for physics curves.** When moving an active `<dialog>`, popover, `<video>`, or `<iframe>` to a new DOM parent during a layout transition, prefer `parent.moveBefore(node, ref)` (feature-detected, Chromium-only as of `resolved 2026-12-15`, WHATWG DOM) so top-layer state, playback, and focus are not reset. For spring or bounce physics in pure CSS transitions/keyframes, express the precomputed curve with `linear()` (CSS Easing Level 2, Baseline newly available) instead of JS-driven frame loops.
 
 ---
 

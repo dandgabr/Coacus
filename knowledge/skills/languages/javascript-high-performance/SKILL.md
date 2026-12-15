@@ -7,7 +7,7 @@ description: "Specialist in JavaScript Performance based on Hands-On JavaScript 
 
 This skill guides the AI to act as a specialist in **JavaScript performance**, covering everything from profiling with browser tools to code architecture (mutability, streams, workers, data formats, and WASM), based on *Hands-On JavaScript High Performance* (Justin Scherer, Packt).
 
-> 📖 **Canonical reference**: see [references/js-high-performance-book-guide.md](references/js-high-performance-book-guide.md) for the chapter-by-chapter summary of the book and [examples/performance-patterns.md](examples/performance-patterns.md) for the practical patterns.
+> 📖 **Canonical reference**: see [references/js-high-performance-book-guide.md](references/js-high-performance-book-guide.md) for the chapter-by-chapter summary of the book, [references/modern-js-primitives.md](references/modern-js-primitives.md) for modern ECMAScript/Web Platform primitives (`structuredClone`, copying array methods, `AbortSignal.timeout`/`any`, `Temporal`, streaming `TextDecoder`, `replaceChildren`), and [examples/performance-patterns.md](examples/performance-patterns.md) for the practical patterns.
 
 ---
 
@@ -197,6 +197,7 @@ function getCached(key) {
 ## 🔗 Integration with Other Skills
 
 - [latency-engineering](../../engineering/practices/latency-engineering/SKILL.md): latency laws, tail latency, and elimination of unnecessary work applied to the web.
+- [web-performance-cwv](../../engineering/practices/web-performance-cwv/SKILL.md): Core Web Vitals (LCP, INP, CLS), resource prioritization, and main-thread responsiveness budgets.
 - [code-optimizer](../../roles/code-optimizer/SKILL.md): the algorithm → structure → runtime → parallelism hierarchy applied to JS applications.
 - [webassembly](../webassembly/SKILL.md): Wasm as the ultimate destination for hot paths (Emscripten, wasm-pack, SharedArrayBuffer/Atomics).
 - [framework-react](../../frameworks/framework-react/SKILL.md): state immutability, memoization, and re-renders in the React ecosystem.

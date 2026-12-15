@@ -138,4 +138,4 @@ processing inventory, legal basis review and statutory records. Use
 `brazil-eca-digital` for products used or likely to be accessed by children
 and adolescents in Brazil and relevant age-restricted features.
 
-For a SaaS or website privacy review, use [applicability and telemetry](references/saas-applicability-and-telemetry.md). Keep legal scope and provider facts here; operational consent and erasure evidence belongs to [consent automation](../consent-dsr-automation/SKILL.md).
+For a SaaS or website privacy review, use [applicability and telemetry](references/saas-applicability-and-telemetry.md) and [browser privacy primitives](references/browser-privacy-primitives.md) (CHIPS partitioned cookies, FedCM, `Permissions-Policy`, `Referrer-Policy`, UA Client Hints, third-party embed façades, `Clear-Site-Data`, and experimental PEPC). Keep legal scope and provider facts here; operational consent and erasure evidence belongs to [consent automation](../consent-dsr-automation/SKILL.md).

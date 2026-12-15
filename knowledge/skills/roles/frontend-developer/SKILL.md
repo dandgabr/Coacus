@@ -179,6 +179,7 @@ useEffect(() => {
 - **Global Session State**: Limited to user preferences (theme, language, authentication) via modular Context or lightweight atomic stores (Zustand).
 
 ### 3.2. Rigorous Core Web Vitals Optimization
+For deep CWV budgets, resource prioritization, speculatively prerendered navigation, and INP/LoAF diagnostics, consult [web-performance-cwv](../../engineering/practices/web-performance-cwv/SKILL.md).
 - **LCP (Largest Contentful Paint < 2.5s)**:
   - Never apply `loading="lazy"` to the main Hero image (Above the Fold). Use `priority` and preloading (`<link rel="preload">`).
   - Load critical fonts with `font-display: swap` and preconnect to the font domains.
@@ -211,7 +212,9 @@ useEffect(() => {
 - **Contract Typing**: Shares strict type schemas and interfaces with [lang-typescript](../../languages/lang-typescript/SKILL.md).
 - **Service Consumption**: Resilient integration with REST APIs ([framework-rest-api](../../frameworks/framework-rest-api/SKILL.md)) or gRPC-Web ([framework-grpc](../../frameworks/framework-grpc/SKILL.md)).
 - **Code Reuse**: Applies the modularity and non-duplication rules of [clean-code-reusability](../../engineering/practices/clean-code-reusability/SKILL.md).
-- **Code Security**: XSS prevention with rigorous sanitization via [appsec-owasp-asvs](../../security/appsec/appsec-owasp-asvs/SKILL.md).
+- **Modern Web Platform UI**: Native HTML/CSS primitives (popover, `<dialog>`, anchor positioning, container queries, native controls) in [modern-web-platform-ui](../../engineering/practices/modern-web-platform-ui/SKILL.md).
+- **Core Web Vitals & Loading Performance**: LCP, INP, CLS, and browser scheduling budgets in [web-performance-cwv](../../engineering/practices/web-performance-cwv/SKILL.md).
+- **Code & Browser Security**: XSS prevention and rigorous sanitization via [appsec-owasp-asvs](../../security/appsec/appsec-owasp-asvs/SKILL.md), and browser-native defenses (Trusted Types, Sanitizer API, CSP, Fetch Metadata, isolation headers) in [browser-platform-security](../../security/appsec/browser-platform-security/SKILL.md).
 - **Scroll Motion**: ScrollTrigger, Lenis, CSS scroll timelines, sticky and snap mechanics in [ui-scroll-driven-motion](../../domains/design/ui-scroll-driven-motion/SKILL.md).
 - **State & Layout Transitions**: View Transitions, FLIP, skeletons and auto-height reveals in [ui-state-layout-transitions](../../domains/design/ui-state-layout-transitions/SKILL.md).
 - **Text Effects**: Accessible SplitText, stagger, scramble, typewriter and ticker recipes in [text-effect-recipes](../../domains/design/ui-motion-interaction/references/text-effect-recipes.md).

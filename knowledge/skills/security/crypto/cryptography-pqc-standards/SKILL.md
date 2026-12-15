@@ -92,3 +92,12 @@ openssl x509 -in server.crt -noout -text -certopt no_pubkey,no_sigdump
 3. **Hybrid Classical + PQC Schemes**:
    - Secure transition in TLS 1.3 combining a traditional group with a PQC KEM to guarantee confidentiality against *"Harvest Now, Decrypt Later"* attacks without breaking legacy compatibility.
    - Standardized hybrid groups: `X25519MLKEM768` (0x11EC), `SecP256r1MLKEM768` (0x11EB), `SecP384r1MLKEM1024` (0x11ED). The shared-secret combiner follows SP 800-227 (concatenate and derive via HKDF).
+
+### 5.1 Browser WebCrypto PQC (Experimental / Limited Support)
+
+W3C WebCrypto modern algorithm extensions (`resolved 2026-12-15`, W3C WebCrypto Modern Algorithms / PQC drafts — **experimental, limited browser support, not Baseline**) introduce client-side PQC primitives:
+
+- **Target algorithms**: hybrid key encapsulation (`MLKEM768-X25519`) for confidentiality and `ML-DSA-65` for digital signatures.
+- **Explicit key formats**: use `'raw-public'` and `'raw-seed'` formats for key import/export (avoiding ambiguous raw encodings and keeping ML-DSA/ML-KEM private keys in compact 32/64-byte seed form per FIPS 203/204).
+- **Capability detection**: always probe availability with `SubtleCrypto.supports()` (feature-detected) before attempting PQC operations, and retain a classical or server-negotiated fallback.
+- **Authenticated envelope headers**: bind protocol version, algorithm identifier, and recipient/context metadata into the AEAD Additional Authenticated Data (AAD) using unambiguous **length-prefixed encoding** to prevent algorithm-substitution and cross-context replay attacks.

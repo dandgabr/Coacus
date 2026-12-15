@@ -121,6 +121,7 @@ chain.invoke({...})
 
 ## 🔗 Integration with Other Skills
 
+- For on-device Browser Built-in AI (`LanguageModel`, `Summarizer`, `Translator`, `LanguageDetector`) and WebMCP client-side tools (Early Preview / Desktop-Only), see [browser-ai-and-webmcp.md](references/browser-ai-and-webmcp.md).
 - For MLOps/LLMOps pipelines and deployment, see [ai-llm-engineering-rag](../ai-llm-engineering-rag/SKILL.md).
 - For embeddings and ANN indexes, see [vector-databases](../../../data/vector-databases/SKILL.md).
 - For LLM/agent security, see [ai-llm-slm-security](../../../security/ai/ai-llm-slm-security/SKILL.md) and [ai-agentic-security](../../../security/ai/ai-agentic-security/SKILL.md).

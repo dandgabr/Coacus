@@ -73,3 +73,14 @@ picklescan --path /path/to/model/
    - Measurement of bias and stereotype scores with the **StereoSet** and **Jigsaw Toxic Comments** datasets.
 4. **Exaggerated Safety (Over-refusal) Auditing**:
    - Verification of whether the model refuses valid benign requests because of simplistic keyword filters.
+
+---
+
+## 🌐 4. On-Device / Browser Built-in AI Threats
+
+Browser-managed local inference (`LanguageModel`, `Summarizer`, `Translator`, W3C WebML CG early preview, `resolved 2026-12-15`) shifts model execution into the client origin and introduces distinct client-side risks:
+
+- **Streaming chunk-split XSS (LLM05)**: incremental token chunks can assemble an HTML/script payload across chunk boundaries. **Never** append streaming model chunks to `innerHTML` or `insertAdjacentHTML`; render plain text via `textContent`, or parse and sanitize the combined Markdown/HTML output through a vetted sanitizer / Trusted Types policy.
+- **Silent privacy regression on cloud/polyfill fallbacks (LLM02)**: if a feature advertises on-device/private processing, silently falling back to a remote cloud LLM API when `availability()` is `"unavailable"` violates user privacy expectations and may breach data-residency or PII policies. Gate remote fallbacks behind explicit user disclosure and consent.
+- **`localStorage` chat-history PII exposure**: persisting prompts or model responses in `localStorage` leaves sensitive user data unencrypted on disk and readable by any same-origin XSS or shared-device user. Keep ephemeral transcripts in memory, avoid storing sensitive PII in web storage, and purge state on logout (`Clear-Site-Data`).
+- **`Permissions-Policy` iframe gating**: restrict Built-in AI APIs via `Permissions-Policy` and iframe `allow` attributes so untrusted third-party embeds cannot consume local GPU/model resources or probe on-device AI availability.

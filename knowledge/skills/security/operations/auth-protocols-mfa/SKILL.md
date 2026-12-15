@@ -130,6 +130,7 @@ NIST SP 800-63-4 (final, supersedes SP 800-63-3) classifies authentication facto
   - *User Presence (UP)*: Requires a physical touch on the device to prove human presence.
   - *User Verification (UV)*: Requires a PIN or local biometrics on the authenticator to release the key (guarantees full MFA in a single FIDO2 flow).
   - *Resident Key / Discoverable Credential*: Allows login without typing a username (passwordless).
+- **Lifecycle & WebAuthn Level 3 Patterns**: For `getClientCapabilities()`, JSON parsing helpers, Passkeys Signal API (`signalUnknownCredential`, `signalAllAcceptedCredentials`, `signalCurrentUserDetails`), Conditional Create, immediate mediation, step-up `allowCredentials` account binding, and PQC ML-DSA COSE IDs (`-48`/`-49`/`-50`), see [webauthn-passkeys-lifecycle.md](references/webauthn-passkeys-lifecycle.md).
 
 ---
 

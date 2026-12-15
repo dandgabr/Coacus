@@ -25,6 +25,7 @@ This skill guides the AI to identify, exploit-in-a-lab and remediate the injecti
 ### 1.3 XSS (Cross-Site Scripting)
 - **Reflected, stored and DOM-based**. Prevention is contextual output encoding plus a strict Content-Security-Policy with nonces; sanitize rich HTML with a vetted library on the server.
 - DOM XSS lives entirely in the browser: audit sinks such as `innerHTML`, `eval` and `location` assignment.
+- For browser-native DOM XSS defenses — the HTML Sanitizer API (`setHTML()`) and Trusted Types enforcement (`require-trusted-types-for 'script'`) — see [browser-platform-security](../browser-platform-security/SKILL.md).
 
 ### 1.4 CSRF (Cross-Site Request Forgery)
 - Use SameSite cookies, per-session anti-CSRF tokens, and origin/Referer checks on state-changing requests.
@@ -33,6 +34,7 @@ This skill guides the AI to identify, exploit-in-a-lab and remediate the injecti
 ### 1.5 SSRF (Server-Side Request Forgery)
 - An attacker makes the server issue a request to an internal or metadata endpoint.
 - Prevention: allowlist destinations, block link-local and private ranges, disable redirects, and require IMDSv2-style authenticated metadata. SSRF in the cloud frequently escalates to credential theft.
+- **Distinction from Browser Local Network Access (LNA)**: server-side SSRF abuses the *application server's* network position, whereas LNA (formerly Private Network Access) governs *browser-initiated* requests from public web origins to loopback or private-network hosts (requiring explicit user permission / preflight controls on the client).
 
 ### 1.6 HTTP Request Smuggling
 - Arises from disagreement between front-end and back-end parsers over `Content-Length` and `Transfer-Encoding`. Prevention is a normalized, hardened proxy and rejection of ambiguous framing.

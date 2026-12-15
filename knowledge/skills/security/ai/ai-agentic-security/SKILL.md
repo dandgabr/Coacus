@@ -53,6 +53,18 @@ Map these to **MITRE ATLAS** (for example, AI Agent Tool Poisoning) and to the *
 - **Agent-to-agent (A2A)** communication needs authentication and authorization of the peer, plus schema validation of the messages.
 - Apply the four-layer test model: reasoning, tool execution, infrastructure, and inter-agent communication.
 
+### WebMCP (Browser-Native Client-Side Tools — Early Preview)
+
+WebMCP (`document.modelContext` / `<form toolname>`, W3C WebML CG early preview, `resolved 2026-12-15`) runs client-side tools inside the user's live browser tab and requires explicit threat controls:
+
+- **Ambient authenticated session (lethal trifecta)**: browser tools execute with the user's active cookies, tokens, and session state alongside untrusted page content and network/navigation egress. Never expose high-privilege or state-mutating actions without explicit user confirmation and server-side authorization.
+- **Advisory-only hints**: `consequentialHint` and `readOnlyHint` are UI/agent hints, **not** security enforcement mechanisms. Never rely on hints to prevent side effects or enforce access control.
+- **Mandatory `execute()` input validation**: validate every argument inside `execute()` (types, bounds, allowlists, and CSRF/session checks) independently of the JSON schema or model output.
+- **Prohibit `toolautosubmit` on destructive/financial actions**: declarative `<form toolname>` tools MUST NOT use `toolautosubmit` for deletes, payments, permission changes, or external sends.
+- **Cross-origin iframe trust boundaries**: enforce strict `exposedTo` / `fromOrigins` scoping so untrusted embedded frames cannot invoke or hijack host-page tools.
+- **Untrusted output tagging**: mark tool responses that include user-generated or external content with `untrustedContentHint: true` so consuming agents treat them as data, not instructions.
+- **Ban `annotations.debugging: true` in production**: strip or reject debugging annotations before release so internal prompts, state dumps, or diagnostic traces are never leaked to browser agents.
+
 ### ISO/IEC 27090:2026 Context
 
 Use ISO/IEC 27090:2026 as lifecycle security guidance for the AI system that
@@ -77,3 +89,4 @@ Moving release pins in this skill were resolved on the dates recorded below:
 
 - **OWASP Top 10 for Agentic Applications 2026** (verified; resolved 2026-09-20) — [OWASP GenAI](https://genai.owasp.org/)
 - **ISO/IEC 27090:2026** (published edition and public scope verified 2026-10-19) — [ISO](https://www.iso.org/standard/27090)
+- **WebMCP (W3C WebML CG Early Preview)** (`resolved 2026-12-15`) — https://github.com/webmachinelearning/webmcp
