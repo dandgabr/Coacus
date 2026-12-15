@@ -46,6 +46,29 @@ PIN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("slsa", re.compile(r"\bSLSA\s+v?\d+(?:\.\d+)?")),
     ("sbom", re.compile(r"\b(?:CycloneDX|SPDX)\s+v?\d+(?:\.\d+)?")),
     ("pci", re.compile(r"\bPCI\s+DSS\s+v?\d+(?:\.\d+)?")),
+    (
+        "browser-support",
+        re.compile(
+            r"\b(?:"
+            r"Baseline\s+(?:newly\s+available|widely\s+available|limited\s+availability|20\d{2})"
+            r"|(?:only\s+supported|not\s+(?:yet\s+)?supported|unsupported)\s+in\s+"
+            r"(?:Chrome|Chromium|Safari|Firefox|Edge|WebKit|Blink|Gecko)"
+            r"|(?:Chrome|Chromium|Safari|Firefox|Edge|WebKit|Blink|Gecko)\s*[- ]only"
+            r")\b",
+            re.IGNORECASE,
+        ),
+    ),
+)
+
+# Legitimate non-browser uses of the word "baseline" that must never trigger
+# browser-support freshness warnings.
+BASELINE_EXCLUSIONS = re.compile(
+    r"\b(?:"
+    r"baseline\s+(?:metrics?|performance|benchmarks?|measurements?|latency|throughput|scores?)"
+    r"|vertical-align\s*:\s*baseline"
+    r"|(?:security|control|hardening|configuration|compliance|os)\s+baseline"
+    r")\b",
+    re.IGNORECASE,
 )
 
 # Evidence that the pin was resolved in this corpus: a source anchor or an
@@ -53,7 +76,8 @@ PIN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 # edition and URL on adjacent lines).
 ANCHOR = re.compile(
     r"(https?://|resolved\s+\d{4}-\d{2}-\d{2}|rfc-editor|nist\.gov|iso\.org"
-    r"|owasp\.org|pcisecuritystandards\.org|github\.com)",
+    r"|owasp\.org|pcisecuritystandards\.org|github\.com"
+    r"|caniuse\.com|developer\.mozilla\.org|web\.dev)",
     re.IGNORECASE,
 )
 CONTEXT_LINES = 3
@@ -96,7 +120,8 @@ def _clean(text: str) -> str:
     """
     lines = text.splitlines()
     cleaned: list[str] = []
-    in_fence = False
+    fence_char: str | None = None
+    fence_len = 0
     in_front = False
     for index, line in enumerate(lines):
         bare = line.strip()
@@ -109,15 +134,38 @@ def _clean(text: str) -> str:
             if bare == "---":
                 in_front = False
             continue
-        if bare.startswith("```"):
-            in_fence = not in_fence
-            cleaned.append("")
-            continue
-        if in_fence:
+        if fence_char is None:
+            m_open = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+            if m_open and not (m_open.group(1)[0] == "`" and "`" in m_open.group(2)):
+                fence_char = m_open.group(1)[0]
+                fence_len = len(m_open.group(1))
+                cleaned.append("")
+                continue
+        else:
+            if re.match(rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$", line):
+                fence_char = None
+                fence_len = 0
             cleaned.append("")
             continue
         cleaned.append(re.sub(r"`[^`]*`", " ", line))
     return "\n".join(cleaned)
+
+
+def _is_excluded_baseline(kind: str, text: str, match: re.Match[str]) -> bool:
+    """Return True if a browser-support match overlaps a legitimate baseline phrase."""
+    if kind != "browser-support":
+        return False
+    line_start = text.rfind("\n", 0, match.start()) + 1
+    line_end = text.find("\n", match.end())
+    if line_end == -1:
+        line_end = len(text)
+    line_text = text[line_start:line_end]
+    rel_start = match.start() - line_start
+    rel_end = match.end() - line_start
+    for excl in BASELINE_EXCLUSIONS.finditer(line_text):
+        if excl.start() < rel_end and excl.end() > rel_start:
+            return True
+    return False
 
 
 def _line_of(text: str, pos: int) -> int:
@@ -158,6 +206,8 @@ def warnings(root: Path) -> list[str]:
         lines = text.splitlines()
         for kind, pattern in PIN_PATTERNS:
             for match in pattern.finditer(text):
+                if _is_excluded_baseline(kind, text, match):
+                    continue
                 line = _line_of(text, match.start())
                 if _anchored(lines, line):
                     continue
@@ -203,6 +253,8 @@ def report(root: Path, include_references: bool = False) -> list[str]:
             lines = text.splitlines()
             for kind, pattern_ in PIN_PATTERNS:
                 for match in pattern_.finditer(text):
+                    if _is_excluded_baseline(kind, text, match):
+                        continue
                     line = _line_of(text, match.start())
                     if _is_unverified(lines, line):
                         status = "unverified"

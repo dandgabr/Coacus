@@ -29,6 +29,8 @@ Use [writing for agents](references/writing-for-agents.md) for pointer quality, 
 - Add examples or scripts only when they teach or reliably perform a repeated operation. Follow the repository's runtime and portability constraints.
 - Define a concept in one place. Replace duplicate passages with a discoverable owner link; do not scatter one procedure among unrelated files.
 - Preserve style-specific knowledge and actual task permissions. General taste advice does not override functional requirements or the product's chosen visual language.
+- **Course-Correction Delta:** Cut textbook explanations models already know. Prioritize non-obvious pitfalls, edge cases and recurring failure modes using minimal `❌ BROKEN` / `✅ CORRECT` snippets paired with a brief *why* comment explaining the consequence.
+- **Upfront Sibling Disambiguation:** When a skill overlaps with adjacent primitives, modes or sibling skills, place the "when to use X vs. Y" decision fork before Section 1 and before the first code block so the reader selects the right path before anchoring on an example.
 
 A complete review can conclude `no-change` with a reason. Appending the same generic checklist to every skill is not a complete review.
 

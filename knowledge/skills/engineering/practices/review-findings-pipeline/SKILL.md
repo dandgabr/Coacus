@@ -55,6 +55,27 @@ parallel, validate each finding adversarially, and report only what survives.
    [evidence standard](../../../../../docs/standards/evidence.md).
 5. **Threshold and gating.** Report only findings scored **80 or above**, with one strict exception: verified Critical and High security vulnerabilities (P0/P1) backed by clear proof or reproducer must never be filtered out solely by confidence score.
 
+## Two-stage static matcher + verifier rubric
+
+When a review pairs deterministic candidate discovery (regex, AST, or structural
+queries) with LLM verification, define an explicit contract per rule so the
+verifier applies repeatable criteria instead of ad-hoc judgment:
+
+- **Stage A — Static candidate matcher:** High-recall, cheap pattern match that
+  emits candidate locations and surrounding context without claiming a defect.
+- **Stage B — `VerifierRubric`:** Each rule carries two explicit lists evaluated
+  by the isolated validator in stage 2:
+  - `keepWhen` — concrete conditions that confirm the candidate is a real issue
+    (for example, the legacy API is on a hot path or lacks a required guard).
+  - `dropWhen` — concrete false-positive exemptions that immediately dismiss the
+    candidate (for example, the match lives inside a compatibility shim,
+    migration test, or documented opt-out).
+- **Replacement boundaries (`replaces` / `doesNotReplace`):** For modernization
+  or migration rules, declare what the recommended replacement actually covers
+  (`replaces`) and where the legacy pattern must remain (`doesNotReplace`). A
+  candidate that falls under `doesNotReplace` is dropped rather than flagged,
+  preventing harmful or out-of-scope rewrites.
+
 ## Do NOT flag
 
 - Pre-existing issues.

@@ -69,7 +69,7 @@ When assessing a project's progress and maturity, monitor the following formal K
 
 ## 📝 Bug Report Template
 
-```markdown
+````markdown
 ### 🐛 [BUG] Failure to apply progressive discount for multiple items
 
 **ID**: BUG-2026-042 | **Severity**: High | **Priority**: High | **Risk Level**: High
@@ -97,7 +97,7 @@ The system calculates only a 10% discount (Total: R$ 900.00), because the bounda
   "response": { "discountApplied": 0.10, "finalTotal": 900.0 }
 }
 ```
-```
+````
 
 ---
 

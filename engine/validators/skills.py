@@ -15,18 +15,89 @@ Description length is enforced by :mod:`engine.validators.skill_quality`.
 from __future__ import annotations
 
 import re
+import unicodedata
 from pathlib import Path
 
 from engine.frontmatter import FrontmatterError, parse
 
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+?)(?:\s+\"[^\"]*\")?\)")
-SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "tel:", "#")
+SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "tel:")
+_FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+_ATX_HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
+_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
+_HTML_TAG = re.compile(r"<[^>]+>")
+_INLINE_CODE = re.compile(r"`[^`]*`")
+_EMPHASIS_EDGE_UNDERSCORE = re.compile(r"(?<!\w)_|_(?!\w)")
 # root -> allowed depth (number of parts from the root to the skill dir)
 SKILL_ROOTS: dict[str, tuple[int, ...]] = {
     "knowledge/skills": (2, 3),  # <category>[/<subcategory>]/<skill>
     "methodology/workflows": (1,),  # <skill>
 }
+
+
+def _strip_fenced_blocks(body: str) -> str:
+    """Blank out fenced code blocks (``` and ~~~) while preserving line count."""
+    out: list[str] = []
+    fence_char: str | None = None
+    fence_len = 0
+    for line in body.splitlines():
+        if fence_char is None:
+            match = _FENCE_OPEN.match(line)
+            if match:
+                fence, info = match.groups()
+                if not (fence[0] == "`" and "`" in info):
+                    fence_char = fence[0]
+                    fence_len = len(fence)
+                    out.append("")
+                    continue
+            out.append(line)
+        else:
+            close_re = rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$"
+            if re.match(close_re, line):
+                fence_char = None
+                fence_len = 0
+            out.append("")
+    return "\n".join(out)
+
+
+def _github_slug(heading: str) -> str:
+    """Generate a GitHub-flavored Markdown heading slug."""
+    text = _MD_LINK.sub(r"\1", heading.strip())
+    text = _HTML_TAG.sub("", text)
+    text = text.replace("`", "")
+    text = text.replace("**", "").replace("__", "").replace("~~", "").replace("*", "")
+    text = _EMPHASIS_EDGE_UNDERSCORE.sub("", text)
+    text = text.lower()
+    kept: list[str] = []
+    for ch in text:
+        cat = unicodedata.category(ch)
+        if ch in (" ", "-", "_") or cat.startswith(("L", "N")):
+            kept.append(ch)
+    return "".join(kept).replace(" ", "-")
+
+
+def _heading_slugs(body: str) -> set[str]:
+    """Return all GitHub-style heading slugs in ``body``, ignoring fenced blocks."""
+    slugs: set[str] = set()
+    counts: dict[str, int] = {}
+    for line in _strip_fenced_blocks(body).splitlines():
+        match = _ATX_HEADING.match(line)
+        if not match:
+            continue
+        base = _github_slug(match.group(1))
+        if not base:
+            continue
+        if base not in slugs:
+            counts[base] = 0
+            slugs.add(base)
+        else:
+            idx = counts.get(base, 0) + 1
+            while f"{base}-{idx}" in slugs:
+                idx += 1
+            counts[base] = idx
+            slugs.add(f"{base}-{idx}")
+    return slugs
 
 
 def _root_for(source: Path, root: Path) -> tuple[str, Path] | None:
@@ -140,11 +211,23 @@ def validate(root: Path) -> list[str]:
         if not str(doc.meta.get("description", "")).strip():
             errors.append(f"{rel}: 'description' is required")
 
-        for link in LINK.findall(doc.body):
+        prose_body = _INLINE_CODE.sub("", _strip_fenced_blocks(doc.body))
+        slugs: set[str] | None = None
+        for link in LINK.findall(prose_body):
             if link.startswith(SKIP_LINK_PREFIXES):
                 continue
-            target = (source.parent / link.split("#", 1)[0]).resolve()
-            if link.split("#", 1)[0] and not target.exists():
+            if link.startswith("#"):
+                anchor = link[1:].strip().lower()
+                if not anchor:
+                    continue
+                if slugs is None:
+                    slugs = _heading_slugs(doc.body)
+                if anchor not in slugs:
+                    errors.append(f"{rel}: broken internal anchor link: {link}")
+                continue
+            path_part = link.split("#", 1)[0]
+            target = (source.parent / path_part).resolve()
+            if path_part and not target.exists():
                 errors.append(f"{rel}: broken local link: {link}")
     return errors
 
