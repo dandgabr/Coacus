@@ -302,9 +302,115 @@ def _verdict_pass(text: str) -> bool | None:
     return match.group(1).upper() == "PASS" if match else None
 
 
+def validate_transcript_calibration(root: Path) -> list[str]:
+    """Validate optional golden_transcript (100% pass) and antipattern_transcript (0% pass)."""
+    errors: list[str] = []
+    for path in scenario_validator.discover(root):
+        try:
+            scenario = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        if not isinstance(scenario, dict):
+            continue
+        rel = path.relative_to(root).as_posix()
+        if "golden_transcript" in scenario:
+            golden = scenario["golden_transcript"]
+            if not isinstance(golden, str):
+                errors.append(f"{rel}: 'golden_transcript' must be a string")
+            else:
+                checks = _apply_checks(scenario, golden)
+                if not checks:
+                    errors.append(f"{rel}: 'golden_transcript' requires at least one check")
+                else:
+                    failed = [c["value"] for c in checks if not c["passed"]]
+                    if failed:
+                        errors.append(
+                            f"{rel}: golden_transcript failed deterministic check(s): {failed}"
+                        )
+        if "antipattern_transcript" in scenario:
+            antipattern = scenario["antipattern_transcript"]
+            if not isinstance(antipattern, str):
+                errors.append(f"{rel}: 'antipattern_transcript' must be a string")
+            else:
+                checks = _apply_checks(scenario, antipattern)
+                if not checks:
+                    errors.append(f"{rel}: 'antipattern_transcript' requires at least one check")
+                else:
+                    passed = [c["value"] for c in checks if c["passed"]]
+                    if passed:
+                        errors.append(
+                            f"{rel}: antipattern_transcript unexpectedly passed check(s): {passed}"
+                        )
+    return errors
+
+
+_DEFAULT_GUIDANCE_TOOL_RE = re.compile(
+    r"(?:coacus-catalog|coacus_route|coacus_skill_search|SKILL\.md)",
+    re.IGNORECASE,
+)
+
+
+def summarize_paired(records: list[dict]) -> dict:
+    """Compute paired unguided-vs-guided summary metrics and diagnostic flags."""
+    total = len(records)
+    if total == 0:
+        return {
+            "total": 0,
+            "unguidedPassRate": 0.0,
+            "guidedPassRate": 0.0,
+            "netDelta": 0.0,
+            "toolActivationRate": 0.0,
+            "skillUsageRate": 0.0,
+            "diagnostics": [],
+        }
+
+    unguided_rate = sum(1 for r in records if r.get("unguided_passed")) / total
+    guided_rate = sum(1 for r in records if r.get("guided_passed")) / total
+    tool_rate = sum(1 for r in records if r.get("tool_activated")) / total
+    skill_rate = sum(1 for r in records if r.get("skill_used")) / total
+
+    diagnostics: list[str] = []
+    if unguided_rate >= 0.8:
+        diagnostics.append("HIGH_UNGUIDED_PASS_RATE")
+    if tool_rate < 0.5:
+        diagnostics.append("MISSING_GUIDANCE_TOOL")
+    if skill_rate < 0.5:
+        diagnostics.append("MISSING_EXPECTED_GUIDE")
+    if guided_rate < 0.5:
+        diagnostics.append("LOW_GUIDED_PASS_RATE")
+
+    return {
+        "total": total,
+        "unguidedPassRate": round(unguided_rate, 4),
+        "guidedPassRate": round(guided_rate, 4),
+        "netDelta": round(guided_rate - unguided_rate, 4),
+        "toolActivationRate": round(tool_rate, 4),
+        "skillUsageRate": round(skill_rate, 4),
+        "diagnostics": diagnostics,
+    }
+
+
+def _detect_guidance_signals(scenario: dict, transcript: str) -> tuple[bool, bool]:
+    """Detect whether the guided transcript activated a guidance tool and used the expected guide."""
+    tool_pattern = scenario.get("guidance_tool_pattern")
+    if isinstance(tool_pattern, str) and tool_pattern:
+        tool_activated = re.search(tool_pattern, transcript) is not None
+    else:
+        tool_activated = _DEFAULT_GUIDANCE_TOOL_RE.search(transcript) is not None
+
+    expected_guide = scenario.get("expected_guide") or scenario.get("expected_skill")
+    if isinstance(expected_guide, str) and expected_guide:
+        skill_used = expected_guide.lower() in transcript.lower()
+    else:
+        skill_used = tool_activated
+    return tool_activated, skill_used
+
+
 def cmd_validate(root: Path) -> int:
     """Statically validate every eval scenario; return non-zero on any error."""
     errors = scenario_validator.validate(root)
+    if not errors:
+        errors.extend(validate_transcript_calibration(root))
     if errors:
         print(f"{len(errors)} scenario error(s):")
         for error in errors:
@@ -315,10 +421,12 @@ def cmd_validate(root: Path) -> int:
 
 
 def cmd_run(root: Path, scenario_id: str | None, judge_cmd: str | None, judge_agent: bool,
-            timeout: float, harness: str | None = None) -> int:
+            timeout: float, harness: str | None = None, paired: bool = False) -> int:
     """Run scenarios live and report check/judge results; fail if any did not pass."""
     # Fail fast on invalid scenarios (same contract as the static gate).
     errors = scenario_validator.validate(root)
+    if not errors:
+        errors.extend(validate_transcript_calibration(root))
     if errors:
         print("cannot run: scenario validation failed")
         for error in errors:
@@ -338,11 +446,28 @@ def cmd_run(root: Path, scenario_id: str | None, judge_cmd: str | None, judge_ag
     selected = {scenario_id: scenarios[scenario_id]} if scenario_id else scenarios
 
     all_passed = True
+    paired_records: list[dict] = []
     for sid, scenario in selected.items():
         if harness:
             # Override the scenario's harness so one scenario can be exercised
             # against any locally installed live CLI.
             scenario = {**scenario, "harness": harness}
+
+        if paired:
+            unguided_scenario = {
+                **scenario,
+                "prompt": str(scenario.get("unguided_prompt") or scenario["prompt"]),
+            }
+            u_transcript, u_status = _run_harness(unguided_scenario, timeout, clis)
+            u_checks = _apply_checks(scenario, u_transcript)
+            u_passed = u_status == "OK" and all(c["passed"] for c in u_checks)
+            if u_passed:
+                u_judge = _judge(scenario, u_transcript, judge_cmd, judge_agent, clis)
+                if u_judge.get("passed") is not None:
+                    u_passed = u_passed and u_judge["passed"]
+            else:
+                u_judge = {"mode": "skipped", "verdict": "skipped", "passed": None}
+
         transcript, status = _run_harness(scenario, timeout, clis)
         checks = _apply_checks(scenario, transcript)
         passed = status == "OK" and all(c["passed"] for c in checks)
@@ -354,7 +479,8 @@ def cmd_run(root: Path, scenario_id: str | None, judge_cmd: str | None, judge_ag
         if judge.get("passed") is not None:
             passed = passed and judge["passed"]
         all_passed = all_passed and passed
-        print(json.dumps({
+
+        payload = {
             "scenario": sid,
             "harness": scenario["harness"],
             "status": status,
@@ -362,7 +488,30 @@ def cmd_run(root: Path, scenario_id: str | None, judge_cmd: str | None, judge_ag
             "checks": checks,
             "judge": {**judge, "verdict": _redact(str(judge.get("verdict", "")))},
             "transcript_excerpt": _redact(transcript),
-        }, indent=2))
+        }
+        if paired:
+            tool_activated, skill_used = _detect_guidance_signals(scenario, transcript)
+            paired_records.append(
+                {
+                    "scenario": sid,
+                    "unguided_passed": u_passed,
+                    "guided_passed": passed,
+                    "tool_activated": tool_activated,
+                    "skill_used": skill_used,
+                }
+            )
+            payload["unguided"] = {
+                "status": u_status,
+                "passed": u_passed,
+                "checks": u_checks,
+                "judge": {**u_judge, "verdict": _redact(str(u_judge.get("verdict", "")))},
+            }
+            payload["tool_activated"] = tool_activated
+            payload["skill_used"] = skill_used
+        print(json.dumps(payload, indent=2))
+
+    if paired:
+        print(json.dumps({"paired_summary": summarize_paired(paired_records)}, indent=2))
     return 0 if all_passed else 1
 
 
@@ -378,13 +527,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--judge-cmd", help="command reading the transcript JSON on stdin")
     parser.add_argument("--judge-agent", action="store_true", help="unsupported; requested agent judgment fails closed")
     parser.add_argument("--timeout", type=float, default=300.0)
+    parser.add_argument(
+        "--paired",
+        action="store_true",
+        help="run unguided vs guided paired evaluation and emit summary metrics/diagnostics",
+    )
     args = parser.parse_args(argv)
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error('--timeout must be finite and positive')
     if args.action == "validate":
         return cmd_validate(ROOT)
     return cmd_run(
-        ROOT, args.scenario, args.judge_cmd, args.judge_agent, args.timeout, args.harness
+        ROOT,
+        args.scenario,
+        args.judge_cmd,
+        args.judge_agent,
+        args.timeout,
+        args.harness,
+        paired=args.paired,
     )
 
 

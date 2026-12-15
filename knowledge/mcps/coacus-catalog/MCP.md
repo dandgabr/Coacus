@@ -28,7 +28,7 @@ Python standard library and does not scan the installed corpus per request.
 
 ## Tools
 
-- `search`: return up to eight matching skills or agents by query and kind.
+- `search`: return up to ten matching skills or agents by query and kind.
 - `get`: return the full canonical source for one exact skill or agent name.
 - `get_reference`: return one supporting file confined to that capability's
   installed directory.

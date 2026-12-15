@@ -1,0 +1,36 @@
+{"id": "q01", "split": "dev", "lang": "en", "target": "agent", "query": "spring boot rest api microservice"}
+{"id": "q02", "split": "dev", "lang": "en", "target": "agent", "query": "implement post-quantum cryptography with fips 203"}
+{"id": "q03", "split": "dev", "lang": "en", "target": "agent", "query": "run a penetration test on the banking android mobile app"}
+{"id": "q04", "split": "dev", "lang": "en", "target": "agent", "query": "kubernetes pod security rbac cluster hardening"}
+{"id": "q05", "split": "dev", "lang": "en", "target": "agent", "query": "proofread and edit prose clarity for a technical report"}
+{"id": "q06", "split": "dev", "lang": "en", "target": "agent", "query": "view transition with reduced motion fallback"}
+{"id": "q07", "split": "dev", "lang": "en", "target": "agent", "query": "reduce query latency and optimize execution plans in postgres"}
+{"id": "q08", "split": "dev", "lang": "en", "target": "agent", "query": "cloudflare workers d1 r2 wrangler tunnel"}
+{"id": "q09", "split": "dev", "lang": "en", "target": "agent", "query": "reverse engineer binary memory corruption exploitability"}
+{"id": "q10", "split": "dev", "lang": "en", "target": "agent", "query": "analyze malware samples with yara rules and executable forensics"}
+{"id": "q11", "split": "dev", "lang": "en", "target": "skill", "query": "postgresql indexing vacuum query tuning"}
+{"id": "q12", "split": "dev", "lang": "en", "target": "skill", "query": "c4 model architecture mermaid structurizr"}
+{"id": "q13", "split": "dev", "lang": "en", "target": "skill", "query": "owasp asvs secure coding verification"}
+{"id": "q14", "split": "dev", "lang": "en", "target": "skill", "query": "git conventional commits changelog atomic"}
+{"id": "q15", "split": "dev", "lang": "en", "target": "skill", "query": "grpc protocol buffers streaming interceptors"}
+{"id": "q16", "split": "dev", "lang": "en", "target": "skill", "query": "pci dss cardholder data tokenization compliance"}
+{"id": "q17", "split": "dev", "lang": "en", "target": "skill", "query": "vue 3 composition api pinia router"}
+{"id": "q18", "split": "dev", "lang": "en", "target": "skill", "query": "generate cyclonedx and spdx sbom manifests with syft and grype"}
+{"id": "q19", "split": "test", "lang": "en", "target": "agent", "query": "automotive iso 21434 tara vehicle ota"}
+{"id": "q20", "split": "test", "lang": "en", "target": "agent", "query": "scroll driven animation timeline with progressive enhancement"}
+{"id": "q21", "split": "test", "lang": "en", "target": "agent", "query": "medical device fda 524b premarket cybersecurity"}
+{"id": "q22", "split": "test", "lang": "en", "target": "agent", "query": "voip sip webrtc kamailio freeswitch sbc"}
+{"id": "q23", "split": "test", "lang": "en", "target": "agent", "query": "perform stride and pasta threat modeling for a new platform"}
+{"id": "q24", "split": "test", "lang": "en", "target": "agent", "query": "build a moodle lms course plugin supporting scorm lti and xapi"}
+{"id": "q25", "split": "test", "lang": "en", "target": "agent", "query": "scada plc iec 62443 purdue industrial"}
+{"id": "q26", "split": "test", "lang": "en", "target": "agent", "query": "optimize an ats resume and linkedin profile for job interviews"}
+{"id": "q27", "split": "test", "lang": "en", "target": "agent", "query": "quantum circuit qiskit grover vqe"}
+{"id": "q28", "split": "test", "lang": "en", "target": "agent", "query": "threat intelligence mitre att&ck stix taxii misp"}
+{"id": "q29", "split": "test", "lang": "en", "target": "skill", "query": "golang goroutines channels generics effective"}
+{"id": "q30", "split": "test", "lang": "en", "target": "skill", "query": "power bi star schema dax fabric"}
+{"id": "q31", "split": "test", "lang": "en", "target": "skill", "query": "typst digital typography hayagriva bibtex"}
+{"id": "q32", "split": "test", "lang": "en", "target": "skill", "query": "oscal continuous control monitoring ssp poam"}
+{"id": "q33", "split": "test", "lang": "en", "target": "skill", "query": "hashicorp vault dynamic credentials secret rotation"}
+{"id": "q34", "split": "test", "lang": "en", "target": "skill", "query": "quarkus graalvm native image jnosql"}
+{"id": "q35", "split": "test", "lang": "en", "target": "skill", "query": "macos filevault gatekeeper sip endpoint"}
+{"id": "q36", "split": "test", "lang": "en", "target": "skill", "query": "fair quantitative risk loss magnitude"}

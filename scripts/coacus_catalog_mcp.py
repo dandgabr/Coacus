@@ -8,12 +8,17 @@ not scan the corpus on each request; source files are opened only on demand.
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
+import unicodedata
+from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import TextIO
 
-MAX_RESULTS = 8
+MAX_RESULTS = 10
+RRF_K = 60
+_BM25_FIELD_WEIGHTS = {"name": 3.5, "category": 2.0, "tags": 1.5, "description": 1.0}
 SUPPORTED_PROTOCOLS = frozenset(
     {"2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"}
 )
@@ -131,6 +136,137 @@ except ImportError:
         return _parse_frontmatter(text)
 
 
+try:
+    from engine.search import BM25Index, rrf_fuse, strip_accents, tokenize
+except ImportError:
+    # Standalone fallback when coacus_catalog_mcp.py is copied outside the repo.
+    _FALLBACK_STOPWORDS = frozenset(
+        """
+        a o e de da do das dos em no na nos nas um uma uns umas para por com sem
+        que qual quais como onde quando sobre entre ate ao aos se sim nao
+        the an and or of to in on for with without that which how where when
+        about between until if yes no my your our their this these those it its is
+        are be been being was were will would can could should may might do does did
+        me you we they he she them us i
+        """.split()
+    )
+    _FALLBACK_TOKEN_RE = re.compile(r"[a-z0-9][a-z0-9+#./-]*")
+
+    def strip_accents(text: str) -> str:
+        return "".join(
+            ch for ch in unicodedata.normalize("NFKD", text) if not unicodedata.combining(ch)
+        )
+
+    def _english_minimal_stem(token: str) -> str:
+        length = len(token)
+        if length < 4 or not token.isascii() or not token.isalpha() or token[-1] != "s":
+            return token
+        penult = token[-2]
+        if penult in ("u", "s"):
+            return token
+        if penult == "e":
+            if length > 3 and token[-3] == "i" and token[-4] not in ("a", "e"):
+                return token[:-3] + "y"
+            if token[-3] in ("i", "a", "o", "e"):
+                return token
+        return token[:-1]
+
+    def tokenize(text: str, *, stem: bool = True, drop_stopwords: bool = True) -> list[str]:
+        folded = strip_accents(text.lower())
+        out: list[str] = []
+        for raw in _FALLBACK_TOKEN_RE.findall(folded):
+            raw_clean = raw.strip("./-")
+            if not raw_clean:
+                continue
+            if len(raw_clean) >= 2 and (not drop_stopwords or raw_clean not in _FALLBACK_STOPWORDS):
+                norm = _english_minimal_stem(raw_clean) if stem else raw_clean
+                if len(norm) >= 2 and (not drop_stopwords or norm not in _FALLBACK_STOPWORDS):
+                    out.append(norm)
+            if "-" in raw_clean or "/" in raw_clean:
+                for part in re.split(r"[-/]+", raw_clean):
+                    if len(part) < 2 or (drop_stopwords and part in _FALLBACK_STOPWORDS):
+                        continue
+                    norm_part = _english_minimal_stem(part) if stem else part
+                    if len(norm_part) >= 2 and (
+                        not drop_stopwords or norm_part not in _FALLBACK_STOPWORDS
+                    ):
+                        out.append(norm_part)
+        return out
+
+    class BM25Index:  # type: ignore[no-redef]
+        def __init__(self, documents, *, k1: float = 1.2, b: float = 0.75, field_weights=None):
+            self.k1 = float(k1)
+            self.b = float(b)
+            weights = dict(field_weights or {})
+            self._doc_ids: list[str] = []
+            self._doc_tfs: list[dict[str, float]] = []
+            self._doc_lens: list[float] = []
+            df: Counter[str] = Counter()
+            for doc_id, content in documents:
+                tf: dict[str, float] = {}
+                dl = 0.0
+                if isinstance(content, dict):
+                    for field, tokens in content.items():
+                        w = float(weights.get(field, 1.0))
+                        if w <= 0.0:
+                            continue
+                        dl += w * len(tokens)
+                        for tok in tokens:
+                            tf[tok] = tf.get(tok, 0.0) + w
+                else:
+                    dl = float(len(content))
+                    for tok in content:
+                        tf[tok] = tf.get(tok, 0.0) + 1.0
+                self._doc_ids.append(doc_id)
+                self._doc_tfs.append(tf)
+                self._doc_lens.append(dl)
+                for term in tf:
+                    df[term] += 1
+            n = len(self._doc_ids)
+            self._avgdl = (sum(self._doc_lens) / n if n else 1.0) or 1.0
+            self._idf = {
+                t: math.log(1.0 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()
+            }
+
+        def search(self, query_tokens, *, limit: int | None = None):
+            if not query_tokens or not self._doc_ids:
+                return []
+            q_counts = Counter(query_tokens)
+            scored = []
+            for doc_id, tf_map, dl in zip(self._doc_ids, self._doc_tfs, self._doc_lens):
+                if not tf_map:
+                    continue
+                score = 0.0
+                norm_len = 1.0 - self.b + self.b * (dl / self._avgdl)
+                for term, qf in q_counts.items():
+                    tf = tf_map.get(term)
+                    if not tf:
+                        continue
+                    idf = self._idf.get(term, 0.0)
+                    if idf > 0.0:
+                        score += qf * idf * (tf * (self.k1 + 1.0)) / (tf + self.k1 * norm_len)
+                if score > 0.0:
+                    scored.append((doc_id, score))
+            scored.sort(key=lambda item: (-item[1], item[0]))
+            return scored[:limit] if limit is not None and limit >= 0 else scored
+
+    def rrf_fuse(rankings, k: int = 60, weights=None):  # type: ignore[no-redef]
+        scores: dict[str, float] = {}
+        for idx, ranking in enumerate(rankings):
+            weight = 1.0 if weights is None else float(weights[idx])
+            if weight == 0.0:
+                continue
+            seen: set[str] = set()
+            pos = 0
+            for doc_id in ranking:
+                if doc_id in seen:
+                    continue
+                seen.add(doc_id)
+                pos += 1
+                scores[doc_id] = scores.get(doc_id, 0.0) + weight / (k + pos)
+        return dict(sorted(scores.items(), key=lambda item: (-item[1], item[0])))
+
+
 class Catalog:
     """Read the prebuilt index or repository corpus and resolve capability files safely."""
 
@@ -151,6 +287,46 @@ class Catalog:
             self._load_from_repo()
         else:
             raise ValueError(f"cannot read Coacus catalog index at {index_path}")
+        self._build_search_indexes()
+
+    def _build_search_indexes(self) -> None:
+        """Prebuild field-weighted BM25 indexes per kind and across all entries."""
+        docs_by_kind: dict[str, list[tuple[str, dict[str, list[str]]]]] = {
+            "skill": [],
+            "agent": [],
+            "all": [],
+        }
+        self._doc_meta: dict[str, tuple[str, str, dict]] = {}
+        for kind in ("skill", "agent"):
+            for name, row in self._entries[kind].items():
+                doc_key = f"{kind}:{name}"
+                description = str(row.get("description") or "")
+                category = str(row.get("category") or "")
+                raw_tags = row.get("tags")
+                tag_parts: list[str] = []
+                if isinstance(raw_tags, list):
+                    tag_parts.extend(str(t) for t in raw_tags if t)
+                elif isinstance(raw_tags, str) and raw_tags:
+                    tag_parts.append(raw_tags)
+                if kind == "agent":
+                    for skill_name in row.get("skills", []) or []:
+                        tag_parts.append(str(skill_name))
+
+                fields = {
+                    "name": tokenize(name, stem=True, drop_stopwords=True),
+                    "category": tokenize(category, stem=True, drop_stopwords=True),
+                    "tags": tokenize(" ".join(tag_parts), stem=True, drop_stopwords=True),
+                    "description": tokenize(description, stem=True, drop_stopwords=True),
+                }
+                doc = (doc_key, fields)
+                docs_by_kind[kind].append(doc)
+                docs_by_kind["all"].append(doc)
+                self._doc_meta[doc_key] = (kind, name, row)
+
+        self._bm25: dict[str, BM25Index] = {
+            scope: BM25Index(docs, k1=1.2, b=0.75, field_weights=_BM25_FIELD_WEIGHTS)
+            for scope, docs in docs_by_kind.items()
+        }
 
     def _load_from_index(self, index: dict) -> None:
         self._entries: dict[str, dict[str, dict]] = {"skill": {}, "agent": {}}
@@ -252,46 +428,60 @@ class Catalog:
             raise ValueError("kind must be all, skill, or agent")
         if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= MAX_RESULTS:
             raise ValueError(f"limit must be between 1 and {MAX_RESULTS}")
-        tokens = [token.casefold() for token in re.findall(r"[\w-]+", query)]
-        if not tokens:
+        raw_tokens = [token.casefold() for token in re.findall(r"[\w-]+", query)]
+        if not raw_tokens:
             raise ValueError("query must contain searchable characters")
 
-        ranked: list[tuple[int, str, str, dict]] = []
+        q_tokens = tokenize(query, stem=True, drop_stopwords=True)
+        if not q_tokens:
+            q_tokens = tokenize(query, stem=True, drop_stopwords=False)
+
+        bm25_hits = self._bm25[kind].search(q_tokens) if q_tokens else []
+        bm25_ranking = [doc_key for doc_key, _ in bm25_hits]
+
+        folded_query = strip_accents(query.casefold())
+        name_matches: list[tuple[int, str, str, str]] = []
         kinds = (kind,) if kind != "all" else ("skill", "agent")
         for current_kind in kinds:
-            for name, row in self._entries[current_kind].items():
-                description = str(row.get("description") or "")
-                category = str(row.get("category") or "")
-                haystack = f"{name} {category} {description}".casefold()
-                matched = sum(token in haystack for token in tokens)
-                if not matched:
+            for name in self._entries[current_kind]:
+                folded_name = strip_accents(name.casefold())
+                if folded_query == folded_name:
+                    tier = 3
+                elif folded_name.startswith(folded_query):
+                    tier = 2
+                elif folded_query in folded_name:
+                    tier = 1
+                else:
                     continue
-                folded_name = name.casefold()
-                score = matched * 10
-                if query.casefold() == folded_name:
-                    score += 100
-                elif folded_name.startswith(query.casefold()):
-                    score += 30
-                elif query.casefold() in folded_name:
-                    score += 20
-                if all(token in haystack for token in tokens):
-                    score += 5
-                ranked.append(
-                    (
-                        -score,
-                        current_kind,
-                        folded_name,
-                        {
-                            "name": name,
-                            "kind": current_kind,
-                            "category": category,
-                            "description": description,
-                            "source": row.get("source", ""),
-                        },
-                    )
+                name_matches.append((-tier, current_kind, folded_name, f"{current_kind}:{name}"))
+        name_matches.sort(key=lambda item: item[:3])
+        name_ranking = [item[3] for item in name_matches]
+
+        fused = rrf_fuse([name_ranking, bm25_ranking], k=RRF_K, weights=[2.5, 1.0])
+        if not fused:
+            return []
+
+        tier_by_key = {item[3]: -item[0] for item in name_matches}
+        ranked: list[tuple[int, float, str, str, dict]] = []
+        for doc_key, score in fused.items():
+            current_kind, name, row = self._doc_meta[doc_key]
+            ranked.append(
+                (
+                    -tier_by_key.get(doc_key, 0),
+                    -score,
+                    current_kind,
+                    name.casefold(),
+                    {
+                        "name": name,
+                        "kind": current_kind,
+                        "category": str(row.get("category") or ""),
+                        "description": str(row.get("description") or ""),
+                        "source": row.get("source", ""),
+                    },
                 )
-        ranked.sort(key=lambda item: item[:3])
-        return [item[3] for item in ranked[:limit]]
+            )
+        ranked.sort(key=lambda item: item[:4])
+        return [item[4] for item in ranked[:limit]]
 
     def get(self, name: str, kind: str) -> dict:
         """Return a canonical body and metadata for one exact capability."""
