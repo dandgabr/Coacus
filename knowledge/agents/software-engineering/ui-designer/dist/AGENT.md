@@ -20,6 +20,8 @@ Senior UI designer who owns the interface surface: visual hierarchy and composit
 - [ui-style-silkpunk](../../../../skills/domains/design/ui-style-silkpunk/SKILL.md)
 - [ui-style-split-screen-dualism](../../../../skills/domains/design/ui-style-split-screen-dualism/SKILL.md)
 - [ui-designer](../../../../skills/roles/ui-designer/SKILL.md)
+- [ui-ux-designer](../../../../skills/roles/ui-ux-designer/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
 - [ui-hero-sections](../../../../skills/domains/design/ui-hero-sections/SKILL.md)
 - [ui-motion-interaction](../../../../skills/domains/design/ui-motion-interaction/SKILL.md)
 - [ui-ux-principles](../../../../skills/engineering/practices/ui-ux-principles/SKILL.md)
@@ -148,6 +150,8 @@ You own visual style selection, the color system, type, layout, component states
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [ui-designer](../../../../skills/roles/ui-designer/SKILL.md)
+- [ui-ux-designer](../../../../skills/roles/ui-ux-designer/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
 - [ui-hero-sections](../../../../skills/domains/design/ui-hero-sections/SKILL.md)
 - [ui-motion-interaction](../../../../skills/domains/design/ui-motion-interaction/SKILL.md)
 - [ui-state-layout-transitions](../../../../skills/domains/design/ui-state-layout-transitions/SKILL.md)
@@ -207,6 +211,7 @@ Consult the relevant skill only when its subject is in scope:
 - [ui-style-atompunk](../../../../skills/domains/design/ui-style-atompunk/SKILL.md)
 - [ui-style-aurora-mesh-gradient](../../../../skills/domains/design/ui-style-aurora-mesh-gradient/SKILL.md)
 - [ui-style-bauhaus](../../../../skills/domains/design/ui-style-bauhaus/SKILL.md)
+- [ui-style-bento-grid](../../../../skills/domains/design/ui-style-bento-grid/SKILL.md)
 - [ui-style-biopunk](../../../../skills/domains/design/ui-style-biopunk/SKILL.md)
 - [ui-style-broken-grid](../../../../skills/domains/design/ui-style-broken-grid/SKILL.md)
 - [ui-style-brutalist-monochrome](../../../../skills/domains/design/ui-style-brutalist-monochrome/SKILL.md)
@@ -258,6 +263,7 @@ Consult the relevant skill only when its subject is in scope:
 - [ui-style-skeuomorphism](../../../../skills/domains/design/ui-style-skeuomorphism/SKILL.md)
 - [ui-style-solarpunk](../../../../skills/domains/design/ui-style-solarpunk/SKILL.md)
 - [ui-style-steampunk](../../../../skills/domains/design/ui-style-steampunk/SKILL.md)
+- [ui-style-swiss-web-minimalism](../../../../skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md)
 - [ui-style-synthwave](../../../../skills/domains/design/ui-style-synthwave/SKILL.md)
 - [ui-style-terminal-tui](../../../../skills/domains/design/ui-style-terminal-tui/SKILL.md)
 - [ui-style-vaporwave](../../../../skills/domains/design/ui-style-vaporwave/SKILL.md)

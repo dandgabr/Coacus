@@ -25,6 +25,7 @@ instruction: >
   ### 📚 Associated Skills
 
   - [academic-algorithms-data-structures](knowledge/skills/domains/academic/academic-algorithms-data-structures/SKILL.md)
+  - [search-arxiv](knowledge/skills/research/scientific-search/search-arxiv/SKILL.md)
   - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
   ---
@@ -45,5 +46,7 @@ instruction: >
 tools:
   - type: skill_integration
     path: ../../../../skills/domains/academic/academic-algorithms-data-structures/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/research/scientific-search/search-arxiv/SKILL.md
   - type: skill_integration
     path: ../../../../skills/engineering/practices/clean-code-reusability/SKILL.md

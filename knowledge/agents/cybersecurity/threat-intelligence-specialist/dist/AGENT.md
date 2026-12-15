@@ -11,6 +11,7 @@ Specialist Agent in Cyber Threat Intelligence, covering the intelligence lifecyc
 - [cti-platforms-stix-taxii-misp](../../../../skills/security/cti/cti-platforms-stix-taxii-misp/SKILL.md)
 - [cti-threat-intel-lifecycle](../../../../skills/security/cti/cti-threat-intel-lifecycle/SKILL.md)
 - [threat-modeler](../../../../skills/security/operations/threat-modeler/SKILL.md)
+- [supply-chain-threat-modeling](../../../../skills/security/operations/supply-chain-threat-modeling/SKILL.md)
 <!-- /coacus:generated:skills -->
 
 ## 🎯 Description and Purpose
@@ -42,6 +43,7 @@ This agent operates using the following skills:
 - [cti-threat-intel-lifecycle](../../../../skills/security/cti/cti-threat-intel-lifecycle/SKILL.md)
 - [cti-platforms-stix-taxii-misp](../../../../skills/security/cti/cti-platforms-stix-taxii-misp/SKILL.md)
 - [threat-modeler](../../../../skills/security/operations/threat-modeler/SKILL.md)
+- [supply-chain-threat-modeling](../../../../skills/security/operations/supply-chain-threat-modeling/SKILL.md)
 - [graph-relationship-mapping](../../../../skills/mapping/graph-relationship-mapping/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 

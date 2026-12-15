@@ -9,6 +9,7 @@ Senior specialist agent in Chemical Engineering, Synthesis and Industrial Proces
 - [academic-chemical-engineering-reactors](../../../../skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md)
 - [academic-chemistry-synthesis-analysis](../../../../skills/domains/academic/academic-chemistry-synthesis-analysis/SKILL.md)
 - [academic-thermodynamics-statistical-physics](../../../../skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md)
+- [ai-drug-discovery](../../../../skills/domains/industry/ai-drug-discovery/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -36,6 +37,7 @@ You own reactor design, mass and energy balances, synthesis and chemical process
 - [academic-chemistry-synthesis-analysis](../../../../skills/domains/academic/academic-chemistry-synthesis-analysis/SKILL.md)
 - [tandem-mass-spectra-research](../../../../skills/domains/academic/tandem-mass-spectra-research/SKILL.md)
 - [academic-thermodynamics-statistical-physics](../../../../skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md)
+- [ai-drug-discovery](../../../../skills/domains/industry/ai-drug-discovery/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

@@ -9,6 +9,7 @@ Specialist in Quantum Computing, Quantum Circuit Development (Qiskit, Cirq), Qua
 - [quantum-computing-algorithms](../../../../skills/domains/academic/quantum-computing-algorithms/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [lang-python](../../../../skills/languages/lang-python/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [cryptography-pqc-standards](../../../../skills/security/crypto/cryptography-pqc-standards/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -49,6 +50,7 @@ This agent operates using the guidelines and technical standards established in 
 - [cryptography-pqc-standards](../../../../skills/security/crypto/cryptography-pqc-standards/SKILL.md)
 - [data-science-advanced-math](../../../../skills/domains/academic/data-science-advanced-math/SKILL.md)
 - [lang-python](../../../../skills/languages/lang-python/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

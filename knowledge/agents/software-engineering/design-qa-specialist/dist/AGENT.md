@@ -7,6 +7,8 @@ Specialist Agent in UI/UX Design Quality Assurance, Visual Critique and Accessib
 <!-- coacus:generated:skills -->
 - [framework-tabler](../../../../skills/frameworks/framework-tabler/SKILL.md)
 - [ui-design-craftsmanship](../../../../skills/engineering/practices/ui-design-craftsmanship/SKILL.md)
+- [ui-ux-designer](../../../../skills/roles/ui-ux-designer/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [color-contrast-accessibility](../../../../skills/domains/design/color-contrast-accessibility/SKILL.md)
@@ -76,6 +78,8 @@ You own the independent, read-only audit of a visual, interaction and accessibil
 
 This agent operates using the following skills:
 - [ui-design-craftsmanship](../../../../skills/engineering/practices/ui-design-craftsmanship/SKILL.md)
+- [ui-ux-designer](../../../../skills/roles/ui-ux-designer/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
 - [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [color-contrast-accessibility](../../../../skills/domains/design/color-contrast-accessibility/SKILL.md)
 - [ui-motion-interaction](../../../../skills/domains/design/ui-motion-interaction/SKILL.md)

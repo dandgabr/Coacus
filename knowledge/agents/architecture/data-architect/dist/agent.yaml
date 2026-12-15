@@ -36,6 +36,7 @@ instruction: >
   - [enterprise-architect](knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md)
   - [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
   - [dba-database-administrator](knowledge/skills/roles/dba-database-administrator/SKILL.md)
+  - [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
   - [data-mesh-governance](knowledge/skills/data/data-mesh-governance/SKILL.md)
   - [realtime-streaming-event-driven](knowledge/skills/data/realtime-streaming-event-driven/SKILL.md)
   - [security-privacy](knowledge/skills/security/grc/security-privacy/SKILL.md)
@@ -68,6 +69,8 @@ tools:
     path: ../../../../skills/engineering/practices/version-freshness/SKILL.md
   - type: skill_integration
     path: ../../../../skills/roles/dba-database-administrator/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/data/data-intensive-systems/SKILL.md
   - type: skill_integration
     path: ../../../../skills/data/data-mesh-governance/SKILL.md
   - type: skill_integration

@@ -8,6 +8,8 @@ Senior specialist agent in Biotechnology, Bioprocess Engineering and Biomanufact
 - [academic-biotechnology-bioprocesses](../../../../skills/domains/academic/academic-biotechnology-bioprocesses/SKILL.md)
 - [laboratory-automation-research](../../../../skills/domains/academic/laboratory-automation-research/SKILL.md)
 - [academic-chemical-engineering-reactors](../../../../skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md)
+- [ai-drug-discovery](../../../../skills/domains/industry/ai-drug-discovery/SKILL.md)
+- [search-pubmed-epmc](../../../../skills/research/scientific-search/search-pubmed-epmc/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -35,6 +37,8 @@ You own the bioprocess: cell culture, bioreactors, upstream and downstream proce
 - [academic-biotechnology-bioprocesses](../../../../skills/domains/academic/academic-biotechnology-bioprocesses/SKILL.md)
 - [laboratory-automation-research](../../../../skills/domains/academic/laboratory-automation-research/SKILL.md)
 - [academic-chemical-engineering-reactors](../../../../skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md)
+- [ai-drug-discovery](../../../../skills/domains/industry/ai-drug-discovery/SKILL.md)
+- [search-pubmed-epmc](../../../../skills/research/scientific-search/search-pubmed-epmc/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

@@ -49,6 +49,7 @@ instruction: >
   - [lang-java](knowledge/skills/languages/lang-java/SKILL.md)
   - [framework-spring-boot](knowledge/skills/frameworks/framework-spring-boot/SKILL.md)
   - [high-performance-java-persistence](knowledge/skills/data/high-performance-java-persistence/SKILL.md)
+  - [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
   - [clean-architecture](knowledge/skills/engineering/practices/clean-architecture/SKILL.md)
   - [functional-concurrent-programming](knowledge/skills/engineering/practices/functional-concurrent-programming/SKILL.md)
   - [framework-quarkus-jnosql](knowledge/skills/frameworks/framework-quarkus-jnosql/SKILL.md)
@@ -77,6 +78,7 @@ instruction: >
   Consult the relevant skill only when its subject is in scope:
 
   - [framework-spring-ai](knowledge/skills/frameworks/framework-spring-ai/SKILL.md)
+  - [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md)
 tools:
   - type: skill_integration
     path: ../../../../skills/frameworks/framework-spring-ai/SKILL.md
@@ -93,9 +95,13 @@ tools:
   - type: skill_integration
     path: ../../../../skills/frameworks/framework-spring-boot/SKILL.md
   - type: skill_integration
+    path: ../../../../skills/frameworks/framework-soap/SKILL.md
+  - type: skill_integration
     path: ../../../../skills/languages/lang-java/SKILL.md
   - type: skill_integration
     path: ../../../../skills/data/high-performance-java-persistence/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/data/data-intensive-systems/SKILL.md
   - type: skill_integration
     path: ../../../../skills/engineering/practices/clean-architecture/SKILL.md
   - type: skill_integration

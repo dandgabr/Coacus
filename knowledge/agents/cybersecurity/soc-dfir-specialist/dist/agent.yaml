@@ -53,8 +53,10 @@ instruction: >
   - [memory-forensics](knowledge/skills/security/platform/memory-forensics/SKILL.md)
   - [cti-mitre-attack](knowledge/skills/security/cti/cti-mitre-attack/SKILL.md)
   - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
+  - [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
   - [incident-response-blue-team](knowledge/skills/security/operations/incident-response-blue-team/SKILL.md)
   - [cybersecurity-ops-bash](knowledge/skills/security/operations/cybersecurity-ops-bash/SKILL.md)
+  - [lang-bash](knowledge/skills/languages/lang-bash/SKILL.md)
 
   ---
 
@@ -75,6 +77,8 @@ tools:
     path: ../../../../skills/engineering/practices/version-freshness/SKILL.md
   - type: skill_integration
     path: ../../../../skills/engineering/practices/clean-code-reusability/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/languages/lang-bash/SKILL.md
   - type: skill_integration
     path: ../../../../skills/security/cti/cti-mitre-attack/SKILL.md
   - type: skill_integration

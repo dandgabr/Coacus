@@ -146,7 +146,7 @@
       "description": "Specializes in Scientific Research Methodology, Systematic Literature Review (PRISMA 2020), PICO/PECO Structuring, PRESS Appraisal, Searching Indexed Databases (PubMed/MeSH, arXiv, IEEE Xplore, Semantic Scholar, Scopus, SciELO), and Citation Networks.",
       "type": "archive",
       "url": "knowledge/skills/domains/academic/academic-scientific-research/SKILL.md",
-      "digest": "sha256:cc3703c2f7431d76450e9d8c5a2ef8a563e6ec9983d28992137eda34dca7515f"
+      "digest": "sha256:7f562b4a561c378acf915ab7c96dd8fba3b6317b00f0c0b47fdfafefb51fffe4"
     },
     {
       "name": "academic-solid-state-semiconductors",
@@ -202,14 +202,14 @@
       "description": "Acts as an Agentic AI Security specialist covering the lethal trifecta (untrusted data, tool access, exfiltration channel), goal hijacking, tool and function-call validation independent of the model, MCP and A2A protocol risks, memory poisoning, multi-agent trust and the OWASP Top 10 for Agentic Applications 2026.",
       "type": "skill-md",
       "url": "knowledge/skills/security/ai/ai-agentic-security/SKILL.md",
-      "digest": "sha256:1ea3231ded2c6ecdacb3a4793e9eb9d5e0c6f23f43c497a6ae7845b9793de6d6"
+      "digest": "sha256:7ed6ef620fb327ecd2988ac3a2151354cef862e89916cad9370792e9c2da2e49"
     },
     {
       "name": "ai-application-engineering",
       "description": "Provides expert patterns for building applications on foundation models based on AI Engineering (Chip Huyen), Building Large Language Models, Hands-On Large Language Models, Mastering LLM Applications with LangChain and Hugging Face, and RAG Systems. Covers evaluation methodology (perplexity, AI-as-a-judge), prompting and sampling, RAG architecture with hybrid retrieval and reranking, agent patterns, fine-tuning and inference optimization (quantization, LoRA/QLoRA, speculative decoding), and the LangChain/Hugging Face stack with deployment.",
-      "type": "skill-md",
+      "type": "archive",
       "url": "knowledge/skills/domains/industry/ai-application-engineering/SKILL.md",
-      "digest": "sha256:79a3f363eb3cf007908eec891297a0ca82063bc1beab5f83431b8afba30a7ab6"
+      "digest": "sha256:12ada91db8da5b4dbb6872bc6fc7095abbc03abda331b83ca2c2594f9aebf2bd"
     },
     {
       "name": "ai-computer-vision-security",
@@ -251,7 +251,7 @@
       "description": "Acts as a Specialist in Security, Governance, Red Teaming, Weight Auditing, and Pentesting of AI Models (LLMs, SLMs, and Predictive Models). Covers mitigation and exploitation of Prompt Injection (direct and indirect), Jailbreaking, data poisoning, model inversion, RAG security, agentic tool abuse, digital weight auditing (safetensors vs pickle exploits with picklescan, trust_remote_code inspection), bias/toxicity evaluation (StereoSet, AdvBench), and full compliance with the OWASP GenAI LLM Top 10 (2026) and the OWASP Machine Learning Security Top 10.",
       "type": "archive",
       "url": "knowledge/skills/security/ai/ai-llm-slm-security/SKILL.md",
-      "digest": "sha256:95c5845c76495cdb839734ff600ba19f9dd96b069e81caa83a659f60015629aa"
+      "digest": "sha256:da6d3ec9b1c190dd16a978ebc0cd4bf3aaf8ee47708bd1d50a01ea072c66e859"
     },
     {
       "name": "ai-ml-architect",
@@ -398,7 +398,7 @@
       "description": "Acts as a specialist in authentication and authorization protocols (RADIUS, TACACS+, Kerberos, OAuth 2.0/2.1, OpenID Connect, SAML 2.0, SCIM 2.0, WebAuthn/FIDO2, LDAP, EAP, JWT) and Multi-Factor Authentication architecture (MFA, Passkeys, TOTP, Phishing-Resistant MFA, and Adaptive Access), aligned with RFC 9700 and NIST SP 800-63-4.",
       "type": "archive",
       "url": "knowledge/skills/security/operations/auth-protocols-mfa/SKILL.md",
-      "digest": "sha256:b91170bd1a45422c39783748f18ef9b31b16fd5b50dbeb0e9c42214e2b2ae48c"
+      "digest": "sha256:21b6c8f65fd57cc4968dd9e8f09fcd59b3bdee717feee39436e8d772f59dc9f8"
     },
     {
       "name": "automotive-cybersecurity",
@@ -450,6 +450,13 @@
       "digest": "sha256:6b2b55a865695da6d68ca2f741bf8c3e31b41fb46cb7d9e892180febad9d9c81"
     },
     {
+      "name": "browser-platform-security",
+      "description": "Guides browser-side security engineering using modern web platform defenses: 3-phase Strict CSP rollout with Reporting-Endpoints, native DOM XSS protection via the Sanitizer API (Element.setHTML/Document.parseHTML) and Trusted Types, cross-origin isolation (COOP/CORP/COEP, Document-Isolation-Policy), Fetch Metadata (Sec-Fetch-*), Local Network Access controls, Origin API boundaries, SRI with CSS url() modifiers, __Host-/__Secure- cookies, Clear-Site-Data, and WebSocket CSWSH Origin validation. Activates when hardening browser security headers, migrating to Strict CSP or Trusted Types, replacing innerHTML with Sanitizer API, or defending against cross-origin, CSRF, or local-network attacks.",
+      "type": "archive",
+      "url": "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
+      "digest": "sha256:379ffc3703ee65e7e5f105a30085e783d9ea8b0f5ae1c0ec019360d58964c042"
+    },
+    {
       "name": "bug-bounty-methodology",
       "description": "Acts as a Specialist in Bug Bounty and Large-Scale Vulnerability Hunting methodologies based on Bug Bounty Bootcamp (Vickie Li). Covers active/passive subdomain reconnaissance, hidden asset discovery, distributed port scanning, parameter fuzzing automation, logic flaw exploitation, and structuring professional impact reports (PoC, CVSS v3.1/v4.0, remediation).",
       "type": "archive",
@@ -497,6 +504,13 @@
       "type": "archive",
       "url": "knowledge/skills/roles/career-profile-optimization/SKILL.md",
       "digest": "sha256:1d7e6dfc137e928f3c492a34a439a372f190ed4402d1d3fdbc6852f456d7aef2"
+    },
+    {
+      "name": "chrome-extensions",
+      "description": "Guides building and publishing Chrome browser extensions using Manifest V3 best practices and Chrome Web Store compliance workflows. Activates when creating, debugging, migrating, or publishing Chrome extensions, Manifest V3 manifests, extension service workers, content scripts, popups, side panels, offscreen documents, DevTools panels, declarativeNetRequest rules, chrome.userScripts, chrome.identity OAuth, or CHROMEWEBSTORE.md store listings, permission justifications, and privacy disclosures.",
+      "type": "archive",
+      "url": "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md",
+      "digest": "sha256:3a1509b5ae8064a0445e32863656d3f797dd0accb8ee133e1c7e454d07d23891"
     },
     {
       "name": "ci-security-scanning",
@@ -706,7 +720,7 @@
       "description": "Provides color architecture for UI design systems: primitive/semantic/component token layers, role-based naming (M3's 26 roles, on/container/variant grammar), theming (light/dark/brand from one role set), dynamic color and HCT tonal palettes, text/background/border/focus role conventions, status colors, palette generation tooling and how major systems (Material, Apple, Atlassian, Polaris, Primer, Radix, GOV.UK) document color. Use when designing color tokens, theming or a brand-adaptable token layer.",
       "type": "archive",
       "url": "knowledge/skills/domains/design/color-ui-systems/SKILL.md",
-      "digest": "sha256:e351e513eb84ff4dfd67cb2a8e0d884228b20d0dd0ff78ce10bbcfe764606e5a"
+      "digest": "sha256:3c4d8a1193c0938acaa0b230eca7aad8db336c387cbee42d322c49e3b50fa853"
     },
     {
       "name": "command-code-guide",
@@ -804,7 +818,7 @@
       "description": "Acts as a senior specialist in Cryptographic Engineering, Post-Quantum Cryptography (PQC FIPS 203/204/205), Public Key Infrastructure (PKI X.509v3), Key Management (DEK/KEK, Envelope Encryption, KMS/HSM), Digital Signatures (CAdES, XAdES, PAdES, JAdES, eIDAS, ICP-Brasil), Encryption at Rest (FDE, XTS-AES, TDE), Advanced Cryptography (Homomorphic FHE, FPE, ZKP, MPC/Threshold FROST), and Secure Transport Protocols (TLS 1.3, ECH, mTLS, QUIC, WireGuard, IPsec).",
       "type": "archive",
       "url": "knowledge/skills/security/crypto/cryptography-pqc-standards/SKILL.md",
-      "digest": "sha256:022e769ad5ae6836cd81f6200a26b5d54c8e4fbbed6291808f32b47ee626600d"
+      "digest": "sha256:9c05b69028987f6e338877d21388be53e54738631e66fd20027125ff23a3b76c"
     },
     {
       "name": "csa-cloud-security",
@@ -1350,7 +1364,7 @@
       "description": "Acts as a Senior Frontend Engineer and Design Engineer, mastering interface architecture, bespoke Design Systems, de-templatization of Tailwind and shadcn/ui, analog textures (SVG Perlin noise), animation physics with Motion (formerly Framer Motion) springs, motion lifecycle cleanup in React, Next.js and Vue, Core Web Vitals, and strict WCAG 2.2 AA/AAA compliance. Use when building React, Next.js or Vue interfaces, wiring Motion or GSAP lifecycles, de-templatizing component libraries, or tuning Core Web Vitals.",
       "type": "archive",
       "url": "knowledge/skills/roles/frontend-developer/SKILL.md",
-      "digest": "sha256:7e0a01d695558b2288785f1e6d39376277317f36ac518697ee6559725961b309"
+      "digest": "sha256:93af6f4fae98d35fa00eba4597318a3d529a5aa8a6719d6baa5faffe38794c79"
     },
     {
       "name": "fullstack-developer",
@@ -1707,7 +1721,7 @@
       "description": "Specialist in JavaScript Performance based on Hands-On JavaScript High Performance (Justin Scherer). Covers profiling and observability with DevTools tools (Chrome Performance/Memory/Rendering tabs, jsPerf, and correct benchmarking), immutability versus mutability trade-offs (Redux, Immutable.js, RAII, lazy evaluation, tail-call, and currying), modern vanilla JavaScript (Collections, Proxies, Typed Arrays, DOM APIs, Fetch/Promises), Svelte as a framework compiled to vanilla, Node.js without a DOM (fs, net, http, streams, and non-blocking I/O), message passing (pipes, sockets, TCP/UDP, HTTP/2, QUIC), data formats alternative to JSON (MessagePack, schema-based Protocol Buffers), Web Workers (dedicated/shared, transferrables, SharedArrayBuffer), Service Workers (offline cache), build and deploy with Rollup/CircleCI, and WebAssembly in the browser.",
       "type": "archive",
       "url": "knowledge/skills/languages/javascript-high-performance/SKILL.md",
-      "digest": "sha256:2ec0b831a04bd7f6918e00d40b2e2fd464e84972054ffc41158b262b6c4d81d2"
+      "digest": "sha256:71a54c9bc0636e24436ba34a29800616c6afb19d23985691ffbac37c105dd5d6"
     },
     {
       "name": "job-fit-evaluation-ranking",
@@ -2039,6 +2053,13 @@
       "digest": "sha256:b6ee75c1d60cb0e14a04ae4dcbf30815fea2e06d2a5842b62a1b0b9c362d8583"
     },
     {
+      "name": "modern-web-platform-ui",
+      "description": "Guides modern web platform UI implementation using native CSS architecture (@layer, @scope, :has(), container queries), CSS Anchor Positioning, native overlays (<dialog closedby>, popover, Invoker Commands, Interest Invokers), modern HTML form controls, Web Components, and browser typography. Activates when building or refactoring web UI with native platform primitives, replacing JavaScript positioning or modal libraries, or integrating native HTML/CSS features inside React, Vue, or TypeScript applications.",
+      "type": "archive",
+      "url": "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
+      "digest": "sha256:f056c14587fc0496f5fd7772ec6ee1a9b2295de0804ecb3a9142dce77f340aaf"
+    },
+    {
       "name": "multi-agent-orchestration-supervision",
       "description": "Specialist in Orchestration, Supervision, and Governance of Multi-Agent Systems. Focused on anchoring initial objectives, continuously detecting scope drift (Agent Drift and Role Drift), proactive intervention (Self-Correction), gradual containment, and applying kill-switch/safe termination to non-compliant agents.",
       "type": "archive",
@@ -2365,7 +2386,7 @@
       "description": "Acts as a Senior QA (Quality Assurance) Engineer, mastering risk-based strategies (RBT), formal test design techniques (ISTQB, BVA, Decision Tables, MC/DC), multi-framework test automation, effectiveness measurement (DRE, Mutation Score), and defect management.",
       "type": "archive",
       "url": "knowledge/skills/roles/qa-engineer/SKILL.md",
-      "digest": "sha256:924078c0083cb88394066ac159b368a183bf973b5c96768ad4e895c47968641d"
+      "digest": "sha256:e2f326d1ec5929fc4676b3941e24b3dcddf418faed2358d94b27b8bc650a6704"
     },
     {
       "name": "quantitative-risk-fair",
@@ -2435,7 +2456,7 @@
       "description": "Filters candidate review findings through adversarial validation, an impact ratio and a confidence threshold before reporting. Use when a review or audit produces many candidate findings.",
       "type": "skill-md",
       "url": "knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md",
-      "digest": "sha256:988a9f72492cb96c4091322af8c5313dfe722af05ce31f53963d005add0573af"
+      "digest": "sha256:4b48a2425ad5730b36fa1886916822cd5c2774da1efe9a0f6da9c381d9562ed2"
     },
     {
       "name": "sast-code-review",
@@ -2449,7 +2470,7 @@
       "description": "Guides reproducible retrieval from scientific databases and public data services. Use when selecting a source, querying datasets, resolving identifiers or assessing retrieval completeness and provenance.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/academic/scientific-data-retrieval/SKILL.md",
-      "digest": "sha256:786c8d6ca59fcfdf52f9aaa6584f9d3a522c4b07ec11232e3829ff5d2f57ae6e"
+      "digest": "sha256:f34ad0ff191e0b8271ec2437076c3104cfe353d79c1f8e0920ee0458fa9bce3d"
     },
     {
       "name": "scrum-master",
@@ -2457,6 +2478,69 @@
       "type": "archive",
       "url": "knowledge/skills/roles/scrum-master/SKILL.md",
       "digest": "sha256:406a132fe6020857f70b739f70849829883135803fa9bf78f4192d7f6413e0ce"
+    },
+    {
+      "name": "search-arxiv",
+      "description": "Guides arXiv preprint discovery via the Atom API (export.arxiv.org/api/query) using field prefixes (ti:, au:, abs:, co:, jr:, cat:, all:), boolean logic (AND, OR, ANDNOT), submittedDate range filtering, sortBy/sortOrder, pagination, and the 1-request-per-3-seconds polite rate limit.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
+      "digest": "sha256:a90c6bfc6f08bea14c525e9c77669853f88ff33d25e2c3274fb35e5091e6f5ed"
+    },
+    {
+      "name": "search-brave",
+      "description": "Guides Brave Search API queries across Web, News, and Discussions endpoints using search operators, freshness windows (pd/pw/pm/py or custom dates), country and search_lang filters, Goggles re-ranking (goggles_id), and X-Subscription-Token authentication.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/web-search/search-brave/SKILL.md",
+      "digest": "sha256:af4dde0e695be5ff70bb96b17210bb782991361fcc2ca11a50efda8dc865355e"
+    },
+    {
+      "name": "search-crossref-scielo",
+      "description": "Guides authoritative DOI metadata lookup via the Crossref Works API (query.*, filter=, select=, mailto=), Open Access journal/article search via the DOAJ v4 API, and Latin American / Portuguese-language scientific literature retrieval via SciELO and BDTD.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md",
+      "digest": "sha256:cd161aae469e55a33d090dcf13fe0064ca61c29d0a09b58f0b980287f34ef948"
+    },
+    {
+      "name": "search-duckduckgo",
+      "description": "Guides DuckDuckGo web search query engineering using !bangs, exact phrases, exclusions, structural operators (site:, filetype:, intitle:, inurl:), regional (kl=) and date (df=) URL parameters, and Lite/HTML endpoints while avoiding automation rate-limit pitfalls.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md",
+      "digest": "sha256:f04641aaff1c1b15af5b60b74cd6ded820bb1a00efb3d366470665ba90b12f70"
+    },
+    {
+      "name": "search-open-indices",
+      "description": "Guides open, non-SEO web discovery using Marginalia Search (API and special: tags), Mojeek (independent crawler operators and API), and direct primary-source lookups against Wikipedia/Wikidata REST APIs, MDN, W3C/WHATWG, and the IETF RFC Editor.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/web-search/search-open-indices/SKILL.md",
+      "digest": "sha256:3aaa628bf31f072a3f353ae365fc2772216dafe5c55f92e411abdf18eb93fd8a"
+    },
+    {
+      "name": "search-openalex",
+      "description": "Guides OpenAlex REST API queries (api.openalex.org/works) using search=, structured filter= facets, sort=, select= field projection to reduce token load, cursor pagination (cursor=*), and polite-pool identification via mailto= or API key.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/scientific-search/search-openalex/SKILL.md",
+      "digest": "sha256:55c0cf96bb09f438c3e81c4237da985c8d5277a1e5cfa2f965be4b406fc2ab85"
+    },
+    {
+      "name": "search-pubmed-epmc",
+      "description": "Guides biomedical and life-sciences literature retrieval via NCBI E-utilities (esearch, esummary, efetch) and Europe PMC REST API, covering MeSH ([mh]), [tiab], [au], [dp], OPEN_ACCESS:y, SRC:MED/PPR, boolean grouping, cursorMark pagination, and NCBI API key rate limits.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md",
+      "digest": "sha256:dfc22ca3dce9c755a32a84971003d91c9828d878dbcba1487c948a50ebdd6e1b"
+    },
+    {
+      "name": "search-searxng",
+      "description": "Guides SearXNG self-hosted metasearch queries via the JSON API (/search?format=json), inline !engine bangs, :language modifiers, categories, time_range, safesearch, pagination, settings.yml JSON configuration, and instance hygiene.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/web-search/search-searxng/SKILL.md",
+      "digest": "sha256:37196299a7a634273e49105f8ffb3efb4f1d94aea2ea663b8d1607639595267b"
+    },
+    {
+      "name": "search-semantic-scholar",
+      "description": "Guides Semantic Scholar Academic Graph API (graph/v1) queries for relevance and bulk paper search, citation/reference snowballing, sparse fields= projection (tldr, citationCount, openAccessPdf), venue/year/fieldsOfStudy filtering, and x-api-key rate-limit handling.",
+      "type": "skill-md",
+      "url": "knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md",
+      "digest": "sha256:6bdf67e4cc6349e7b3bcb501c8a64b58ec4eaf33f5266b956eb30030ad6aa01e"
     },
     {
       "name": "secops-incident-responder",
@@ -2533,7 +2617,7 @@
       "description": "Acts as a Data Privacy, PII Governance, and De-identification/Anonymization Engineering Specialist. Covers compliance with LGPD, GDPR, HIPAA, ISO/IEC 27701:2025, and the NIST Privacy Framework, the 7 principles of Privacy by Design, formal mathematical de-identification models (k-anonymity, l-diversity, t-closeness, epsilon-DP differential privacy with Laplace/Gauss noise), tokenization vs masking vs pseudonymization, Privacy-Enhancing Technologies (FHE, SMPC, TEE, federated learning, DP-SGD), DSR (Data Subject Request) automation, cross-border transfers, breach notification, and anonymization pipelines with Microsoft Presidio and Faker.",
       "type": "archive",
       "url": "knowledge/skills/security/grc/security-privacy/SKILL.md",
-      "digest": "sha256:5c9073c2467849328757e045dfe63cc62a91d85c3c225a900f9271d5c4879053"
+      "digest": "sha256:f9b057c007b6cc99412dcad6e7c96934f2e53bdc107d748a0adf96486781f60e"
     },
     {
       "name": "security-technical-opinion",
@@ -2792,7 +2876,7 @@
       "description": "Provides the mechanics for animating UI state and layout changes on the web: same-document and cross-document View Transitions, FLIP and shared-element layout animation (vanilla WAAPI, GSAP Flip, Motion layout and layoutId), entry and exit primitives (@starting-style, transition-behavior: allow-discrete, popover and dialog), auto-height accordions, clip-path and mask reveals, layered cutouts and SVG relief, skeleton and shimmer loaders, and SVG morphing and line drawing. Use when building a page transition or shared element transition, when a list reorders, a card expands into a detail view, a route or tab changes, an overlay opens or closes, a panel collapses, content loads behind a skeleton loader, or an SVG path must morph or draw itself.",
       "type": "archive",
       "url": "knowledge/skills/domains/design/ui-state-layout-transitions/SKILL.md",
-      "digest": "sha256:6130a2037c0b847a867a78cb9370c23b503942c09e4aca543bedacb84a2bde14"
+      "digest": "sha256:682d23dfc8bc74c23e3bdf1cddc460e0772cd89b0dd74e3e77ae5602aeb9e800"
     },
     {
       "name": "ui-style-3d-immersive-webgl",
@@ -3455,16 +3539,23 @@
     {
       "name": "web-accessibility-wcag",
       "description": "Provides inclusive web accessibility practice based on WCAG 2.2 and inclusive design patterns, covering semantic HTML5 landmarks and headings, the first rule of ARIA, accessible forms and navigation, alt-text composition, captions and transcripts, contrast and color-independence, motion and animation accessibility (pause controls, flash thresholds, reduced-motion house policy, accessible animated text), keyboard and screen-reader verification, AI-generated accessibility audits and alt text, and inclusive meetings and presentations. Use when building, auditing or reviewing web interfaces for disabled users or when generating accessible code with AI.",
-      "type": "skill-md",
+      "type": "archive",
       "url": "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md",
-      "digest": "sha256:7ff0189804834ee1602f85864eaf9242552f454d682795c7f27cac1abbf28225"
+      "digest": "sha256:43b9ed623dd09f5815579f3455ea7d04bd558706c3f0b588e4f86aa04f954b94"
     },
     {
       "name": "web-injection-classes",
       "description": "Acts as a specialist in web injection and client/server exploitation classes, covering SQL/NoSQL/LDAP/OS-command injection, XSS (reflected, stored, DOM), CSRF, SSRF, HTTP request smuggling, CRLF injection, insecure deserialization and prototype pollution, with prevention and detection guidance for each class.",
       "type": "skill-md",
       "url": "knowledge/skills/security/appsec/web-injection-classes/SKILL.md",
-      "digest": "sha256:8b0b75bdfc7589b42a585406574610948fee74b0381715317d8769dfcc764b25"
+      "digest": "sha256:5514e32849beac5fc617fbf68c95319221d26533e086fd61e57e31322f0ca97e"
+    },
+    {
+      "name": "web-performance-cwv",
+      "description": "Guides browser-side Core Web Vitals (LCP, INP, CLS) optimization using modern web platform APIs: scheduler.yield(), Prioritized Task Scheduling (scheduler.postTask/TaskController), Long Animation Frames (LoAF) and web-vitals attribution, Speculation Rules (prefetch/prerender), fetchpriority, content-visibility: auto, fetchLater(), scrollend, and offscreen work pausing. Activates when diagnosing or fixing poor LCP, INP, or CLS, breaking up main-thread long tasks, configuring Speculation Rules, or instrumenting RUM telemetry in web applications.",
+      "type": "archive",
+      "url": "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
+      "digest": "sha256:dcd21b7ffa684d4537e05c5118a7d79ea316db0302bbbdc2cb02ef87ef56a774"
     },
     {
       "name": "web-portal-cli-scaffolding",
@@ -3478,14 +3569,14 @@
       "description": "Specialist in Advanced Web Research and Search Engines (Google, DuckDuckGo, Bing, SearXNG, Yahoo, Mojeek). Masters boolean operators, Google Dorks, structural filters (site, filetype, intitle, inurl), temporal search, disambiguation strategies, and fact/primary-source verification.",
       "type": "archive",
       "url": "knowledge/skills/roles/web-search-specialist/SKILL.md",
-      "digest": "sha256:fc910c28248470a5990582a4e96758f6b80126f753e9a591318a01f0908f3e12"
+      "digest": "sha256:6d73300119d95590a4b3730b73cb98bce577a1a386140c0ac259a4654c50296b"
     },
     {
       "name": "webassembly",
       "description": "Specialist in WebAssembly (Wasm) based on the official MDN Web Docs documentation (developer.mozilla.org/pt-BR/docs/WebAssembly), complemented by WebAssembly: The Definitive Guide (Brian Sletten), Programming WebAssembly with Rust (Kevin Hoffman), and Learn WebAssembly (Mike Rourke). Covers concepts (Module, Instance, Memory, Table, multiplicity), the JavaScript WebAssembly API (instantiateStreaming, compileStreaming, Global, Tag/Exception, JSPI with Suspending/promising), compilation from C/C++ (Emscripten), Rust (wasm-pack), and AssemblyScript, the .wat/WABT text format, SIMD, types (i32/i64/f32/v128/funcref/externref), IndexedDB caching, execution in Workers, shared memory (SharedArrayBuffer/Atomics), dynamic linking, and security/sandboxing.",
       "type": "archive",
       "url": "knowledge/skills/languages/webassembly/SKILL.md",
-      "digest": "sha256:cd4dbc753ffadc92410045db253fdae8037bc49e3a7a970b6214b71f90ef9720"
+      "digest": "sha256:f34ad00dc0e8cfa687fddd02f2ddf9fe1943d3cb9e85a05b1452f39b4222f645"
     },
     {
       "name": "windows-internals-security",
@@ -3513,7 +3604,7 @@
       "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
       "type": "archive",
       "url": "methodology/workflows/writing-skills/SKILL.md",
-      "digest": "sha256:b7dd9820b873edc8453d78555acb792d4847e3ce2554f4d55ebe28d030f7f2eb"
+      "digest": "sha256:e5fd80b168486e3dc053efc086c98938a16d646ec76dbfc0c78050f94beab229"
     },
     {
       "name": "zero-trust-architecture-engineering",

@@ -6,6 +6,7 @@ Senior specialist agent in Theoretical Computer Science and Advanced Algorithms,
 
 <!-- coacus:generated:skills -->
 - [academic-algorithms-data-structures](../../../../skills/domains/academic/academic-algorithms-data-structures/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -31,6 +32,7 @@ You own algorithms, data structures and the theory of computation. You do not ow
 ### 📚 Associated Skills
 
 - [academic-algorithms-data-structures](../../../../skills/domains/academic/academic-algorithms-data-structures/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

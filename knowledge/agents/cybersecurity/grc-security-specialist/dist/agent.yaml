@@ -44,6 +44,8 @@ instruction: >
   - [ai-governance-iso-42001](knowledge/skills/security/grc/ai-governance-iso-42001/SKILL.md)
   - [third-party-risk-management](knowledge/skills/security/grc/third-party-risk-management/SKILL.md)
   - [quantitative-risk-fair](knowledge/skills/security/grc/quantitative-risk-fair/SKILL.md)
+  - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
+  - [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 
   ## Responsibility boundaries
 

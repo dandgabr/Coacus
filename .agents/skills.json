@@ -670,6 +670,9 @@
       "path": "knowledge/skills/engineering/practices/llvm-compiler-infrastructure"
     },
     {
+      "path": "knowledge/skills/engineering/practices/modern-web-platform-ui"
+    },
+    {
       "path": "knowledge/skills/engineering/practices/python-performance-parallelism"
     },
     {
@@ -704,6 +707,9 @@
     },
     {
       "path": "knowledge/skills/engineering/practices/web-accessibility-wcag"
+    },
+    {
+      "path": "knowledge/skills/engineering/practices/web-performance-cwv"
     },
     {
       "path": "knowledge/skills/engineering/practices/web-portal-cli-scaffolding"
@@ -907,6 +913,9 @@
       "path": "knowledge/skills/platforms/antigravity-guide"
     },
     {
+      "path": "knowledge/skills/platforms/browsers/chrome-extensions"
+    },
+    {
       "path": "knowledge/skills/platforms/claude-code-guide"
     },
     {
@@ -941,6 +950,33 @@
     },
     {
       "path": "knowledge/skills/platforms/program-moodle"
+    },
+    {
+      "path": "knowledge/skills/research/scientific-search/search-arxiv"
+    },
+    {
+      "path": "knowledge/skills/research/scientific-search/search-crossref-scielo"
+    },
+    {
+      "path": "knowledge/skills/research/scientific-search/search-openalex"
+    },
+    {
+      "path": "knowledge/skills/research/scientific-search/search-pubmed-epmc"
+    },
+    {
+      "path": "knowledge/skills/research/scientific-search/search-semantic-scholar"
+    },
+    {
+      "path": "knowledge/skills/research/web-search/search-brave"
+    },
+    {
+      "path": "knowledge/skills/research/web-search/search-duckduckgo"
+    },
+    {
+      "path": "knowledge/skills/research/web-search/search-open-indices"
+    },
+    {
+      "path": "knowledge/skills/research/web-search/search-searxng"
     },
     {
       "path": "knowledge/skills/roles/ats-resume-optimization"
@@ -1043,6 +1079,9 @@
     },
     {
       "path": "knowledge/skills/security/appsec/appsec-owasp-masvs"
+    },
+    {
+      "path": "knowledge/skills/security/appsec/browser-platform-security"
     },
     {
       "path": "knowledge/skills/security/appsec/business-logic-flaws"

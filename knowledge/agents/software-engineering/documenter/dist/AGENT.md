@@ -70,6 +70,7 @@ This agent operates using the guidelines and technical standards established in 
 
 - [editable-diagram-engineering](../../../../skills/mapping/editable-diagram-engineering/SKILL.md)
 - [documentation-designer](../../../../skills/engineering/practices/documentation-designer/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [c4-model-architecture](../../../../skills/engineering/practices/c4-model-architecture/SKILL.md)
 - [architecture-documentation](../../../../skills/engineering/practices/architecture-documentation/SKILL.md)

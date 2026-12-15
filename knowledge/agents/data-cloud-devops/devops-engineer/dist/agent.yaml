@@ -21,7 +21,9 @@ instruction: >
 
   - [devops-engineer](knowledge/skills/roles/devops-engineer/SKILL.md)
   - [program-azure-devops](knowledge/skills/platforms/program-azure-devops/SKILL.md)
-  - [containers](knowledge/skills/infrastructure/program-containers/SKILL.md)
+  - [program-containers](knowledge/skills/infrastructure/program-containers/SKILL.md)
+  - [lang-bash](knowledge/skills/languages/lang-bash/SKILL.md)
+  - [lang-perl](knowledge/skills/languages/lang-perl/SKILL.md)
   - [program-opengrep](knowledge/skills/security/tooling/program-opengrep/SKILL.md)
   - [program-owasp-zap](knowledge/skills/security/tooling/program-owasp-zap/SKILL.md)
   - [program-owasp-dependency-check](knowledge/skills/security/tooling/program-owasp-dependency-check/SKILL.md)
@@ -68,6 +70,10 @@ tools:
     path: ../../../../skills/engineering/practices/repository-artifact-hygiene/SKILL.md
   - type: skill_integration
     path: ../../../../skills/infrastructure/program-containers/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/languages/lang-bash/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/languages/lang-perl/SKILL.md
   - type: skill_integration
     path: ../../../../skills/platforms/program-azure-devops/SKILL.md
   - type: skill_integration

@@ -13,6 +13,8 @@ Specialist Agent in Biological Data Analysis for research: bulk and single-cell 
 - [constraint-based-metabolic-research](../../../../skills/domains/academic/constraint-based-metabolic-research/SKILL.md)
 - [isotope-flux-research](../../../../skills/domains/academic/isotope-flux-research/SKILL.md)
 - [animal-welfare-research-evidence](../../../../skills/domains/academic/animal-welfare-research-evidence/SKILL.md)
+- [ai-drug-discovery](../../../../skills/domains/industry/ai-drug-discovery/SKILL.md)
+- [search-pubmed-epmc](../../../../skills/research/scientific-search/search-pubmed-epmc/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -54,4 +56,6 @@ You own the analysis of biological datasets and the integrity of their coordinat
 - [constraint-based-metabolic-research](../../../../skills/domains/academic/constraint-based-metabolic-research/SKILL.md)
 - [isotope-flux-research](../../../../skills/domains/academic/isotope-flux-research/SKILL.md)
 - [animal-welfare-research-evidence](../../../../skills/domains/academic/animal-welfare-research-evidence/SKILL.md)
+- [ai-drug-discovery](../../../../skills/domains/industry/ai-drug-discovery/SKILL.md)
+- [search-pubmed-epmc](../../../../skills/research/scientific-search/search-pubmed-epmc/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)

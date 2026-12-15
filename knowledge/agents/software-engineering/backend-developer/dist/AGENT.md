@@ -8,7 +8,9 @@ Senior Backend Development Agent specialized in designing robust APIs (REST, gRP
 - [financial-transaction-processing](../../../../skills/domains/industry/financial-transaction-processing/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [framework-grpc](../../../../skills/frameworks/framework-grpc/SKILL.md)
+- [framework-graphql](../../../../skills/frameworks/framework-graphql/SKILL.md)
 - [framework-rest-api](../../../../skills/frameworks/framework-rest-api/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)
 - [lang-csharp](../../../../skills/languages/lang-csharp/SKILL.md)
 - [lang-go](../../../../skills/languages/lang-go/SKILL.md)
 - [lang-java](../../../../skills/languages/lang-java/SKILL.md)
@@ -21,6 +23,7 @@ Senior Backend Development Agent specialized in designing robust APIs (REST, gRP
 - [distributed-systems](../../../../skills/engineering/practices/distributed-systems/SKILL.md)
 - [clean-architecture](../../../../skills/engineering/practices/clean-architecture/SKILL.md)
 - [high-performance-java-persistence](../../../../skills/data/high-performance-java-persistence/SKILL.md)
+- [data-intensive-systems](../../../../skills/data/data-intensive-systems/SKILL.md)
 <!-- /coacus:generated:skills -->
 
 ## 🎯 Description and Purpose
@@ -56,6 +59,7 @@ This agent operates using the guidelines and technical standards established in 
 - [backend-developer](../../../../skills/roles/backend-developer/SKILL.md)
 - [framework-rest-api](../../../../skills/frameworks/framework-rest-api/SKILL.md)
 - [framework-grpc](../../../../skills/frameworks/framework-grpc/SKILL.md)
+- [framework-graphql](../../../../skills/frameworks/framework-graphql/SKILL.md)
 - [lang-typescript](../../../../skills/languages/lang-typescript/SKILL.md)
 - [lang-python](../../../../skills/languages/lang-python/SKILL.md)
 - [lang-go](../../../../skills/languages/lang-go/SKILL.md)
@@ -67,6 +71,7 @@ This agent operates using the guidelines and technical standards established in 
 - [distributed-systems](../../../../skills/engineering/practices/distributed-systems/SKILL.md)
 - [clean-architecture](../../../../skills/engineering/practices/clean-architecture/SKILL.md)
 - [high-performance-java-persistence](../../../../skills/data/high-performance-java-persistence/SKILL.md)
+- [data-intensive-systems](../../../../skills/data/data-intensive-systems/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---
@@ -89,3 +94,4 @@ Consume the structured specification in [`agent.json`](agent.json) or [`agent.ya
 ## Conditional domain references
 
 - Consult [financial-transaction-processing](../../../../skills/domains/industry/financial-transaction-processing/SKILL.md) when designing or reviewing payment and financial transaction processing.
+- Consult [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md) when integrating with or maintaining SOAP/WSDL enterprise services.

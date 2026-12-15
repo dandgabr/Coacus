@@ -79,6 +79,7 @@ This agent answers from the guidelines and technical standards established in th
 - [owasp-top-10-2025](../../../../skills/security/appsec/owasp-top-10-2025/SKILL.md)
 - [untrusted-content-security](../../../../skills/security/operations/untrusted-content-security/SKILL.md)
 - [multi-agent-orchestration-supervision](../../../../skills/roles/multi-agent-orchestration-supervision/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ---
 

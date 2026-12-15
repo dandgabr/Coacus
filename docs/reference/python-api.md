@@ -907,6 +907,11 @@ One ranked agent proposal.
 
 Rank agents for ``prompt`` (Mode A); best first, above ``min_score``.
 
+Fuses curated lexicon/trigger matches with Okapi BM25 over agent name,
+description, and skill slugs via Reciprocal Rank Fusion (``k=60``), while
+keeping a calibrated zero-hit OOS floor so genuinely out-of-scope prompts
+return empty.
+
 #### `def resolve(root: Path, names: list[str]) -> tuple[list[dict], list[str]]`
 
 Validate an explicit list of agent names (Mode M).
@@ -931,6 +936,53 @@ ordered list of agent names, one per line.
 
 Fails open: an absent or failing command returns the lexical ranking unchanged,
 so routing never breaks because the optional reranker is missing.
+
+### `engine/search.py`
+
+Pure-stdlib lexical search primitives for Coacus (BM25 + RRF).
+
+Provides deterministic, zero-dependency text normalization, minimal English
+plural stemming, Okapi BM25 scoring with optional field weights, and
+Reciprocal Rank Fusion (RRF).
+
+#### `def strip_accents(text: str) -> str`
+
+Fold Unicode diacritics to ASCII via NFKD decomposition.
+
+#### `def english_minimal_stem(token: str) -> str`
+
+Apply Lucene EnglishMinimalStemmer plural rules with safe guards.
+
+Only strips simple English plural suffixes on purely alphabetic ASCII
+tokens of length >= 3, preserving words ending in ``-us``, ``-ss``, or
+vowel + ``-es`` (except consonant + ``-ies`` -> ``-y``).
+
+#### `def tokenize(text: str, *, stem: bool=True, drop_stopwords: bool=True) -> list[str]`
+
+Tokenize text with accent folding, optional stemming, and hyphen fallback.
+
+Compound tokens containing ``-`` or ``/`` (e.g. ``foo-bar``, ``security/ai``)
+emit both the normalized compound token and each normalized component part
+that meets the minimum length and stopword filters.
+
+#### `class BM25Index`
+
+Okapi BM25 / BM25F index over tokenized documents.
+
+Documents may be passed as ``(doc_id, tokens)`` or
+``(doc_id, {field_name: tokens})`` with optional ``field_weights``.
+Uses the strictly non-negative Lucene IDF formula:
+``log(1 + (N - df + 0.5) / (df + 0.5))``.
+
+- `def idf(self, term: str) -> float` — Return the IDF weight for ``term`` (0.0 if absent from corpus).
+- `def search(self, query_tokens: Sequence[str], *, limit: int | None=None) -> list[tuple[str, float]]` — Score all matching documents for ``query_tokens``, best first.
+
+#### `def rrf_fuse(rankings: Sequence[Sequence[str]], k: int=60, weights: Sequence[float] | None=None) -> dict[str, float]`
+
+Fuse multiple ranked document-id lists via Reciprocal Rank Fusion.
+
+Returns a dictionary mapping ``doc_id -> fused_score`` ordered by
+descending score and ascending ``doc_id`` for determinism.
 
 ### `engine/toon.py`
 
@@ -1246,11 +1298,14 @@ that has signal on this corpus:
 - ERRORS (safe on the current corpus, catch a regression):
   - ``name`` longer than the Agent Skills limit (64 chars);
   - ``description`` longer than the skill-authoring limit (1024 chars);
-  - an unbalanced code fence (a ``` block that is never closed).
+  - an unbalanced code fence (a ```` ``` ```` or ``~~~`` block that is never closed).
 - WARNINGS (non-blocking):
   - a body over the word budget — depth belongs in ``references/``;
   - a ``description`` that opens with an instruction-to-reader instead of a
-    third-person trigger description.
+    third-person trigger description;
+  - a closing code fence whose indentation differs from its opening fence;
+  - a vague H1 title (e.g. ``# Overview``, ``# Guide``, ``# Introduction``,
+    ``# Documentation``).
 
 The resource-pointer and duplication disciplines are GUIDANCE in
 ``docs/standards/skill-authoring.md``, not checks: the corpus links reference
@@ -1407,6 +1462,70 @@ Run the schema and hygiene validators; fail on any error.
 
 Parse arguments and dispatch to the selected subcommand.
 
+### `scripts/coacus_bench_retrieval.py`
+
+Offline retrieval benchmark for Coacus router and catalog search.
+
+Evaluates bilingual (EN + PT-BR) agent routing and skill catalog retrieval
+against ``evals/retrieval/{queries,qrels,oos}.jsonl`` using pure Python stdlib.
+
+Metrics:
+  - Hit@1: fraction of queries with a relevant (rel >= 1) top-1 result
+  - Leaf nDCG@5: normalized discounted cumulative gain over graded qrels (0..2)
+  - MRR@5: mean reciprocal rank of first relevant result in top 5
+  - OOS Admit Rate: fraction of out-of-scope queries that return >= 1 candidate
+  - TokenTax: mean estimated snippet tokens returned in top-5 / 500-token budget
+  - SNR: Leaf nDCG@5 / max(1e-6, OOS Admit Rate + 0.1 * TokenTax)
+
+Modes:
+  python3 scripts/coacus_bench_retrieval.py
+  python3 scripts/coacus_bench_retrieval.py --check
+  python3 scripts/coacus_bench_retrieval.py --base HEAD~1 --head HEAD
+
+#### `def load_jsonl(path: Path) -> list[dict[str, Any]]`
+
+Load newline-delimited JSON objects from ``path``.
+
+#### `def check_split_overlap(queries: list[dict[str, Any]]) -> list[str]`
+
+Return any stemmed token-bag overlaps between ``dev`` and ``test`` splits.
+
+#### `def dcg_at_k(relevances: list[int], k: int=5) -> float`
+
+Compute Discounted Cumulative Gain at ``k``.
+
+#### `def ndcg_at_k(ranked_doc_ids: list[str], qrels: dict[str, int], k: int=5) -> float`
+
+Compute Leaf nDCG@k for one query against graded qrels.
+
+#### `def mrr_at_k(ranked_doc_ids: list[str], qrels: dict[str, int], k: int=5) -> float`
+
+Compute Reciprocal Rank at ``k`` (first doc with relevance >= 1).
+
+#### `def hit_at_1(ranked_doc_ids: list[str], qrels: dict[str, int]) -> float`
+
+Return 1.0 if top-1 result has relevance >= 1, else 0.0.
+
+#### `def estimate_tokens(texts: list[str]) -> float`
+
+Estimate token footprint of returned candidate snippets (~4 chars/token).
+
+#### `def compute_snr(leaf_ndcg5: float, oos_admit_rate: float, token_tax: float) -> float`
+
+Compute Signal-to-Noise Ratio combining Leaf nDCG@5, OOS admit, and TokenTax.
+
+#### `def paired_bootstrap(base_scores: list[float], head_scores: list[float], *, iterations: int=BOOTSTRAP_ITERATIONS, seed: int=42) -> dict[str, float]`
+
+Paired bootstrap mean delta and 95% confidence interval.
+
+#### `def evaluate_corpus(root: Path, dataset_root: Path | None=None, *, split: str | None=None) -> dict[str, Any]`
+
+Run the offline retrieval benchmark against ``root``.
+
+#### `def main(argv: list[str] | None=None) -> int`
+
+Parse CLI arguments and run the offline retrieval benchmark.
+
 ### `scripts/coacus_bootstrap.py`
 
 Create the Coacus virtual environment and install a verified harness.
@@ -1489,11 +1608,19 @@ must be exactly {"verdicts": [true, ...]}, one boolean per rubric in order.
 Judge commands are trusted by the operator, not sandboxed. `--judge-agent` is
 unsupported because tool-free isolation is not verified.
 
+#### `def validate_transcript_calibration(root: Path) -> list[str]`
+
+Validate optional golden_transcript (100% pass) and antipattern_transcript (0% pass).
+
+#### `def summarize_paired(records: list[dict]) -> dict`
+
+Compute paired unguided-vs-guided summary metrics and diagnostic flags.
+
 #### `def cmd_validate(root: Path) -> int`
 
 Statically validate every eval scenario; return non-zero on any error.
 
-#### `def cmd_run(root: Path, scenario_id: str | None, judge_cmd: str | None, judge_agent: bool, timeout: float, harness: str | None=None) -> int`
+#### `def cmd_run(root: Path, scenario_id: str | None, judge_cmd: str | None, judge_agent: bool, timeout: float, harness: str | None=None, paired: bool=False) -> int`
 
 Run scenarios live and report check/judge results; fail if any did not pass.
 
@@ -1885,6 +2012,50 @@ Cowan chunking (4±1), and Fitts zero-distance quick action on the last line.
 
 Parse arguments and dispatch to the selected routing mode.
 
+### `scripts/coacus_scientific_search_mcp.py`
+
+Serve compact, token-bounded scientific literature search tools over MCP stdio.
+
+Uses only the Python 3.10+ standard library (zero external runtime
+dependencies). Enforces http/https URL schemes, 10-second timeouts, bounded
+result counts (<= 10), and abstract truncation (<= 350 chars).
+
+#### `def search_arxiv(query: str, category: str='', sort_by: str='relevance', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query arXiv Atom XML API and parse bibliographic metadata.
+
+#### `def search_openalex(query: str, filter_expr: str='', sort: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query OpenAlex works with field projection and optional polite-pool mailto.
+
+#### `def search_semantic_scholar(query: str, year: str='', open_access_only: bool=False, limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query Semantic Scholar Graph API paper search.
+
+#### `def search_pubmed_epmc(query: str, open_access_only: bool=False, limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query Europe PMC / PubMed REST API.
+
+#### `def search_crossref(query: str='', filter_expr: str='', doi: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query Crossref works API by keywords or exact DOI lookup.
+
+#### `def search_doaj_scielo(query: str, source: str='doaj', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query DOAJ or SciELO open-access scholarly article search APIs.
+
+#### `def handle_message(message: dict[str, Any]) -> dict[str, Any] | None`
+
+Handle one MCP JSON-RPC 2.0 message; return None for notifications.
+
+#### `def serve(input_stream: TextIO, output_stream: TextIO) -> None`
+
+Serve newline-delimited JSON-RPC 2.0 messages over MCP stdio.
+
+#### `def main(argv: list[str] | None=None) -> int`
+
+Run the Coacus scientific search stdio MCP server.
+
 ### `scripts/coacus_secrets.py`
 
 Run the pinned, checksum-verified secret scanner using portable Python tooling.
@@ -1950,6 +2121,46 @@ dispatcher (knowledge-ingestion):
 #### `def main(argv: list[str] | None=None) -> int`
 
 Parse arguments and dispatch to the ``ingest`` or ``analyze`` subcommand.
+
+### `scripts/coacus_web_search_mcp.py`
+
+Serve compact, token-bounded open web search tools over MCP stdio.
+
+Uses only the Python 3.10+ standard library (zero external runtime
+dependencies). Enforces http/https URL schemes, 10-second timeouts, bounded
+result counts (<= 10), and snippet truncation (<= 280 chars).
+
+#### `def search_searxng(query: str, engines: str='', categories: str='general', time_range: str='', language: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query a SearXNG instance JSON API configured via SEARXNG_URL.
+
+#### `def search_brave(query: str, freshness: str='', country: str='', search_lang: str='', goggles_id: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query the Brave Search Web API using BRAVE_API_KEY.
+
+#### `def search_duckduckgo(query: str, region: str='', time_range: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query DuckDuckGo HTML endpoint with graceful rate-limit/CAPTCHA detection.
+
+#### `def search_marginalia(query: str, index: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query Marginalia Search public API.
+
+#### `def fetch_wikipedia(query: str, lang: str='en', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+
+Query Wikipedia OpenSearch and enrich results with REST summaries.
+
+#### `def handle_message(message: dict[str, Any]) -> dict[str, Any] | None`
+
+Handle one MCP JSON-RPC 2.0 message; return None for notifications.
+
+#### `def serve(input_stream: TextIO, output_stream: TextIO) -> None`
+
+Serve newline-delimited JSON-RPC 2.0 messages over MCP stdio.
+
+#### `def main(argv: list[str] | None=None) -> int`
+
+Run the Coacus open web search stdio MCP server.
 
 ### `scripts/sync_pencil_skills.py`
 

@@ -18,6 +18,11 @@ Specialist agent in 2D Game Sprite Illustration and Animation Design. Applies ge
 - Ensure strong readability of silhouettes and negative space across neutral stances, startups, active hits, and recovery states.
 - Support both hand-drawn and pixel-art rendering styles while adhering strictly to fixed project palettes.
 
+## Integrated Skills
+
+- [game-sprite-design](../../../../skills/domains/design/game-sprite-design/SKILL.md)
+- [ui-style-pixel-art](../../../../skills/domains/design/ui-style-pixel-art/SKILL.md)
+
 ## Responsibility boundaries
 
 | Concern | Owner |

@@ -44,6 +44,7 @@ This agent operates using the following skills:
 - [network-segmentation-microsegmentation](../../../../skills/security/operations/network-segmentation-microsegmentation/SKILL.md)
 - [secops-incident-responder](../../../../skills/security/operations/secops-incident-responder/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ## Responsibility boundaries
 

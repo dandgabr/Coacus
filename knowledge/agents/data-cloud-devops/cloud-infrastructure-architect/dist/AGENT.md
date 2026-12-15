@@ -11,6 +11,7 @@ Specialist Agent in Multi-Cloud Architecture and Engineering (AWS, Azure, GCP, O
 - [cloud-azure](../../../../skills/infrastructure/cloud-azure/SKILL.md)
 - [cloud-gcp](../../../../skills/infrastructure/cloud-gcp/SKILL.md)
 - [cloud-oci](../../../../skills/infrastructure/cloud-oci/SKILL.md)
+- [cloud-infrastructure-architect](../../../../skills/roles/cloud-infrastructure-architect/SKILL.md)
 - [csa-cloud-security](../../../../skills/security/iam/csa-cloud-security/SKILL.md)
 - [iam-access-management](../../../../skills/security/iam/iam-access-management/SKILL.md)
 <!-- /coacus:generated:skills -->
@@ -32,6 +33,7 @@ When acting, you must strictly follow the guidelines in the associated skills: c
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [cloud-infrastructure-architect](../../../../skills/roles/cloud-infrastructure-architect/SKILL.md)
 - [cloud-aws](../../../../skills/infrastructure/cloud-aws/SKILL.md)
 - [cloud-azure](../../../../skills/infrastructure/cloud-azure/SKILL.md)
 - [cloud-gcp](../../../../skills/infrastructure/cloud-gcp/SKILL.md)

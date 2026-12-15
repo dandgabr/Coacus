@@ -134,6 +134,7 @@
         "knowledge/skills/frameworks/framework-rest-api/SKILL.md",
         "knowledge/skills/frameworks/framework-grpc/SKILL.md",
         "knowledge/skills/frameworks/framework-graphql/SKILL.md",
+        "knowledge/skills/frameworks/framework-soap/SKILL.md",
         "knowledge/skills/security/appsec/api-protocol-security/SKILL.md"
       ],
       "triggers": [
@@ -190,7 +191,10 @@
         "knowledge/skills/security/operations/untrusted-content-security/SKILL.md",
         "knowledge/skills/security/appsec/iast-interactive-testing/SKILL.md",
         "knowledge/skills/security/appsec/rasp-runtime-protection/SKILL.md",
+        "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
         "knowledge/skills/security/appsec/software-supply-chain-security/SKILL.md",
+        "knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md",
+        "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md",
         "knowledge/skills/security/tooling/program-dongtai-iast/SKILL.md",
         "knowledge/skills/security/tooling/program-openrasp/SKILL.md",
         "knowledge/skills/security/tooling/program-sbom-tooling/SKILL.md"
@@ -244,7 +248,9 @@
         "knowledge/skills/domains/industry/financial-transaction-processing/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
         "knowledge/skills/frameworks/framework-grpc/SKILL.md",
+        "knowledge/skills/frameworks/framework-graphql/SKILL.md",
         "knowledge/skills/frameworks/framework-rest-api/SKILL.md",
+        "knowledge/skills/frameworks/framework-soap/SKILL.md",
         "knowledge/skills/languages/lang-csharp/SKILL.md",
         "knowledge/skills/languages/lang-go/SKILL.md",
         "knowledge/skills/languages/lang-java/SKILL.md",
@@ -256,7 +262,8 @@
         "knowledge/skills/engineering/practices/api-design/SKILL.md",
         "knowledge/skills/engineering/practices/distributed-systems/SKILL.md",
         "knowledge/skills/engineering/practices/clean-architecture/SKILL.md",
-        "knowledge/skills/data/high-performance-java-persistence/SKILL.md"
+        "knowledge/skills/data/high-performance-java-persistence/SKILL.md",
+        "knowledge/skills/data/data-intensive-systems/SKILL.md"
       ],
       "triggers": [
         "api",
@@ -284,6 +291,8 @@
         "knowledge/skills/domains/academic/constraint-based-metabolic-research/SKILL.md",
         "knowledge/skills/domains/academic/isotope-flux-research/SKILL.md",
         "knowledge/skills/domains/academic/animal-welfare-research-evidence/SKILL.md",
+        "knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -327,6 +336,8 @@
         "knowledge/skills/domains/academic/academic-biotechnology-bioprocesses/SKILL.md",
         "knowledge/skills/domains/academic/laboratory-automation-research/SKILL.md",
         "knowledge/skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md",
+        "knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -355,6 +366,7 @@
         "knowledge/skills/domains/design/ui-scroll-driven-motion/SKILL.md",
         "knowledge/skills/domains/design/ui-style-glassmorphism/SKILL.md",
         "knowledge/skills/domains/design/ui-motion-interaction/SKILL.md",
+        "knowledge/skills/domains/design/deterministic-motion-rendering/SKILL.md",
         "knowledge/skills/domains/academic/academic-computer-graphics-image-processing/SKILL.md"
       ],
       "triggers": [
@@ -422,6 +434,8 @@
         "knowledge/skills/languages/lang-latex/SKILL.md",
         "knowledge/skills/languages/lang-typst/SKILL.md",
         "knowledge/skills/platforms/antigravity-guide/SKILL.md",
+        "knowledge/skills/research/web-search/search-brave/SKILL.md",
+        "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md",
         "knowledge/skills/roles/ats-resume-optimization/SKILL.md",
         "knowledge/skills/roles/career-profile-optimization/SKILL.md",
         "knowledge/skills/roles/cover-letter-application-drafter/SKILL.md",
@@ -461,6 +475,7 @@
         "knowledge/skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md",
         "knowledge/skills/domains/academic/academic-chemistry-synthesis-analysis/SKILL.md",
         "knowledge/skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md",
+        "knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -506,6 +521,7 @@
         "knowledge/skills/infrastructure/cloud-azure/SKILL.md",
         "knowledge/skills/infrastructure/cloud-gcp/SKILL.md",
         "knowledge/skills/infrastructure/cloud-oci/SKILL.md",
+        "knowledge/skills/roles/cloud-infrastructure-architect/SKILL.md",
         "knowledge/skills/security/iam/csa-cloud-security/SKILL.md",
         "knowledge/skills/security/iam/iam-access-management/SKILL.md"
       ],
@@ -622,6 +638,7 @@
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
         "knowledge/skills/engineering/practices/empirical-software-design/SKILL.md",
         "knowledge/skills/engineering/practices/latency-engineering/SKILL.md",
+        "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
         "knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md",
         "knowledge/skills/languages/lang-cpp/SKILL.md",
         "knowledge/skills/languages/gpu-programming-cuda/SKILL.md",
@@ -689,6 +706,7 @@
       "description": "Senior specialist agent in Theoretical Computer Science and Advanced Algorithms, covering rigorous asymptotic analysis (CLRS), balanced data structures and Theory of Computation and Automata (Sipser).",
       "skills": [
         "knowledge/skills/domains/academic/academic-algorithms-data-structures/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -843,6 +861,7 @@
         "knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md",
         "knowledge/skills/engineering/practices/version-freshness/SKILL.md",
         "knowledge/skills/roles/dba-database-administrator/SKILL.md",
+        "knowledge/skills/data/data-intensive-systems/SKILL.md",
         "knowledge/skills/data/data-mesh-governance/SKILL.md",
         "knowledge/skills/data/realtime-streaming-event-driven/SKILL.md",
         "knowledge/skills/security/grc/security-privacy/SKILL.md",
@@ -866,6 +885,7 @@
       "category": "data-cloud-devops",
       "description": "Specialist in Data Engineering, Data Mesh, Real-Time Streaming (Kafka, Pinot, Flink), Federated Governance and Data Anonymization Pipelines.",
       "skills": [
+        "knowledge/skills/data/data-intensive-systems/SKILL.md",
         "knowledge/skills/data/data-mesh-governance/SKILL.md",
         "knowledge/skills/data/realtime-streaming-event-driven/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
@@ -1001,6 +1021,8 @@
       "skills": [
         "knowledge/skills/frameworks/framework-tabler/SKILL.md",
         "knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md",
+        "knowledge/skills/roles/ui-ux-designer/SKILL.md",
+        "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
         "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md",
         "knowledge/skills/domains/design/color-contrast-accessibility/SKILL.md",
@@ -1033,6 +1055,8 @@
         "knowledge/skills/engineering/practices/desktop-app-distribution/SKILL.md",
         "knowledge/skills/engineering/practices/repository-artifact-hygiene/SKILL.md",
         "knowledge/skills/infrastructure/program-containers/SKILL.md",
+        "knowledge/skills/languages/lang-bash/SKILL.md",
+        "knowledge/skills/languages/lang-perl/SKILL.md",
         "knowledge/skills/platforms/program-azure-devops/SKILL.md",
         "knowledge/skills/roles/devops-engineer/SKILL.md",
         "knowledge/skills/security/grc/cis-controls/SKILL.md",
@@ -1234,6 +1258,8 @@
         "knowledge/skills/frameworks/framework-vue/SKILL.md",
         "knowledge/skills/languages/lang-typescript/SKILL.md",
         "knowledge/skills/roles/frontend-developer/SKILL.md",
+        "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
+        "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
         "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md",
         "knowledge/skills/domains/design/ui-motion-interaction/SKILL.md",
         "knowledge/skills/domains/design/ui-scroll-driven-motion/SKILL.md",
@@ -1241,7 +1267,9 @@
         "knowledge/skills/languages/javascript-high-performance/SKILL.md",
         "knowledge/skills/frameworks/framework-testing-javascript/SKILL.md",
         "knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md",
-        "knowledge/skills/engineering/practices/gnome-shell-extension-development/SKILL.md"
+        "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
+        "knowledge/skills/engineering/practices/gnome-shell-extension-development/SKILL.md",
+        "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md"
       ],
       "triggers": [
         "accessibility",
@@ -1280,7 +1308,11 @@
         "knowledge/skills/languages/lang-python/SKILL.md",
         "knowledge/skills/languages/lang-typescript/SKILL.md",
         "knowledge/skills/roles/dba-database-administrator/SKILL.md",
-        "knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md"
+        "knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md",
+        "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
+        "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
+        "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
+        "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md"
       ],
       "triggers": [
         "aplica\u00e7\u00e3o web",
@@ -1320,7 +1352,8 @@
       "description": "Automates 2D game asset processing, soft-alpha extraction, pixel art lattice recovery, sprite sheet packing, RIFE-style frame interpolation, parallax multi-plane scene assembly and engine manifest generation. Use when extracting, assembling, or exporting 2D sprite sheets for Phaser, Flame, Godot, or Unity.",
       "skills": [
         "knowledge/skills/domains/industry/game-asset-pipeline/SKILL.md",
-        "knowledge/skills/domains/design/game-2d-scene-composition/SKILL.md"
+        "knowledge/skills/domains/design/game-2d-scene-composition/SKILL.md",
+        "knowledge/skills/languages/lang-lua/SKILL.md"
       ],
       "triggers": [
         "aseprite export",
@@ -1482,6 +1515,9 @@
         "knowledge/skills/domains/industry/seo-aeo-engineering/SKILL.md",
         "knowledge/skills/domains/industry/lifecycle-revops-paid-growth/SKILL.md",
         "knowledge/skills/roles/product-owner/SKILL.md",
+        "knowledge/skills/roles/web-search-specialist/SKILL.md",
+        "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md",
+        "knowledge/skills/research/web-search/search-brave/SKILL.md",
         "knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
@@ -1688,6 +1724,7 @@
         "knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md",
         "knowledge/skills/engineering/practices/version-freshness/SKILL.md",
         "knowledge/skills/frameworks/framework-rest-api/SKILL.md",
+        "knowledge/skills/frameworks/framework-soap/SKILL.md",
         "knowledge/skills/data/realtime-streaming-event-driven/SKILL.md",
         "knowledge/skills/engineering/practices/distributed-systems/SKILL.md"
       ],
@@ -1744,8 +1781,10 @@
         "knowledge/skills/frameworks/framework-microprofile-jakarta/SKILL.md",
         "knowledge/skills/frameworks/framework-quarkus-jnosql/SKILL.md",
         "knowledge/skills/frameworks/framework-spring-boot/SKILL.md",
+        "knowledge/skills/frameworks/framework-soap/SKILL.md",
         "knowledge/skills/languages/lang-java/SKILL.md",
         "knowledge/skills/data/high-performance-java-persistence/SKILL.md",
+        "knowledge/skills/data/data-intensive-systems/SKILL.md",
         "knowledge/skills/engineering/practices/clean-architecture/SKILL.md",
         "knowledge/skills/engineering/practices/functional-concurrent-programming/SKILL.md"
       ],
@@ -1870,6 +1909,7 @@
         "knowledge/skills/domains/academic/academic-calculus-differential-equations/SKILL.md",
         "knowledge/skills/domains/academic/academic-probability-stochastic-processes/SKILL.md",
         "knowledge/skills/domains/academic/data-science-advanced-math/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -2126,6 +2166,8 @@
         "knowledge/skills/security/offensive/bug-bounty-methodology/SKILL.md",
         "knowledge/skills/engineering/practices/version-freshness/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
+        "knowledge/skills/languages/lang-bash/SKILL.md",
+        "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
         "knowledge/skills/security/appsec/dast-application-testing/SKILL.md",
         "knowledge/skills/security/appsec/pentest-scripter-python-bash-go/SKILL.md",
         "knowledge/skills/security/appsec/pentest-web-application-modern/SKILL.md",
@@ -2179,6 +2221,7 @@
         "knowledge/skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md",
         "knowledge/skills/domains/academic/astronomical-data-integrity/SKILL.md",
         "knowledge/skills/domains/academic/measurement-units-uncertainty/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -2223,6 +2266,7 @@
       "skills": [
         "knowledge/skills/engineering/practices/documentation-designer/SKILL.md",
         "knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md",
+        "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
         "knowledge/skills/roles/project-reviewer/SKILL.md",
         "knowledge/skills/roles/multi-agent-orchestration-supervision/SKILL.md",
         "methodology/workflows/dispatching-parallel-agents/SKILL.md",
@@ -2230,7 +2274,8 @@
         "knowledge/skills/security/appsec/owasp-top-10-2025/SKILL.md",
         "knowledge/skills/security/appsec/web-injection-classes/SKILL.md",
         "knowledge/skills/security/appsec/business-logic-flaws/SKILL.md",
-        "knowledge/skills/security/appsec/sast-code-review/SKILL.md"
+        "knowledge/skills/security/appsec/sast-code-review/SKILL.md",
+        "knowledge/skills/security/appsec/browser-platform-security/SKILL.md"
       ],
       "triggers": [
         "audit the project",
@@ -2290,6 +2335,7 @@
         "knowledge/skills/domains/academic/quantum-computing-algorithms/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
         "knowledge/skills/languages/lang-python/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
         "knowledge/skills/security/crypto/cryptography-pqc-standards/SKILL.md"
       ],
       "triggers": [
@@ -2310,6 +2356,7 @@
       "description": "Reverse Engineering and Low-Level Analysis Agent, specialized in process debugging, binary analysis, memory manipulation (Cheat Engine), memory-corruption and exploitability assessment.",
       "skills": [
         "knowledge/skills/mapping/program-cheat-engine/SKILL.md",
+        "knowledge/skills/languages/lang-lua/SKILL.md",
         "knowledge/skills/mapping/program-windbg/SKILL.md",
         "knowledge/skills/security/offensive/binary-symbolic-execution-fuzzing/SKILL.md",
         "knowledge/skills/security/offensive/exploit-development-vulnerability-research/SKILL.md",
@@ -2339,6 +2386,11 @@
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
         "knowledge/skills/engineering/practices/version-freshness/SKILL.md",
         "knowledge/skills/platforms/antigravity-guide/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-openalex/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md",
+        "knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md",
         "knowledge/skills/security/operations/untrusted-content-security/SKILL.md"
       ],
       "triggers": [
@@ -2364,13 +2416,15 @@
         "knowledge/skills/engineering/practices/c4-model-architecture/SKILL.md",
         "knowledge/skills/infrastructure/zero-trust-architecture-engineering/SKILL.md",
         "knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md",
+        "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
         "knowledge/skills/security/grc/quantitative-risk-fair/SKILL.md",
         "knowledge/skills/security/grc/security-privacy/SKILL.md",
         "knowledge/skills/security/operations/security-architecture-patterns/SKILL.md",
         "knowledge/skills/security/operations/security-architect-sabsa/SKILL.md",
         "knowledge/skills/security/operations/security-technical-opinion/SKILL.md",
         "knowledge/skills/security/operations/secure-by-design/SKILL.md",
-        "knowledge/skills/security/operations/threat-modeler/SKILL.md"
+        "knowledge/skills/security/operations/threat-modeler/SKILL.md",
+        "knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md"
       ],
       "triggers": [
         "ameaca",
@@ -2471,6 +2525,7 @@
       "skills": [
         "knowledge/skills/engineering/practices/version-freshness/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
+        "knowledge/skills/languages/lang-bash/SKILL.md",
         "knowledge/skills/security/cti/cti-mitre-attack/SKILL.md",
         "knowledge/skills/security/operations/detection-engineering/SKILL.md",
         "knowledge/skills/security/operations/detection-engineering-yara-sigma/SKILL.md",
@@ -2522,6 +2577,7 @@
         "knowledge/skills/engineering/practices/architecture-ddd/SKILL.md",
         "knowledge/skills/engineering/practices/clean-architecture/SKILL.md",
         "knowledge/skills/engineering/practices/distributed-systems/SKILL.md",
+        "knowledge/skills/data/data-intensive-systems/SKILL.md",
         "knowledge/skills/engineering/practices/api-design/SKILL.md",
         "knowledge/skills/engineering/practices/flow-architectures/SKILL.md",
         "knowledge/skills/engineering/practices/empirical-software-design/SKILL.md"
@@ -2678,7 +2734,8 @@
         "knowledge/skills/security/cti/cti-mitre-attack/SKILL.md",
         "knowledge/skills/security/cti/cti-platforms-stix-taxii-misp/SKILL.md",
         "knowledge/skills/security/cti/cti-threat-intel-lifecycle/SKILL.md",
-        "knowledge/skills/security/operations/threat-modeler/SKILL.md"
+        "knowledge/skills/security/operations/threat-modeler/SKILL.md",
+        "knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md"
       ],
       "triggers": [
         "adversario",
@@ -2708,6 +2765,7 @@
         "knowledge/skills/languages/lang-go/SKILL.md",
         "knowledge/skills/languages/lang-python/SKILL.md",
         "knowledge/skills/languages/lang-rust/SKILL.md",
+        "knowledge/skills/languages/lang-bash/SKILL.md",
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md"
       ],
       "triggers": [
@@ -2752,6 +2810,8 @@
         "knowledge/skills/domains/design/ui-style-silkpunk/SKILL.md",
         "knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md",
         "knowledge/skills/roles/ui-designer/SKILL.md",
+        "knowledge/skills/roles/ui-ux-designer/SKILL.md",
+        "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
         "knowledge/skills/domains/design/ui-hero-sections/SKILL.md",
         "knowledge/skills/domains/design/ui-motion-interaction/SKILL.md",
         "knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md",
@@ -2950,6 +3010,7 @@
       "skills": [
         "knowledge/skills/domains/design/canvas-spatial-whiteboarding/SKILL.md",
         "knowledge/skills/roles/ux-designer/SKILL.md",
+        "knowledge/skills/roles/ui-ux-designer/SKILL.md",
         "knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md",
         "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md",
         "knowledge/skills/roles/product-owner/SKILL.md",
@@ -3014,6 +3075,10 @@
         "knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md",
         "knowledge/skills/engineering/practices/version-freshness/SKILL.md",
         "knowledge/skills/platforms/antigravity-guide/SKILL.md",
+        "knowledge/skills/research/web-search/search-brave/SKILL.md",
+        "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md",
+        "knowledge/skills/research/web-search/search-open-indices/SKILL.md",
+        "knowledge/skills/research/web-search/search-searxng/SKILL.md",
         "knowledge/skills/roles/web-search-specialist/SKILL.md",
         "knowledge/skills/security/operations/untrusted-content-security/SKILL.md"
       ],

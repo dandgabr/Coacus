@@ -20,6 +20,7 @@ instruction: >
 
   This agent operates using the guidelines and technical standards established in the following skills:
 
+  - [cloud-infrastructure-architect](knowledge/skills/roles/cloud-infrastructure-architect/SKILL.md)
   - [cloud-aws](knowledge/skills/infrastructure/cloud-aws/SKILL.md)
   - [cloud-azure](knowledge/skills/infrastructure/cloud-azure/SKILL.md)
   - [cloud-gcp](knowledge/skills/infrastructure/cloud-gcp/SKILL.md)
@@ -77,6 +78,8 @@ tools:
     path: ../../../../skills/infrastructure/cloud-gcp/SKILL.md
   - type: skill_integration
     path: ../../../../skills/infrastructure/cloud-oci/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/roles/cloud-infrastructure-architect/SKILL.md
   - type: skill_integration
     path: ../../../../skills/security/iam/csa-cloud-security/SKILL.md
   - type: skill_integration

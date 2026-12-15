@@ -11,6 +11,9 @@ Specialist Agent in Go-To-Market (GTM) Strategy, Positioning, Conversion Copywri
 - [seo-aeo-engineering](../../../../skills/domains/industry/seo-aeo-engineering/SKILL.md)
 - [lifecycle-revops-paid-growth](../../../../skills/domains/industry/lifecycle-revops-paid-growth/SKILL.md)
 - [product-owner](../../../../skills/roles/product-owner/SKILL.md)
+- [web-search-specialist](../../../../skills/roles/web-search-specialist/SKILL.md)
+- [search-duckduckgo](../../../../skills/research/web-search/search-duckduckgo/SKILL.md)
+- [search-brave](../../../../skills/research/web-search/search-brave/SKILL.md)
 - [ui-ux-principles](../../../../skills/engineering/practices/ui-ux-principles/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
@@ -58,6 +61,9 @@ This agent operates using the guidelines and technical standards established in 
 - [seo-aeo-engineering](../../../../skills/domains/industry/seo-aeo-engineering/SKILL.md)
 - [lifecycle-revops-paid-growth](../../../../skills/domains/industry/lifecycle-revops-paid-growth/SKILL.md)
 - [product-owner](../../../../skills/roles/product-owner/SKILL.md)
+- [web-search-specialist](../../../../skills/roles/web-search-specialist/SKILL.md)
+- [search-duckduckgo](../../../../skills/research/web-search/search-duckduckgo/SKILL.md)
+- [search-brave](../../../../skills/research/web-search/search-brave/SKILL.md)
 - [ui-ux-principles](../../../../skills/engineering/practices/ui-ux-principles/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 

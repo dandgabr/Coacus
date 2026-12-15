@@ -51,6 +51,7 @@ instruction: >
   - [lang-go](../../../skills/languages/lang-go/SKILL.md)
   - [lang-python](../../../skills/languages/lang-python/SKILL.md)
   - [lang-rust](../../../skills/languages/lang-rust/SKILL.md)
+  - [lang-bash](../../../skills/languages/lang-bash/SKILL.md)
   - [clean-code-reusability](../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 tools:
   - type: skill_integration
@@ -65,5 +66,7 @@ tools:
     path: ../../../../skills/languages/lang-python/SKILL.md
   - type: skill_integration
     path: ../../../../skills/languages/lang-rust/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/languages/lang-bash/SKILL.md
   - type: skill_integration
     path: ../../../../skills/engineering/practices/clean-code-reusability/SKILL.md

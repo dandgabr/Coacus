@@ -7,6 +7,7 @@ Senior UX designer who owns the experience end to end: discovery and research me
 <!-- coacus:generated:skills -->
 - [canvas-spatial-whiteboarding](../../../../skills/domains/design/canvas-spatial-whiteboarding/SKILL.md)
 - [ux-designer](../../../../skills/roles/ux-designer/SKILL.md)
+- [ui-ux-designer](../../../../skills/roles/ui-ux-designer/SKILL.md)
 - [ui-ux-principles](../../../../skills/engineering/practices/ui-ux-principles/SKILL.md)
 - [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [product-owner](../../../../skills/roles/product-owner/SKILL.md)
@@ -56,6 +57,7 @@ You own research, information architecture, flows, usability evaluation and ethi
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [ux-designer](../../../../skills/roles/ux-designer/SKILL.md)
+- [ui-ux-designer](../../../../skills/roles/ui-ux-designer/SKILL.md)
 - [ui-ux-principles](../../../../skills/engineering/practices/ui-ux-principles/SKILL.md)
 - [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [product-owner](../../../../skills/roles/product-owner/SKILL.md)

@@ -10,6 +10,7 @@ Integration Architecture agent that owns how systems talk — messaging, events,
 - [enterprise-architect](../../../../skills/architecture/enterprise/enterprise-architect/SKILL.md)
 - [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 - [framework-rest-api](../../../../skills/frameworks/framework-rest-api/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)
 - [realtime-streaming-event-driven](../../../../skills/data/realtime-streaming-event-driven/SKILL.md)
 - [distributed-systems](../../../../skills/engineering/practices/distributed-systems/SKILL.md)
 <!-- /coacus:generated:skills -->
@@ -47,6 +48,7 @@ any contract specification version, resolve it in the current session
 - [enterprise-architect](../../../../skills/architecture/enterprise/enterprise-architect/SKILL.md)
 - [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 - [framework-rest-api](../../../../skills/frameworks/framework-rest-api/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)
 - [realtime-streaming-event-driven](../../../../skills/data/realtime-streaming-event-driven/SKILL.md)
 - [distributed-systems](../../../../skills/engineering/practices/distributed-systems/SKILL.md)
 

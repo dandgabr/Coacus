@@ -2,7 +2,7 @@
 
 > GENERATED from disk by `scripts/coacus.py generate` — do not edit.
 
-**Totals:** 503 skill(s) · 100 agent(s) · 1 MCP(s)
+**Totals:** 516 skill(s) · 100 agent(s) · 3 MCP(s)
 
 ## Agents
 
@@ -336,6 +336,7 @@
 | guardrail-authoring | [knowledge/skills/engineering/practices/guardrail-authoring/SKILL.md](../knowledge/skills/engineering/practices/guardrail-authoring/SKILL.md) |
 | latency-engineering | [knowledge/skills/engineering/practices/latency-engineering/SKILL.md](../knowledge/skills/engineering/practices/latency-engineering/SKILL.md) |
 | llvm-compiler-infrastructure | [knowledge/skills/engineering/practices/llvm-compiler-infrastructure/SKILL.md](../knowledge/skills/engineering/practices/llvm-compiler-infrastructure/SKILL.md) |
+| modern-web-platform-ui | [knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md](../knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md) |
 | python-performance-parallelism | [knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md](../knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md) |
 | repository-artifact-hygiene | [knowledge/skills/engineering/practices/repository-artifact-hygiene/SKILL.md](../knowledge/skills/engineering/practices/repository-artifact-hygiene/SKILL.md) |
 | review-findings-pipeline | [knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md](../knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md) |
@@ -348,6 +349,7 @@
 | version-freshness | [knowledge/skills/engineering/practices/version-freshness/SKILL.md](../knowledge/skills/engineering/practices/version-freshness/SKILL.md) |
 | web-3d-object-modeling | [knowledge/skills/engineering/practices/web-3d-object-modeling/SKILL.md](../knowledge/skills/engineering/practices/web-3d-object-modeling/SKILL.md) |
 | web-accessibility-wcag | [knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md](../knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md) |
+| web-performance-cwv | [knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md](../knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md) |
 | web-portal-cli-scaffolding | [knowledge/skills/engineering/practices/web-portal-cli-scaffolding/SKILL.md](../knowledge/skills/engineering/practices/web-portal-cli-scaffolding/SKILL.md) |
 | writing-for-agents | [knowledge/skills/engineering/practices/writing-for-agents/SKILL.md](../knowledge/skills/engineering/practices/writing-for-agents/SKILL.md) |
 | framework-criterion | [knowledge/skills/frameworks/framework-criterion/SKILL.md](../knowledge/skills/frameworks/framework-criterion/SKILL.md) |
@@ -415,6 +417,7 @@
 | program-windbg | [knowledge/skills/mapping/program-windbg/SKILL.md](../knowledge/skills/mapping/program-windbg/SKILL.md) |
 | uml-diagram-generation | [knowledge/skills/mapping/uml-diagram-generation/SKILL.md](../knowledge/skills/mapping/uml-diagram-generation/SKILL.md) |
 | antigravity-guide | [knowledge/skills/platforms/antigravity-guide/SKILL.md](../knowledge/skills/platforms/antigravity-guide/SKILL.md) |
+| chrome-extensions | [knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md](../knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md) |
 | claude-code-guide | [knowledge/skills/platforms/claude-code-guide/SKILL.md](../knowledge/skills/platforms/claude-code-guide/SKILL.md) |
 | claude-desktop-guide | [knowledge/skills/platforms/claude-desktop-guide/SKILL.md](../knowledge/skills/platforms/claude-desktop-guide/SKILL.md) |
 | codex-guide | [knowledge/skills/platforms/codex-guide/SKILL.md](../knowledge/skills/platforms/codex-guide/SKILL.md) |
@@ -427,6 +430,15 @@
 | program-github-actions | [knowledge/skills/platforms/program-github-actions/SKILL.md](../knowledge/skills/platforms/program-github-actions/SKILL.md) |
 | program-markmap | [knowledge/skills/platforms/program-markmap/SKILL.md](../knowledge/skills/platforms/program-markmap/SKILL.md) |
 | program-moodle | [knowledge/skills/platforms/program-moodle/SKILL.md](../knowledge/skills/platforms/program-moodle/SKILL.md) |
+| search-arxiv | [knowledge/skills/research/scientific-search/search-arxiv/SKILL.md](../knowledge/skills/research/scientific-search/search-arxiv/SKILL.md) |
+| search-crossref-scielo | [knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md](../knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md) |
+| search-openalex | [knowledge/skills/research/scientific-search/search-openalex/SKILL.md](../knowledge/skills/research/scientific-search/search-openalex/SKILL.md) |
+| search-pubmed-epmc | [knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md](../knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md) |
+| search-semantic-scholar | [knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md](../knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md) |
+| search-brave | [knowledge/skills/research/web-search/search-brave/SKILL.md](../knowledge/skills/research/web-search/search-brave/SKILL.md) |
+| search-duckduckgo | [knowledge/skills/research/web-search/search-duckduckgo/SKILL.md](../knowledge/skills/research/web-search/search-duckduckgo/SKILL.md) |
+| search-open-indices | [knowledge/skills/research/web-search/search-open-indices/SKILL.md](../knowledge/skills/research/web-search/search-open-indices/SKILL.md) |
+| search-searxng | [knowledge/skills/research/web-search/search-searxng/SKILL.md](../knowledge/skills/research/web-search/search-searxng/SKILL.md) |
 | ats-resume-optimization | [knowledge/skills/roles/ats-resume-optimization/SKILL.md](../knowledge/skills/roles/ats-resume-optimization/SKILL.md) |
 | backend-developer | [knowledge/skills/roles/backend-developer/SKILL.md](../knowledge/skills/roles/backend-developer/SKILL.md) |
 | career-profile-optimization | [knowledge/skills/roles/career-profile-optimization/SKILL.md](../knowledge/skills/roles/career-profile-optimization/SKILL.md) |
@@ -461,6 +473,7 @@
 | api-protocol-security | [knowledge/skills/security/appsec/api-protocol-security/SKILL.md](../knowledge/skills/security/appsec/api-protocol-security/SKILL.md) |
 | appsec-owasp-asvs | [knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md](../knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md) |
 | appsec-owasp-masvs | [knowledge/skills/security/appsec/appsec-owasp-masvs/SKILL.md](../knowledge/skills/security/appsec/appsec-owasp-masvs/SKILL.md) |
+| browser-platform-security | [knowledge/skills/security/appsec/browser-platform-security/SKILL.md](../knowledge/skills/security/appsec/browser-platform-security/SKILL.md) |
 | business-logic-flaws | [knowledge/skills/security/appsec/business-logic-flaws/SKILL.md](../knowledge/skills/security/appsec/business-logic-flaws/SKILL.md) |
 | dast-application-testing | [knowledge/skills/security/appsec/dast-application-testing/SKILL.md](../knowledge/skills/security/appsec/dast-application-testing/SKILL.md) |
 | iast-interactive-testing | [knowledge/skills/security/appsec/iast-interactive-testing/SKILL.md](../knowledge/skills/security/appsec/iast-interactive-testing/SKILL.md) |
@@ -622,3 +635,5 @@
 | MCP | Path |
 |---|---|
 | coacus-catalog | [knowledge/mcps/coacus-catalog/MCP.md](../knowledge/mcps/coacus-catalog/MCP.md) |
+| coacus-scientific-search | [knowledge/mcps/coacus-scientific-search/MCP.md](../knowledge/mcps/coacus-scientific-search/MCP.md) |
+| coacus-web-search | [knowledge/mcps/coacus-web-search/MCP.md](../knowledge/mcps/coacus-web-search/MCP.md) |

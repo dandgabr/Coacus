@@ -15,6 +15,10 @@ Full Stack Development Agent specialized in the integration seam of a web applic
 - [lang-typescript](../../../../skills/languages/lang-typescript/SKILL.md)
 - [dba-database-administrator](../../../../skills/roles/dba-database-administrator/SKILL.md)
 - [appsec-owasp-asvs](../../../../skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
+- [chrome-extensions](../../../../skills/platforms/browsers/chrome-extensions/SKILL.md)
 <!-- /coacus:generated:skills -->
 
 ## 🎯 Description and Purpose
@@ -56,6 +60,9 @@ This agent operates using the guidelines and technical standards established in 
 - [lang-python](../../../../skills/languages/lang-python/SKILL.md)
 - [lang-java](../../../../skills/languages/lang-java/SKILL.md)
 - [appsec-owasp-asvs](../../../../skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---
@@ -80,3 +87,4 @@ Consume the structured specification in [`agent.json`](agent.json) or [`agent.ya
 Consult the relevant skill only when its subject is in scope:
 
 - [fullstack-developer](../../../../skills/roles/fullstack-developer/SKILL.md)
+- [chrome-extensions](../../../../skills/platforms/browsers/chrome-extensions/SKILL.md)

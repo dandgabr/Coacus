@@ -1,0 +1,17 @@
+{
+  "name": "coacus-web-search",
+  "transport": "stdio",
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "command": "python3",
+  "args": [
+    "scripts/coacus_web_search_mcp.py"
+  ],
+  "env": {
+    "SEARXNG_URL": "{env:SEARXNG_URL}",
+    "BRAVE_API_KEY": "{env:BRAVE_API_KEY}"
+  }
+}

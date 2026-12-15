@@ -36,7 +36,7 @@ one file and the generated output follows.
 
 Three sources feed the library:
 
-- **Knowledge** — what the framework knows: 474 skills across eleven categories, 100 agents, and one MCP declaration.
+- **Knowledge** — what the framework knows: 487 skills across twelve categories, 100 agents, and three MCP declarations.
 - **Methodology** — how work proceeds: 29 process workflows for planning,
   debugging, review and verification.
 - **Verticals** — domain pipelines, currently `architecture_si`: document ingest
@@ -120,12 +120,12 @@ Full treatment: [`docs/architecture.md`](docs/architecture.md).
 
 | Asset | Count | Breakdown |
 |---|---|---|
-| Skills | 474 | `domains` 168, `security` 135, `engineering` 38, `roles` 25, `languages` 20, `frameworks` 18, `data` 17, `mapping` 16, `architecture` 14, `infrastructure` 10, `platforms` 13 |
+| Skills | 487 | `domains` 168, `security` 136, `engineering` 40, `roles` 25, `languages` 20, `frameworks` 18, `data` 17, `mapping` 16, `architecture` 14, `platforms` 14, `infrastructure` 10, `research` 9 |
 | Agents | 100 | `cybersecurity` 24, `software-engineering` 18, `academic-sciences` 18, `architecture` 13, `specialized-domains` 12, `data-cloud-devops` 8, `core-orchestration` 2, `research-discovery` 5 |
 | Workflows | 29 | Process skills imported from Superpowers and adapted to Coacus conventions, plus native engineering/governance workflows, including `using-coacus` and `learning-consolidation` |
-| MCPs | 1 | `coacus-catalog` |
-| Catalog | 503 skill entries | 474 knowledge skills + 29 workflows, generated from disk (`catalog/catalog.json` + `catalog/INDEX.md`) |
-| Provenance | 1473 entries | `sources.lock.json` ([provenance](docs/standards/provenance.md)) |
+| MCPs | 3 | `coacus-catalog`, `coacus-web-search`, `coacus-scientific-search` |
+| Catalog | 516 skill entries | 487 knowledge skills + 29 workflows, generated from disk (`catalog/catalog.json` + `catalog/INDEX.md`) |
+| Provenance | 1486 entries | `sources.lock.json` ([provenance](docs/standards/provenance.md)) |
 
 ### Core engine (stdlib only; language gate dependency is pinned)
 

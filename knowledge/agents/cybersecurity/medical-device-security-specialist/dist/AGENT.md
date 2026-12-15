@@ -40,6 +40,7 @@ This agent operates using the following skills:
 - [healthtech-standards-security](../../../../skills/domains/industry/healthtech-standards-security/SKILL.md)
 - [network-segmentation-microsegmentation](../../../../skills/security/operations/network-segmentation-microsegmentation/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ## Responsibility boundaries
 

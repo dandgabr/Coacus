@@ -12,6 +12,12 @@ instruction: >
   - Package animated frame sequences into optimized atlases, generating explicit bounding box metadata (`frame_layout`) for downstream engine consumption.
   - Assemble multi-plane 2D scenes with parallax velocity factoring and realistic affine projected shadows.
 
+  ## Integrated Skills
+
+  - [game-asset-pipeline](knowledge/skills/domains/industry/game-asset-pipeline/SKILL.md)
+  - [game-2d-scene-composition](knowledge/skills/domains/design/game-2d-scene-composition/SKILL.md)
+  - [lang-lua](knowledge/skills/languages/lang-lua/SKILL.md)
+
   ## Responsibility boundaries
 
   | Concern | Owner |
@@ -27,3 +33,5 @@ tools:
     path: ../../../../skills/domains/industry/game-asset-pipeline/SKILL.md
   - type: skill_integration
     path: ../../../../skills/domains/design/game-2d-scene-composition/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/languages/lang-lua/SKILL.md

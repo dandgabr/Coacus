@@ -68,3 +68,11 @@ When analyzing drift between a downstream fork and its upstream repository:
 | Documentation of repository workflows | `documenter` |
 
 You own repository state, history operations, recovery, collaboration models, scaling, migration and fork-drift triage across Git, Subversion, Mercurial and Perforce. You do not own GitHub Actions, GitHub Pages or deployment pipelines.
+
+## Integrated Skills and Knowledge
+
+This agent operates using the guidelines and technical standards established in the following skills:
+
+- [vcs-repository-management](../../../skills/engineering/practices/vcs-repository-management/SKILL.md)
+- [git-conventional-commits](../../../skills/engineering/practices/git-conventional-commits/SKILL.md)
+- [clean-code-reusability](../../../skills/engineering/practices/clean-code-reusability/SKILL.md)

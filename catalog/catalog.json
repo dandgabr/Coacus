@@ -2,8 +2,8 @@
   "schema": 1,
   "counts": {
     "agents": 100,
-    "skills": 503,
-    "mcps": 1
+    "skills": 516,
+    "mcps": 3
   },
   "agents": [
     {
@@ -1501,6 +1501,10 @@
       "path": "knowledge/skills/engineering/practices/llvm-compiler-infrastructure/SKILL.md"
     },
     {
+      "name": "modern-web-platform-ui",
+      "path": "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md"
+    },
+    {
       "name": "python-performance-parallelism",
       "path": "knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md"
     },
@@ -1547,6 +1551,10 @@
     {
       "name": "web-accessibility-wcag",
       "path": "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md"
+    },
+    {
+      "name": "web-performance-cwv",
+      "path": "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md"
     },
     {
       "name": "web-portal-cli-scaffolding",
@@ -1817,6 +1825,10 @@
       "path": "knowledge/skills/platforms/antigravity-guide/SKILL.md"
     },
     {
+      "name": "chrome-extensions",
+      "path": "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md"
+    },
+    {
       "name": "claude-code-guide",
       "path": "knowledge/skills/platforms/claude-code-guide/SKILL.md"
     },
@@ -1863,6 +1875,42 @@
     {
       "name": "program-moodle",
       "path": "knowledge/skills/platforms/program-moodle/SKILL.md"
+    },
+    {
+      "name": "search-arxiv",
+      "path": "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md"
+    },
+    {
+      "name": "search-crossref-scielo",
+      "path": "knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md"
+    },
+    {
+      "name": "search-openalex",
+      "path": "knowledge/skills/research/scientific-search/search-openalex/SKILL.md"
+    },
+    {
+      "name": "search-pubmed-epmc",
+      "path": "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md"
+    },
+    {
+      "name": "search-semantic-scholar",
+      "path": "knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md"
+    },
+    {
+      "name": "search-brave",
+      "path": "knowledge/skills/research/web-search/search-brave/SKILL.md"
+    },
+    {
+      "name": "search-duckduckgo",
+      "path": "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md"
+    },
+    {
+      "name": "search-open-indices",
+      "path": "knowledge/skills/research/web-search/search-open-indices/SKILL.md"
+    },
+    {
+      "name": "search-searxng",
+      "path": "knowledge/skills/research/web-search/search-searxng/SKILL.md"
     },
     {
       "name": "ats-resume-optimization",
@@ -1999,6 +2047,10 @@
     {
       "name": "appsec-owasp-masvs",
       "path": "knowledge/skills/security/appsec/appsec-owasp-masvs/SKILL.md"
+    },
+    {
+      "name": "browser-platform-security",
+      "path": "knowledge/skills/security/appsec/browser-platform-security/SKILL.md"
     },
     {
       "name": "business-logic-flaws",
@@ -2625,6 +2677,14 @@
     {
       "name": "coacus-catalog",
       "path": "knowledge/mcps/coacus-catalog/MCP.md"
+    },
+    {
+      "name": "coacus-scientific-search",
+      "path": "knowledge/mcps/coacus-scientific-search/MCP.md"
+    },
+    {
+      "name": "coacus-web-search",
+      "path": "knowledge/mcps/coacus-web-search/MCP.md"
     }
   ]
 }

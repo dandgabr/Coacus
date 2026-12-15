@@ -2,6 +2,12 @@
   "entries": [
     {
       "path": "knowledge/mcps/coacus-catalog"
+    },
+    {
+      "path": "knowledge/mcps/coacus-scientific-search"
+    },
+    {
+      "path": "knowledge/mcps/coacus-web-search"
     }
   ]
 }

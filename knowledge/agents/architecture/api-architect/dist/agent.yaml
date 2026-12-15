@@ -35,6 +35,7 @@ instruction: >
   - [framework-rest-api](knowledge/skills/frameworks/framework-rest-api/SKILL.md)
   - [framework-grpc](knowledge/skills/frameworks/framework-grpc/SKILL.md)
   - [framework-graphql](knowledge/skills/frameworks/framework-graphql/SKILL.md)
+  - [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md)
   - [api-protocol-security](knowledge/skills/security/appsec/api-protocol-security/SKILL.md)
 
   ## Responsibility boundaries
@@ -69,5 +70,7 @@ tools:
     path: ../../../../skills/frameworks/framework-grpc/SKILL.md
   - type: skill_integration
     path: ../../../../skills/frameworks/framework-graphql/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/frameworks/framework-soap/SKILL.md
   - type: skill_integration
     path: ../../../../skills/security/appsec/api-protocol-security/SKILL.md

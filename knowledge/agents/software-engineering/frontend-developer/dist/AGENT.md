@@ -12,6 +12,8 @@ Senior specialist agent in Frontend Engineering and Design Engineering, masterin
 - [framework-vue](../../../../skills/frameworks/framework-vue/SKILL.md)
 - [lang-typescript](../../../../skills/languages/lang-typescript/SKILL.md)
 - [frontend-developer](../../../../skills/roles/frontend-developer/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [ui-motion-interaction](../../../../skills/domains/design/ui-motion-interaction/SKILL.md)
 - [ui-scroll-driven-motion](../../../../skills/domains/design/ui-scroll-driven-motion/SKILL.md)
@@ -19,7 +21,9 @@ Senior specialist agent in Frontend Engineering and Design Engineering, masterin
 - [javascript-high-performance](../../../../skills/languages/javascript-high-performance/SKILL.md)
 - [framework-testing-javascript](../../../../skills/frameworks/framework-testing-javascript/SKILL.md)
 - [appsec-owasp-asvs](../../../../skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 - [gnome-shell-extension-development](../../../../skills/engineering/practices/gnome-shell-extension-development/SKILL.md)
+- [chrome-extensions](../../../../skills/platforms/browsers/chrome-extensions/SKILL.md)
 <!-- /coacus:generated:skills -->
 
 ## 🎯 Description and Purpose
@@ -56,6 +60,8 @@ You own the implementation of the received design: components, framework integra
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [frontend-developer](../../../../skills/roles/frontend-developer/SKILL.md)
+- [modern-web-platform-ui](../../../../skills/engineering/practices/modern-web-platform-ui/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [ui-motion-interaction](../../../../skills/domains/design/ui-motion-interaction/SKILL.md)
 - [ui-scroll-driven-motion](../../../../skills/domains/design/ui-scroll-driven-motion/SKILL.md)
@@ -67,6 +73,7 @@ This agent operates using the guidelines and technical standards established in 
 - [lang-typescript](../../../../skills/languages/lang-typescript/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [appsec-owasp-asvs](../../../../skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 - [gnome-shell-extension-development](../../../../skills/engineering/practices/gnome-shell-extension-development/SKILL.md)
 
 ---
@@ -95,3 +102,4 @@ When the project already uses Tabler or explicitly requests it, consult [framewo
 Consult the relevant skill only when its subject is in scope:
 
 - Consult [WebAssembly engineering](../../../../skills/languages/webassembly/SKILL.md) when the task involves WebAssembly.
+- Consult [chrome-extensions](../../../../skills/platforms/browsers/chrome-extensions/SKILL.md) when building or reviewing Chromium browser extensions (Manifest V3).

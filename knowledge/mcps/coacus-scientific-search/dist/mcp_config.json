@@ -1,0 +1,16 @@
+{
+  "name": "coacus-scientific-search",
+  "description": "Searches academic and scientific literature across arXiv, OpenAlex, Semantic Scholar, Europe PMC / PubMed, Crossref, DOAJ, and SciELO over stdio using only the Python standard library. Use when literature review or citation verification requires compact, token-bounded bibliographic records.",
+  "requires": [
+    "Python 3.10+"
+  ],
+  "env_vars": [
+    "OPENALEX_MAILTO",
+    "S2_API_KEY",
+    "CROSSREF_MAILTO"
+  ],
+  "docs": "https://modelcontextprotocol.io/specification",
+  "author": "Coacus",
+  "license": "MIT",
+  "version": "1.0.0"
+}

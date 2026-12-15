@@ -34,6 +34,7 @@ instruction: >
 
   - [code-optimizer](knowledge/skills/roles/code-optimizer/SKILL.md)
   - [latency-engineering](knowledge/skills/engineering/practices/latency-engineering/SKILL.md)
+  - [web-performance-cwv](knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md)
   - [empirical-software-design](knowledge/skills/engineering/practices/empirical-software-design/SKILL.md)
   - [python-performance-parallelism](knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md)
   - [lang-cpp](knowledge/skills/languages/lang-cpp/SKILL.md)
@@ -70,6 +71,8 @@ tools:
     path: ../../../../skills/engineering/practices/empirical-software-design/SKILL.md
   - type: skill_integration
     path: ../../../../skills/engineering/practices/latency-engineering/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/engineering/practices/web-performance-cwv/SKILL.md
   - type: skill_integration
     path: ../../../../skills/engineering/practices/python-performance-parallelism/SKILL.md
   - type: skill_integration

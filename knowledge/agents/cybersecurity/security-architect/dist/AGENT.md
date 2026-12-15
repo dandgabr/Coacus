@@ -9,6 +9,7 @@ Acts as the security architect of the project: owns its security architecture, t
 - [c4-model-architecture](../../../../skills/engineering/practices/c4-model-architecture/SKILL.md)
 - [zero-trust-architecture-engineering](../../../../skills/infrastructure/zero-trust-architecture-engineering/SKILL.md)
 - [appsec-owasp-asvs](../../../../skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 - [quantitative-risk-fair](../../../../skills/security/grc/quantitative-risk-fair/SKILL.md)
 - [security-privacy](../../../../skills/security/grc/security-privacy/SKILL.md)
 - [security-architecture-patterns](../../../../skills/security/operations/security-architecture-patterns/SKILL.md)
@@ -16,6 +17,7 @@ Acts as the security architect of the project: owns its security architecture, t
 - [security-technical-opinion](../../../../skills/security/operations/security-technical-opinion/SKILL.md)
 - [secure-by-design](../../../../skills/security/operations/secure-by-design/SKILL.md)
 - [threat-modeler](../../../../skills/security/operations/threat-modeler/SKILL.md)
+- [supply-chain-threat-modeling](../../../../skills/security/operations/supply-chain-threat-modeling/SKILL.md)
 <!-- /coacus:generated:skills -->
 
 ## 🎯 Description and Purpose
@@ -61,11 +63,14 @@ This agent operates using the guidelines and technical standards established in 
 - [secure-by-design](../../../../skills/security/operations/secure-by-design/SKILL.md)
 - [zero-trust-architecture-engineering](../../../../skills/infrastructure/zero-trust-architecture-engineering/SKILL.md)
 - [threat-modeler](../../../../skills/security/operations/threat-modeler/SKILL.md)
+- [supply-chain-threat-modeling](../../../../skills/security/operations/supply-chain-threat-modeling/SKILL.md)
 - [security-technical-opinion](../../../../skills/security/operations/security-technical-opinion/SKILL.md)
 - [quantitative-risk-fair](../../../../skills/security/grc/quantitative-risk-fair/SKILL.md)
 - [appsec-owasp-asvs](../../../../skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 - [security-privacy](../../../../skills/security/grc/security-privacy/SKILL.md)
 - [c4-model-architecture](../../../../skills/engineering/practices/c4-model-architecture/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ---
 

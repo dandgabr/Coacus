@@ -24,7 +24,7 @@
       "source_path": "agents/academic-sciences/biotechnologist/AGENT.md",
       "source_sha256": "fec3c03fbfb321d9439ee4f226d1bfa81b16fe68d71c4ca2cee52b858475270f",
       "target_path": "knowledge/agents/academic-sciences/biotechnologist/agent.source.md",
-      "target_sha256": "4f299d5e8a282ee67177f9c19cd94b0c0e88e17e4f2c33f0ffb9e9e4865f99fb",
+      "target_sha256": "3cb99604fc129ecc4ae948aa00abcccedc7a1497307ac345e7273660bc7e8c80",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -41,7 +41,7 @@
       "source_path": "agents/academic-sciences/chemical-engineer/AGENT.md",
       "source_sha256": "b761b36aada3a6977a9d93aaf33a613db6ff28789745bf966e83fe00ccff9a2c",
       "target_path": "knowledge/agents/academic-sciences/chemical-engineer/agent.source.md",
-      "target_sha256": "8363764d81cccac809d1b87b1a4afaa25814f00ec8f0740bf344b78d5c7428db",
+      "target_sha256": "2cd16dc61785c0f3276b9201a5cbdfcd1bb618b72fdda559b03546e3f65e6117",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -92,7 +92,7 @@
       "source_path": "agents/academic-sciences/computer-scientist/AGENT.md",
       "source_sha256": "36ac1116375be024b797e935f90d30e85cbaf174be74f9c546fbcd3bf82222ac",
       "target_path": "knowledge/agents/academic-sciences/computer-scientist/agent.source.md",
-      "target_sha256": "6af9698f9bb4f9a7726fd156d127e25b38c0ae44f819e23261487ee46838ea11",
+      "target_sha256": "ed21571471c7f431a44ddb296a4887f1045c6eff80d6879357a1207a93aa3c50",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -143,7 +143,7 @@
       "source_path": "agents/academic-sciences/mathematician/AGENT.md",
       "source_sha256": "6b672a899ef3fe90155de41df0950b319a511804a62e6e1b514547104a731765",
       "target_path": "knowledge/agents/academic-sciences/mathematician/agent.source.md",
-      "target_sha256": "ece7166c04c0c3cc723bcb61ba0fe6aed9504e5776f7c462ab3155998557a599",
+      "target_sha256": "9e8a70c236b70192b031a7dfaab0538d4bf1cd334a93e799a42f47cd872c0b6b",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -211,7 +211,7 @@
       "source_path": "agents/academic-sciences/physicist/AGENT.md",
       "source_sha256": "014599c8221bc0f2a896633ae51ddae3e61a501df88237e55b8b5ce82410be10",
       "target_path": "knowledge/agents/academic-sciences/physicist/agent.source.md",
-      "target_sha256": "b57f51510b18e195bdf558d536f2fac1b01d7238019595940cd7b0c6f8c86288",
+      "target_sha256": "f03e14f7655fa90c7451b655f8932e2aaafb805c50a8a3c55a377233f0fb0573",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -228,7 +228,7 @@
       "source_path": "agents/academic-sciences/quantum-computing-specialist/AGENT.md",
       "source_sha256": "1132831bb2500b5390ed41f720d12a3c3ca4c86217eef5c317ed33c983781062",
       "target_path": "knowledge/agents/academic-sciences/quantum-computing-specialist/agent.source.md",
-      "target_sha256": "149c4409a502c49236e8ab986c4f42285aefbe95190a109e5aff7e6217ed5876",
+      "target_sha256": "baa1f6f73641ed4cab6ffd1f7d85084cafc138752d0cad4027c45f9e1006bd21",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -296,7 +296,7 @@
       "source_path": "agents/cybersecurity/ai-security-specialist/AGENT.md",
       "source_sha256": "9b78d9ed610c04dabeb8af151ae7996dfa92a7e9f4526ccc2d1a94d2a040577f",
       "target_path": "knowledge/agents/cybersecurity/ai-security-specialist/agent.source.md",
-      "target_sha256": "4372368cb9e9e6a4a6468899ebdc8bcb5e13e23112f21c68c1b2293f9726b8a9",
+      "target_sha256": "a51f12a8a496fa7cbc0c9434106b1f305e0810ada1a1d76c8efa5c5da9619d98",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -364,7 +364,7 @@
       "source_path": "agents/cybersecurity/pentester-agent/AGENT.md",
       "source_sha256": "ea1e6a9c0a26f2e67378aff13e152d74d55f82771db6aa96f4d033b0491f3d82",
       "target_path": "knowledge/agents/cybersecurity/pentester-agent/agent.source.md",
-      "target_sha256": "9170908bc31d9e8f2a3dccb6b3789f518dd6338f98a8f1de2ddbc7ceeaaaf1e8",
+      "target_sha256": "4894d085c01c2dcbc389a6a967b91e6d1da432d135a7c2682cf06d99807fcc94",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -381,7 +381,7 @@
       "source_path": "agents/cybersecurity/reverse-engineer-agent/AGENT.md",
       "source_sha256": "2f892a40242687ad964e0774caccdb48b8f7a3bf54814209859a5baaf82b03f0",
       "target_path": "knowledge/agents/cybersecurity/reverse-engineer-agent/agent.source.md",
-      "target_sha256": "3e02cbfd6b141713430ff73b3ef504fa10cb85268e012f232ba217358abd5f8e",
+      "target_sha256": "272d416a238bf1cbdacaee5a1c76a513fe7509ed66a9e21103960b06f5787f49",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -398,7 +398,7 @@
       "source_path": "agents/cybersecurity/security-architect/AGENT.md",
       "source_sha256": "1271fb74006514f8ce9dd622b916547c9cb6a24f9f63b3ec9dbfa55bab27e7f9",
       "target_path": "knowledge/agents/cybersecurity/security-architect/agent.source.md",
-      "target_sha256": "937e3a592082a9ef0b1fbaea08033cf7db2338108671eed62795748601b86db3",
+      "target_sha256": "89484765dc0a629632a33f50d8ef16a13a6db01c24ba5f6b55b4b112f45e20b1",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -415,7 +415,7 @@
       "source_path": "agents/cybersecurity/security-specialist/AGENT.md",
       "source_sha256": "a72af0d6d283095ba6a3cbdaf71d2251d77dc2deba595091075a104f87cde4ee",
       "target_path": "knowledge/agents/cybersecurity/security-specialist/agent.source.md",
-      "target_sha256": "297766be98b247c6e493cbc2994f41bb339dea656d1bfc0ca1e54ac250309ea3",
+      "target_sha256": "303bf30212020c8f2e264e3ec651cf2881a995ba5d32f144be7a849576baabe2",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -433,7 +433,7 @@
       "source_path": "agents/data-cloud-devops/cloud-infrastructure-architect/AGENT.md",
       "source_sha256": "9ed10c3fe7cc342374cfa869c3f6464ca6ac26afa04beeb04aa83bfb87ee138a",
       "target_path": "knowledge/agents/data-cloud-devops/cloud-infrastructure-architect/agent.source.md",
-      "target_sha256": "5825c78fbffd3fef53867fb766fb5e78c81f548eeb157359decf6a874761e86c",
+      "target_sha256": "c2d445185cdadd39addbc071c5acf793bf87cf8d6a7b531b93c469e240af4845",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -467,7 +467,7 @@
       "source_path": "agents/data-cloud-devops/data-engineer-specialist/AGENT.md",
       "source_sha256": "724375e5b4a4cfd52ef015fe1c57b49a2821fd349ec949c7af268933cb1c8343",
       "target_path": "knowledge/agents/data-cloud-devops/data-engineer-specialist/agent.source.md",
-      "target_sha256": "277ac4a3cf5d5fc0c60a578345d6025dce52685f840f89ed2176dd8105385335",
+      "target_sha256": "a9cab923eb812dec78aa775cd07f9715a175c1380a87454b0db073a7c084c18e",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -501,7 +501,7 @@
       "source_path": "agents/data-cloud-devops/devops-engineer/AGENT.md",
       "source_sha256": "b930150e6bd44c613b5f3329c4cbf1111bb4946d8a530972e9191a851256464a",
       "target_path": "knowledge/agents/data-cloud-devops/devops-engineer/agent.source.md",
-      "target_sha256": "fa8bad2bdbc3b821378a1960ceacfc5298461e02aea899d38defb70b006ece8b",
+      "target_sha256": "bd4bb467ae0b277a0f33c5aab1ddc99f9a9ea9dee70c45c9bd73238fd2b20d39",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -538,7 +538,7 @@
       "source_path": "agents/research-discovery/code-mapping-specialist/AGENT.md",
       "source_sha256": "898ee60fdbdf2687374106ccf7f01892e20c328d0b34ab6656ec544b883d5ff5",
       "target_path": "knowledge/agents/research-discovery/code-mapping-specialist/agent.source.md",
-      "target_sha256": "382b2a654431cb9d7bb7167d3ac1b89ac8ca6e1b3b727c75d603c0e7244ba164",
+      "target_sha256": "0a52bda7f6305e4045b298b93d604b82b401dbdac64758b2eef6d0e8ccd35e10",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -555,7 +555,7 @@
       "source_path": "agents/research-discovery/scientific-researcher/AGENT.md",
       "source_sha256": "208a17fec24b62663cadc3f26290ccbdef8a582ffc774c8c355bbdb297b3c97b",
       "target_path": "knowledge/agents/research-discovery/scientific-researcher/agent.source.md",
-      "target_sha256": "2fb81d23c97b22b19235b202503e49fb754163922fd2fc738ffff4acb8bc849c",
+      "target_sha256": "12f78620bce1e29d3e11ab0cfd1f903648d9b0fd0804f1e22c2853b8d828aa8e",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -572,7 +572,7 @@
       "source_path": "agents/research-discovery/web-researcher/AGENT.md",
       "source_sha256": "57c732022056b3f04c3dba62b1208fab8fd7cfa962b78b4d143d4ac4090fd859",
       "target_path": "knowledge/agents/research-discovery/web-researcher/agent.source.md",
-      "target_sha256": "74f20f30033e8e0074280c598e9f44b9b0d42d4a100454d84d6c570c34960081",
+      "target_sha256": "122201a44d238120a8f302e00c2e00d7318c111965f09aa1b1ae2fae9b00c902",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -589,7 +589,7 @@
       "source_path": "agents/software-engineering/backend-developer/AGENT.md",
       "source_sha256": "3d1ad2591e09c769a854ff5f10481ea02320d6fabdeb484d0e1faf837583eece",
       "target_path": "knowledge/agents/software-engineering/backend-developer/agent.source.md",
-      "target_sha256": "1b3421367af87c17789a4138db2545ac1aae9b3222f027d963c5c5f40b096e96",
+      "target_sha256": "54c65d9669e94f693e81a03ed0660c8a660c98eab921365d17daaece2f9b93a8",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -606,7 +606,7 @@
       "source_path": "agents/software-engineering/code-optimizer/AGENT.md",
       "source_sha256": "b34c2e3157739d43cbeccf88f18e59f8cc873101b02344b7971827027c67db88",
       "target_path": "knowledge/agents/software-engineering/code-optimizer/agent.source.md",
-      "target_sha256": "211c2f01ce71c6db73e3237d21741ad288b42777ac943b6e9f2c745939320a47",
+      "target_sha256": "260bcf79ba492a497b0cec5f498674838d0caf9a6a098426f98e01f336109115",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -623,7 +623,7 @@
       "source_path": "agents/software-engineering/documenter/AGENT.md",
       "source_sha256": "eac2de60990f318ddcbccb52425c8cb8a80edb70c336d7f51d94f7ee889c2bf8",
       "target_path": "knowledge/agents/software-engineering/documenter/agent.source.md",
-      "target_sha256": "daff3ea30906b5bc05638a5b126414f5a5d8741804682fa62bf99302c81784bd",
+      "target_sha256": "b22284032829f8dfc04d806c73654d0db9fce72f2b6e07be7a55e005ea0ca4ed",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -640,7 +640,7 @@
       "source_path": "agents/software-engineering/frontend-developer/AGENT.md",
       "source_sha256": "ac8941cf7d4ae7d25511fb1889f086a216c22236e87ca5fd3592701d9d3bacbb",
       "target_path": "knowledge/agents/software-engineering/frontend-developer/agent.source.md",
-      "target_sha256": "9424ca72ee84796baa24fa17eea884ea036771ecc6bd422cb8d0f3ef49418c79",
+      "target_sha256": "a3674fa3157b329ce2d277f37e65d91b6ba411aefd446753219d817b6d66e6ca",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -657,7 +657,7 @@
       "source_path": "agents/software-engineering/fullstack-developer/AGENT.md",
       "source_sha256": "4ed5cb2137a0e280bf20c693a85ede791e850a0d16d6614ccb7b6f338dc46649",
       "target_path": "knowledge/agents/software-engineering/fullstack-developer/agent.source.md",
-      "target_sha256": "78c80d09409754f74646f92f4f40271ac141d785856089ba918e724772c60247",
+      "target_sha256": "18ea57734eb44077641224c27225c940862bf76eb9f4cbb21b30f578a49c4124",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -674,7 +674,7 @@
       "source_path": "agents/software-engineering/github-specialist/AGENT.md",
       "source_sha256": "0e22e60d5b8d9f33d85295e8545a4c25ea964b296c5580fd4f56ba3086b790da",
       "target_path": "knowledge/agents/software-engineering/github-specialist/agent.source.md",
-      "target_sha256": "89e9d2896f3ea3b91a8a278636f877a2aa477c836f1b31ea4642ad98a9864644",
+      "target_sha256": "89f42ac45cacaf5c92dc5ae7f5ec6694d36e0b3d8f020db0b3fb867e4db743a9",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -691,7 +691,7 @@
       "source_path": "agents/software-engineering/java-enterprise-architect/AGENT.md",
       "source_sha256": "a841f6db6ced267ea8efa9ffd209bdc160dc1029227be640d3cd5448177497bd",
       "target_path": "knowledge/agents/software-engineering/java-enterprise-architect/agent.source.md",
-      "target_sha256": "45a20589fd1013102e1b8ece5fa4b089b16607ac2936d11f83ea7f3ccd041283",
+      "target_sha256": "fbf043000fc7e43b8848064691f121153e76a3d1af86d333e153abb536c21095",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -708,7 +708,7 @@
       "source_path": "agents/software-engineering/project-reviewer/AGENT.md",
       "source_sha256": "220c530ff5bfcf6040914722f967a2c1517669ddc37b031ddd597bb790915d30",
       "target_path": "knowledge/agents/software-engineering/project-reviewer/agent.source.md",
-      "target_sha256": "d62119e1a7fc6c13cfa795f8e5e88cdfb9e161d2867aac1f036173b66924b2b4",
+      "target_sha256": "dd3852c1018701ececb21b4c64dbec6369bbb11b208c4d00e03527cf91a4c421",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -742,7 +742,7 @@
       "source_path": "agents/software-engineering/software-architect/AGENT.md",
       "source_sha256": "7c22af03d3c0120cd73472b2586f89babcc4aad647d3d947926797a9f7e7db4b",
       "target_path": "knowledge/agents/software-engineering/software-architect/agent.source.md",
-      "target_sha256": "31166e7a7096db6d322b4a08d4324713157ebab09f6096b50bd70531fc6e95c0",
+      "target_sha256": "a17416ecd98f8b391106a8aa4f1bf0ce1c3b6e85a65f7238c5eadc73c1032eac",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -759,7 +759,7 @@
       "source_path": "agents/software-engineering/vcs-repository-specialist/AGENT.md",
       "source_sha256": "1169c2f5418a5ac8b72761ace55c5e682deb606c9c2edae646f6c72ae3bd4b29",
       "target_path": "knowledge/agents/software-engineering/vcs-repository-specialist/agent.source.md",
-      "target_sha256": "4ab51d5b52d009782d8cf32ea497209def25e93c0befffe1769aec35f7b75523",
+      "target_sha256": "8cd689d2c22c9b7bb9805583b2e4dbd840793e64b61d62bfef8b66fefc6e40b3",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -776,7 +776,7 @@
       "source_path": "agents/specialized-domains/career-coach-job-hunter/AGENT.md",
       "source_sha256": "a59a8805e39769ac35adbe69d724720d7227e05b7f7ba64a7ead3c432896eaaa",
       "target_path": "knowledge/agents/specialized-domains/career-coach-job-hunter/agent.source.md",
-      "target_sha256": "7598718d010d31478c8ff7007cc2de79c16d2dddb2f7a698dab58df847d89bfa",
+      "target_sha256": "49ed754b4c6684bc18370ff418678f89d792a4164b10a1c261e391173b43c271",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -793,7 +793,7 @@
       "source_path": "agents/specialized-domains/information-systems-specialist/AGENT.md",
       "source_sha256": "67107fea225e90202b4e9e9668cb7a59a2e809c060c8b672b8e629e5d1c5940b",
       "target_path": "knowledge/agents/specialized-domains/information-systems-specialist/agent.source.md",
-      "target_sha256": "7feab94ac31fda319c13780daf89989ccc4a6237998909c0da06fdbb37461a0b",
+      "target_sha256": "a57031067ac4c46944e3dc6b9aa0e2a5e96c32aef2c4c897e86f8c09904acd63",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -827,7 +827,7 @@
       "source_path": "agents/specialized-domains/moodle-specialist/AGENT.md",
       "source_sha256": "9c68056d21967fdbde468118f028c8df30afaa47bae678f5953a674c3eb2fd9d",
       "target_path": "knowledge/agents/specialized-domains/moodle-specialist/agent.source.md",
-      "target_sha256": "ca33e1fa793345b53d1f4faa6742b780258d206f4d94e09282cc870ca54fd662",
+      "target_sha256": "bcfcb9551dd0d1b160c4d6b872a3201e00f5af84c0dabd8aba516bde8ebae10d",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -844,7 +844,7 @@
       "source_path": "agents/specialized-domains/skill-creator/AGENT.md",
       "source_sha256": "94ee1b38efcfff4e67ab9943fdb22b00e8c390068d00ba4170019126c1ffaa5d",
       "target_path": "knowledge/agents/specialized-domains/skill-creator/agent.source.md",
-      "target_sha256": "942648cb73e6d20c8786100a51d500bf44cd72cc7f744a08679bf01eb2422cb8",
+      "target_sha256": "49a503f98cdaf0f1b3742bc3839c2dcafbd7d98ff10b785213da51590092d451",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -2918,9 +2918,9 @@
       "source_repo": "skills",
       "source_commit": "b23ec7f988fe47ba47ca1b304329dcc85929abec+dirty",
       "source_path": "skills/domains/academic-scientific-research/SKILL.md",
-      "source_sha256": "13336b9d534fa12efa6ca8b75dec20fc6a3941947f92c55582eea717b1231fbe",
+      "source_sha256": "ed6cc67b6241d6e3288ad01e7d7f328466df1ddc58d7859d67163935ee0627e8",
       "target_path": "knowledge/skills/domains/academic/academic-scientific-research/SKILL.md",
-      "target_sha256": "13336b9d534fa12efa6ca8b75dec20fc6a3941947f92c55582eea717b1231fbe",
+      "target_sha256": "ed6cc67b6241d6e3288ad01e7d7f328466df1ddc58d7859d67163935ee0627e8",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -6893,7 +6893,7 @@
       "source_path": "skills/domains/javascript-high-performance/SKILL.md",
       "source_sha256": "ce292182867ddbb180d79d737cdc9bb8005eb8f00509db219eda6e825e421db7",
       "target_path": "knowledge/skills/languages/javascript-high-performance/SKILL.md",
-      "target_sha256": "1d7889f08eee9630262afabfab4b5d9a1b629c8887464896f6d994288c83b51d",
+      "target_sha256": "cfd35f7f4d1e9be176059b27d1b566fdd84076b1aea6d5c39554f0ea9239e5ab",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -8284,7 +8284,7 @@
       "source_path": "skills/domains/webassembly/SKILL.md",
       "source_sha256": "a0ddf65c4cafa94e860cc1ce7e693e27817f524987393bf7b6adf9f970a1e814",
       "target_path": "knowledge/skills/languages/webassembly/SKILL.md",
-      "target_sha256": "d0238c448584275791825d54d71626792fc9e430645f3dd4807d835f9f7893ba",
+      "target_sha256": "e7ea192f8505521534862bd16db4bd353db29fe3bef248de47168687eabae62d",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -10689,7 +10689,7 @@
       "source_path": "skills/roles/frontend-developer/SKILL.md",
       "source_sha256": "8c668ea5b9d7219f63fa9d7de4d89af1b01c81aea854fb970f9c5942b0180b03",
       "target_path": "knowledge/skills/roles/frontend-developer/SKILL.md",
-      "target_sha256": "03e103a99910cbfe322e40811d9c6cdec77cd1dd638a38c965350c4228c5805b",
+      "target_sha256": "ba64ebc968d2d6091c2f903d1ab3f830f384dd05cc4aefbf01e5e706cfc54a7f",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -11139,7 +11139,7 @@
       "source_path": "skills/roles/qa-engineer/SKILL.md",
       "source_sha256": "dd37cd987a10ad5c4bed8b7ac3db2e83baf28c6a50a087ed36356831e4ad7e7f",
       "target_path": "knowledge/skills/roles/qa-engineer/SKILL.md",
-      "target_sha256": "7dd7082d7d846aee5c2cc35665b0246f751baa6436f59f125c25323a3b01a2dc",
+      "target_sha256": "0496809fa71358e2116965ff56a45876c5e0defb3d475342b5ffc60d7056da3c",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -11452,9 +11452,9 @@
       "source_repo": "skills",
       "source_commit": "b23ec7f988fe47ba47ca1b304329dcc85929abec+dirty",
       "source_path": "skills/roles/web-search-specialist/SKILL.md",
-      "source_sha256": "df1794b2c985e4944ac912b7a09cad7d3ec18a1c1d1aca177843799677a5eeef",
+      "source_sha256": "7880eb427e0165d09ec67093619470b4f33235a5336458bf1be24f840f0b8eaf",
       "target_path": "knowledge/skills/roles/web-search-specialist/SKILL.md",
-      "target_sha256": "df1794b2c985e4944ac912b7a09cad7d3ec18a1c1d1aca177843799677a5eeef",
+      "target_sha256": "7880eb427e0165d09ec67093619470b4f33235a5336458bf1be24f840f0b8eaf",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -11594,9 +11594,9 @@
       "source_repo": "skills",
       "source_commit": "b23ec7f988fe47ba47ca1b304329dcc85929abec+dirty",
       "source_path": "skills/security/ai-security/ai-llm-slm-security/SKILL.md",
-      "source_sha256": "2305c2525ca7c0ca74a905bb324f059123d9743701ffd47f27908fc7c43ac2b8",
+      "source_sha256": "5b5fba9301f631284d97e3e739f33a26c18e7e58c3b5caefe14c91e28122e3ab",
       "target_path": "knowledge/skills/security/ai/ai-llm-slm-security/SKILL.md",
-      "target_sha256": "2305c2525ca7c0ca74a905bb324f059123d9743701ffd47f27908fc7c43ac2b8",
+      "target_sha256": "5b5fba9301f631284d97e3e739f33a26c18e7e58c3b5caefe14c91e28122e3ab",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -12645,9 +12645,9 @@
       "source_repo": "skills",
       "source_commit": "b23ec7f988fe47ba47ca1b304329dcc85929abec+dirty",
       "source_path": "skills/security/crypto-pki/cryptography-pqc-standards/SKILL.md",
-      "source_sha256": "7d1febcc45c1027f09fb3f24a97a475d49152e5f488f8e7e5e5e19fd4e59454e",
+      "source_sha256": "e561a407230934e9668469d22252de61203636427081d01a8662af9d8758ee3c",
       "target_path": "knowledge/skills/security/crypto/cryptography-pqc-standards/SKILL.md",
-      "target_sha256": "7d1febcc45c1027f09fb3f24a97a475d49152e5f488f8e7e5e5e19fd4e59454e",
+      "target_sha256": "e561a407230934e9668469d22252de61203636427081d01a8662af9d8758ee3c",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -13221,9 +13221,9 @@
       "source_repo": "skills",
       "source_commit": "b23ec7f988fe47ba47ca1b304329dcc85929abec+dirty",
       "source_path": "skills/security/grc-compliance/security-privacy/SKILL.md",
-      "source_sha256": "1148462add89841987d97dedb4a78640ad7896643b6dd73b71bdddb639a31e0b",
+      "source_sha256": "4e94519cfbf548c468acc6aa72bef00f00dd8be729cf8f97ca32f91474e78fda",
       "target_path": "knowledge/skills/security/grc/security-privacy/SKILL.md",
-      "target_sha256": "1148462add89841987d97dedb4a78640ad7896643b6dd73b71bdddb639a31e0b",
+      "target_sha256": "4e94519cfbf548c468acc6aa72bef00f00dd8be729cf8f97ca32f91474e78fda",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -13961,9 +13961,9 @@
       "source_repo": "skills",
       "source_commit": "b23ec7f988fe47ba47ca1b304329dcc85929abec+dirty",
       "source_path": "skills/security/ops-architecture/auth-protocols-mfa/SKILL.md",
-      "source_sha256": "560bb31a6b3dcc67b8d0906b17be4f5043ec3904357f2e1d3557a7da06812c4b",
+      "source_sha256": "a5bd4f8fbe2feddeaab4230bf5d1516bc135834864a2b257a3a6838b05a3babd",
       "target_path": "knowledge/skills/security/operations/auth-protocols-mfa/SKILL.md",
-      "target_sha256": "560bb31a6b3dcc67b8d0906b17be4f5043ec3904357f2e1d3557a7da06812c4b",
+      "target_sha256": "a5bd4f8fbe2feddeaab4230bf5d1516bc135834864a2b257a3a6838b05a3babd",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -16100,7 +16100,7 @@
       "source_path": "skills/writing-skills/SKILL.md",
       "source_sha256": "bbdfe742f853562e643a3d40d64476359d47881e39cef80a189283fa26d11ab9",
       "target_path": "methodology/workflows/writing-skills/SKILL.md",
-      "target_sha256": "e9a189e72fca6ea01fbe174fe966846d620a52fb495d97715b33b47b853f8cac",
+      "target_sha256": "22beca19ff0616f4b164ea6b5d339b2dae0618f551f3371ef88cd74d0c0c36c1",
       "origin_license": "MIT",
       "transform": [
         "imported",
@@ -16230,9 +16230,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/security/ai/ai-agentic-security/SKILL.md",
-      "source_sha256": "1ea3231ded2c6ecdacb3a4793e9eb9d5e0c6f23f43c497a6ae7845b9793de6d6",
+      "source_sha256": "7ed6ef620fb327ecd2988ac3a2151354cef862e89916cad9370792e9c2da2e49",
       "target_path": "knowledge/skills/security/ai/ai-agentic-security/SKILL.md",
-      "target_sha256": "1ea3231ded2c6ecdacb3a4793e9eb9d5e0c6f23f43c497a6ae7845b9793de6d6",
+      "target_sha256": "7ed6ef620fb327ecd2988ac3a2151354cef862e89916cad9370792e9c2da2e49",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -16350,9 +16350,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/security/appsec/web-injection-classes/SKILL.md",
-      "source_sha256": "8b0b75bdfc7589b42a585406574610948fee74b0381715317d8769dfcc764b25",
+      "source_sha256": "5514e32849beac5fc617fbf68c95319221d26533e086fd61e57e31322f0ca97e",
       "target_path": "knowledge/skills/security/appsec/web-injection-classes/SKILL.md",
-      "target_sha256": "8b0b75bdfc7589b42a585406574610948fee74b0381715317d8769dfcc764b25",
+      "target_sha256": "5514e32849beac5fc617fbf68c95319221d26533e086fd61e57e31322f0ca97e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17385,9 +17385,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/medical-device-security-specialist/agent.source.md",
-      "source_sha256": "169260bee92a50edef7b56995702bfb2f4b4e3ff224676cade01f92e369aa1cf",
+      "source_sha256": "35860753658dc431246002321b8ad99b34488c61283d406a54188c9719aea4ca",
       "target_path": "knowledge/agents/cybersecurity/medical-device-security-specialist/agent.source.md",
-      "target_sha256": "169260bee92a50edef7b56995702bfb2f4b4e3ff224676cade01f92e369aa1cf",
+      "target_sha256": "35860753658dc431246002321b8ad99b34488c61283d406a54188c9719aea4ca",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17400,9 +17400,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/ot-security-specialist/agent.source.md",
-      "source_sha256": "17a68622ce6cf9215c44d857bd74cf61549cbc6813513b38af28e45e7ad55029",
+      "source_sha256": "9ac194b96106c6954d7474e53e203775e0cdb117b303b61b53323b6a8efcf78c",
       "target_path": "knowledge/agents/cybersecurity/ot-security-specialist/agent.source.md",
-      "target_sha256": "17a68622ce6cf9215c44d857bd74cf61549cbc6813513b38af28e45e7ad55029",
+      "target_sha256": "9ac194b96106c6954d7474e53e203775e0cdb117b303b61b53323b6a8efcf78c",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17430,9 +17430,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/container-security-specialist/agent.source.md",
-      "source_sha256": "f5296ca88060ad02ec075b1ef27061a404bcffbcfb53c61fc062dabc33ce8767",
+      "source_sha256": "7256594fdc5c08098cd9472682dc6f1a2d2c54fb938c520e2c9ac926f41d5bf3",
       "target_path": "knowledge/agents/cybersecurity/container-security-specialist/agent.source.md",
-      "target_sha256": "f5296ca88060ad02ec075b1ef27061a404bcffbcfb53c61fc062dabc33ce8767",
+      "target_sha256": "7256594fdc5c08098cd9472682dc6f1a2d2c54fb938c520e2c9ac926f41d5bf3",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17445,9 +17445,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/cryptography-specialist/agent.source.md",
-      "source_sha256": "70e786d858aeb95b5289a8e901c6bf71f3368f6f179f76db17188baf106ebf21",
+      "source_sha256": "1efa560681f5400bc0a47d24aa5355fcf12ff70fcbcd3e3f9245c388ad1170bd",
       "target_path": "knowledge/agents/cybersecurity/cryptography-specialist/agent.source.md",
-      "target_sha256": "70e786d858aeb95b5289a8e901c6bf71f3368f6f179f76db17188baf106ebf21",
+      "target_sha256": "1efa560681f5400bc0a47d24aa5355fcf12ff70fcbcd3e3f9245c388ad1170bd",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17505,9 +17505,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/grc-security-specialist/agent.source.md",
-      "source_sha256": "ed0137ac9780bdcd3be507165efb862dea8b5c77db309bb1e478472fe4e8b738",
+      "source_sha256": "34a2fe20191eceb5cb4331f852c9850413b02de553e198c6303093f6f8297d0b",
       "target_path": "knowledge/agents/cybersecurity/grc-security-specialist/agent.source.md",
-      "target_sha256": "ed0137ac9780bdcd3be507165efb862dea8b5c77db309bb1e478472fe4e8b738",
+      "target_sha256": "34a2fe20191eceb5cb4331f852c9850413b02de553e198c6303093f6f8297d0b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17520,9 +17520,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/mobile-security-specialist/agent.source.md",
-      "source_sha256": "08230a29906c1809344a7c0252019a615bd0c79891dd9257c23c7195b5b728ca",
+      "source_sha256": "b588b360bccdb8eed9eb867b2c28c7e9b7d63c9a8c8e7a5d5f68daa184c5d010",
       "target_path": "knowledge/agents/cybersecurity/mobile-security-specialist/agent.source.md",
-      "target_sha256": "08230a29906c1809344a7c0252019a615bd0c79891dd9257c23c7195b5b728ca",
+      "target_sha256": "b588b360bccdb8eed9eb867b2c28c7e9b7d63c9a8c8e7a5d5f68daa184c5d010",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17550,9 +17550,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/soc-dfir-specialist/agent.source.md",
-      "source_sha256": "b8f9fe826f0efad6b729373fdd3a0f29772dda43b34ccd958590f92c8646489f",
+      "source_sha256": "7828fd71f4a5e64c5a7db8dbea9f64e288a3ecb6cb57f36d9fa8c3d101df8393",
       "target_path": "knowledge/agents/cybersecurity/soc-dfir-specialist/agent.source.md",
-      "target_sha256": "b8f9fe826f0efad6b729373fdd3a0f29772dda43b34ccd958590f92c8646489f",
+      "target_sha256": "7828fd71f4a5e64c5a7db8dbea9f64e288a3ecb6cb57f36d9fa8c3d101df8393",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17565,9 +17565,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/threat-intelligence-specialist/agent.source.md",
-      "source_sha256": "24354533fb36c08b43209c4f0985ddf10c4cf9bed20dce0a06cd270af4731312",
+      "source_sha256": "9d5878f4899eb037e0bc8d455710b2e3680513f66f4febe37af7dd3a947fbe19",
       "target_path": "knowledge/agents/cybersecurity/threat-intelligence-specialist/agent.source.md",
-      "target_sha256": "24354533fb36c08b43209c4f0985ddf10c4cf9bed20dce0a06cd270af4731312",
+      "target_sha256": "9d5878f4899eb037e0bc8d455710b2e3680513f66f4febe37af7dd3a947fbe19",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17610,9 +17610,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "engine/validators/freshness.py",
-      "source_sha256": "95a96de325f0b064757687ba49ca8504b99e76a2f96f52b21971394d067475b6",
+      "source_sha256": "16977c316d4440364331cba45c286c5b7f721af5eca55d07b262928cf891d415",
       "target_path": "engine/validators/freshness.py",
-      "target_sha256": "95a96de325f0b064757687ba49ca8504b99e76a2f96f52b21971394d067475b6",
+      "target_sha256": "16977c316d4440364331cba45c286c5b7f721af5eca55d07b262928cf891d415",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -17820,9 +17820,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/industry/ai-application-engineering/SKILL.md",
-      "source_sha256": "79a3f363eb3cf007908eec891297a0ca82063bc1beab5f83431b8afba30a7ab6",
+      "source_sha256": "67f1c3b5eb380b64a5f4b4ade4c86fc2f7b23498c80653e9f517d9ca70d8d6f7",
       "target_path": "knowledge/skills/domains/industry/ai-application-engineering/SKILL.md",
-      "target_sha256": "79a3f363eb3cf007908eec891297a0ca82063bc1beab5f83431b8afba30a7ab6",
+      "target_sha256": "67f1c3b5eb380b64a5f4b4ade4c86fc2f7b23498c80653e9f517d9ca70d8d6f7",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18000,9 +18000,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md",
-      "source_sha256": "7ff0189804834ee1602f85864eaf9242552f454d682795c7f27cac1abbf28225",
+      "source_sha256": "c751abd6081300bbd2061748f50e9702ac685e6e9d60e7cef5ec0d5fafeec2ad",
       "target_path": "knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md",
-      "target_sha256": "7ff0189804834ee1602f85864eaf9242552f454d682795c7f27cac1abbf28225",
+      "target_sha256": "c751abd6081300bbd2061748f50e9702ac685e6e9d60e7cef5ec0d5fafeec2ad",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18585,9 +18585,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/software-engineering/ui-designer/agent.source.md",
-      "source_sha256": "dedf2e164137e2e140d1dceb585fb0b730ffb6eae484c482548ca7c7ecb42474",
+      "source_sha256": "b2f2d16e1c761f5bced3cf98fd763ada45228aa406276962351e79c560780126",
       "target_path": "knowledge/agents/software-engineering/ui-designer/agent.source.md",
-      "target_sha256": "dedf2e164137e2e140d1dceb585fb0b730ffb6eae484c482548ca7c7ecb42474",
+      "target_sha256": "b2f2d16e1c761f5bced3cf98fd763ada45228aa406276962351e79c560780126",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18600,9 +18600,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/software-engineering/ux-designer/agent.source.md",
-      "source_sha256": "5c19ad71019a7a1275cb7d6b3066004392f6f1cc606392367534e255b194add7",
+      "source_sha256": "23d2c21becf6c9b44330c8aeaf88274590aa02dbfd5da00347f1328d59246821",
       "target_path": "knowledge/agents/software-engineering/ux-designer/agent.source.md",
-      "target_sha256": "5c19ad71019a7a1275cb7d6b3066004392f6f1cc606392367534e255b194add7",
+      "target_sha256": "23d2c21becf6c9b44330c8aeaf88274590aa02dbfd5da00347f1328d59246821",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18660,9 +18660,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/color-ui-systems/SKILL.md",
-      "source_sha256": "aad50143d1be916b5789955bbcda9fd808a3b39bf2484815380da91219349cb0",
+      "source_sha256": "34db6a2853fb4a4bc9833d35c74af38a421b7d014aa35128770010a704c98b9c",
       "target_path": "knowledge/skills/domains/design/color-ui-systems/SKILL.md",
-      "target_sha256": "aad50143d1be916b5789955bbcda9fd808a3b39bf2484815380da91219349cb0",
+      "target_sha256": "34db6a2853fb4a4bc9833d35c74af38a421b7d014aa35128770010a704c98b9c",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18735,9 +18735,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/architecture/api-architect/agent.source.md",
-      "source_sha256": "f2b17936be3af5f10554c96733f702efc5d62247be94d61009895d496c563bc1",
+      "source_sha256": "fd326b212cf89308b30bd4f8d8508c634ef56fda0c1aa42685e136cc0c22285f",
       "target_path": "knowledge/agents/architecture/api-architect/agent.source.md",
-      "target_sha256": "f2b17936be3af5f10554c96733f702efc5d62247be94d61009895d496c563bc1",
+      "target_sha256": "fd326b212cf89308b30bd4f8d8508c634ef56fda0c1aa42685e136cc0c22285f",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18780,9 +18780,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/architecture/data-architect/agent.source.md",
-      "source_sha256": "9ddc374b83d0cb5c5be7d43819829276cd726cf749fc854c7ed88197064554fe",
+      "source_sha256": "b2671436c8c04bd9b47082e7709bae7d03472f85066aa3449d4ee441e30a184e",
       "target_path": "knowledge/agents/architecture/data-architect/agent.source.md",
-      "target_sha256": "9ddc374b83d0cb5c5be7d43819829276cd726cf749fc854c7ed88197064554fe",
+      "target_sha256": "b2671436c8c04bd9b47082e7709bae7d03472f85066aa3449d4ee441e30a184e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18810,9 +18810,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/architecture/integration-architect/agent.source.md",
-      "source_sha256": "0fe72c7cc2384b0afacd0f2837ac8269ca2967d5791cd3a24ef146595936b792",
+      "source_sha256": "78aac671488f78835099c3b0af97f5c26f4c737b9239242b34e17921a1640049",
       "target_path": "knowledge/agents/architecture/integration-architect/agent.source.md",
-      "target_sha256": "0fe72c7cc2384b0afacd0f2837ac8269ca2967d5791cd3a24ef146595936b792",
+      "target_sha256": "78aac671488f78835099c3b0af97f5c26f4c737b9239242b34e17921a1640049",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19095,9 +19095,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/software-engineering/browser-graphics-specialist/agent.source.md",
-      "source_sha256": "60f1f46ac8f96a37fe0f0c10994eafea8738497933652627c9ad5b36c2f980a0",
+      "source_sha256": "648afd2a9e0ed6611ee16478f73b36aad7efec192debcb179bfa740796f9e241",
       "target_path": "knowledge/agents/software-engineering/browser-graphics-specialist/agent.source.md",
-      "target_sha256": "60f1f46ac8f96a37fe0f0c10994eafea8738497933652627c9ad5b36c2f980a0",
+      "target_sha256": "648afd2a9e0ed6611ee16478f73b36aad7efec192debcb179bfa740796f9e241",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19740,9 +19740,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/specialized-domains/game-art-director/agent.source.md",
-      "source_sha256": "d2a205a7dca42e8bbbed9313ae5f60a525f6150d35830370a60ab2f200645077",
+      "source_sha256": "dd666287eaddbab0b1e6fbba52d793de876bf8b9fd620bf7f1d8cabd10ded7a0",
       "target_path": "knowledge/agents/specialized-domains/game-art-director/agent.source.md",
-      "target_sha256": "d2a205a7dca42e8bbbed9313ae5f60a525f6150d35830370a60ab2f200645077",
+      "target_sha256": "dd666287eaddbab0b1e6fbba52d793de876bf8b9fd620bf7f1d8cabd10ded7a0",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19755,9 +19755,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/specialized-domains/game-asset-pipeline-engineer/agent.source.md",
-      "source_sha256": "a666650669987bcf7439b664cede08b43b656fac73fa3548e3e1479d03c82dfc",
+      "source_sha256": "d4c9dae00148c371f66430e04091583d7fb9af6bee66ccc01d2ceca53e183658",
       "target_path": "knowledge/agents/specialized-domains/game-asset-pipeline-engineer/agent.source.md",
-      "target_sha256": "a666650669987bcf7439b664cede08b43b656fac73fa3548e3e1479d03c82dfc",
+      "target_sha256": "d4c9dae00148c371f66430e04091583d7fb9af6bee66ccc01d2ceca53e183658",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19770,9 +19770,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/specialized-domains/game-sprite-artist/agent.source.md",
-      "source_sha256": "caa16ad816819f6c71fab25ff281c3e9f92ceee621634478d68ecdd1b7a726fa",
+      "source_sha256": "b7cfc77e242919878c291687726ea1323be1363254c8007090ddb5497d54ea1d",
       "target_path": "knowledge/agents/specialized-domains/game-sprite-artist/agent.source.md",
-      "target_sha256": "caa16ad816819f6c71fab25ff281c3e9f92ceee621634478d68ecdd1b7a726fa",
+      "target_sha256": "b7cfc77e242919878c291687726ea1323be1363254c8007090ddb5497d54ea1d",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19875,9 +19875,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/specialized-domains/skill-auditor/agent.source.md",
-      "source_sha256": "f0d1aabf04513e09f2d2fe6893580c805e8f923c503ce7cfccb4c8265fbaea8c",
+      "source_sha256": "e68b38122dff206ce379c750a800b73ed3f58a133672cd81adb5dac3866f9499",
       "target_path": "knowledge/agents/specialized-domains/skill-auditor/agent.source.md",
-      "target_sha256": "f0d1aabf04513e09f2d2fe6893580c805e8f923c503ce7cfccb4c8265fbaea8c",
+      "target_sha256": "e68b38122dff206ce379c750a800b73ed3f58a133672cd81adb5dac3866f9499",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19905,9 +19905,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md",
-      "source_sha256": "988a9f72492cb96c4091322af8c5313dfe722af05ce31f53963d005add0573af",
+      "source_sha256": "4b48a2425ad5730b36fa1886916822cd5c2774da1efe9a0f6da9c381d9562ed2",
       "target_path": "knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md",
-      "target_sha256": "988a9f72492cb96c4091322af8c5313dfe722af05ce31f53963d005add0573af",
+      "target_sha256": "4b48a2425ad5730b36fa1886916822cd5c2774da1efe9a0f6da9c381d9562ed2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20325,9 +20325,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/software-engineering/design-qa-specialist/agent.source.md",
-      "source_sha256": "f7aaef0322c8fb3e1b62ef61592131598674518b27e986ce877028246c942b17",
+      "source_sha256": "69fe72845fb79fb893a48107e3303f7a6d492d281bf5a637bbda4ab4a697879b",
       "target_path": "knowledge/agents/software-engineering/design-qa-specialist/agent.source.md",
-      "target_sha256": "f7aaef0322c8fb3e1b62ef61592131598674518b27e986ce877028246c942b17",
+      "target_sha256": "69fe72845fb79fb893a48107e3303f7a6d492d281bf5a637bbda4ab4a697879b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20685,9 +20685,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-state-layout-transitions/SKILL.md",
-      "source_sha256": "50786bf637edb2c4c0a9353736455beefaed66e42f9a4c021f28e057fdc40416",
+      "source_sha256": "f7dad458890b2df735f527ed2dfff8f36162ca131057c4fe3b90c1b71c671c39",
       "target_path": "knowledge/skills/domains/design/ui-state-layout-transitions/SKILL.md",
-      "target_sha256": "50786bf637edb2c4c0a9353736455beefaed66e42f9a4c021f28e057fdc40416",
+      "target_sha256": "f7dad458890b2df735f527ed2dfff8f36162ca131057c4fe3b90c1b71c671c39",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20700,9 +20700,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/software-engineering/tui-cli-engineer/agent.source.md",
-      "source_sha256": "729c43fe151f3fbd99b6053f4b78c5a6386cfa85f197d6d1db58b21ad21208be",
+      "source_sha256": "5224a07b1db45128391f1a54bc54e8b9b45fb3397f8b1941db98a5b7b1b0757c",
       "target_path": "knowledge/agents/software-engineering/tui-cli-engineer/agent.source.md",
-      "target_sha256": "729c43fe151f3fbd99b6053f4b78c5a6386cfa85f197d6d1db58b21ad21208be",
+      "target_sha256": "5224a07b1db45128391f1a54bc54e8b9b45fb3397f8b1941db98a5b7b1b0757c",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20880,9 +20880,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/specialized-domains/motion-graphics-producer/agent.source.md",
-      "source_sha256": "d04f6c6cd3806bc243fc76d679b31270d36e2b466fa6e6d75a2f63b39c798363",
+      "source_sha256": "9d817bf524c8b4e16a5bab306f74a242eaa3bc32a65fb24ab3db9420c457a924",
       "target_path": "knowledge/agents/specialized-domains/motion-graphics-producer/agent.source.md",
-      "target_sha256": "d04f6c6cd3806bc243fc76d679b31270d36e2b466fa6e6d75a2f63b39c798363",
+      "target_sha256": "9d817bf524c8b4e16a5bab306f74a242eaa3bc32a65fb24ab3db9420c457a924",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21045,9 +21045,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/academic/scientific-data-retrieval/SKILL.md",
-      "source_sha256": "786c8d6ca59fcfdf52f9aaa6584f9d3a522c4b07ec11232e3829ff5d2f57ae6e",
+      "source_sha256": "f34ad0ff191e0b8271ec2437076c3104cfe353d79c1f8e0920ee0458fa9bce3d",
       "target_path": "knowledge/skills/domains/academic/scientific-data-retrieval/SKILL.md",
-      "target_sha256": "786c8d6ca59fcfdf52f9aaa6584f9d3a522c4b07ec11232e3829ff5d2f57ae6e",
+      "target_sha256": "f34ad0ff191e0b8271ec2437076c3104cfe353d79c1f8e0920ee0458fa9bce3d",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21150,9 +21150,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/specialized-domains/growth-marketing-specialist/agent.source.md",
-      "source_sha256": "923e7155ae447bcdb9b6d9e13b6ab6a9022d9a50e971ceea67db90020a469a44",
+      "source_sha256": "bad535cc1fa0408327b015cbc224c456486eaf5d896d3ddb6b89638ff77352e2",
       "target_path": "knowledge/agents/specialized-domains/growth-marketing-specialist/agent.source.md",
-      "target_sha256": "923e7155ae447bcdb9b6d9e13b6ab6a9022d9a50e971ceea67db90020a469a44",
+      "target_sha256": "bad535cc1fa0408327b015cbc224c456486eaf5d896d3ddb6b89638ff77352e2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21270,9 +21270,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/core-orchestration/harness-specialist/agent.source.md",
-      "source_sha256": "f22ac03b79583e267dd239d807aa7b07ade75807f4928d0d35850c06446cf933",
+      "source_sha256": "eac3ad15385b2b38bf964d7175e683337b48e29bc09033b77ad9c9f30af9e685",
       "target_path": "knowledge/agents/core-orchestration/harness-specialist/agent.source.md",
-      "target_sha256": "f22ac03b79583e267dd239d807aa7b07ade75807f4928d0d35850c06446cf933",
+      "target_sha256": "eac3ad15385b2b38bf964d7175e683337b48e29bc09033b77ad9c9f30af9e685",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21375,9 +21375,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/academic-sciences/bioinformatics-research-analyst/agent.source.md",
-      "source_sha256": "ef637e8f8bc752eeffcbf454fc2b3f25c61bdf86d583a6d67a38a23f59d61d25",
+      "source_sha256": "cbfadf2071afa8c6b46855237bcbbdb7404dd2bf7bd0b3b61210e80bd4fee9ad",
       "target_path": "knowledge/agents/academic-sciences/bioinformatics-research-analyst/agent.source.md",
-      "target_sha256": "ef637e8f8bc752eeffcbf454fc2b3f25c61bdf86d583a6d67a38a23f59d61d25",
+      "target_sha256": "cbfadf2071afa8c6b46855237bcbbdb7404dd2bf7bd0b3b61210e80bd4fee9ad",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21405,9 +21405,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/cybersecurity/appsec-specialist/agent.source.md",
-      "source_sha256": "143746677326c27745d91028488037deba8b3fa1c9eeda4c604d5dbfda5b0da7",
+      "source_sha256": "e29e725978783684d07969f8c25fb9f6a68a9a691066e8b37f7180e133226ded",
       "target_path": "knowledge/agents/cybersecurity/appsec-specialist/agent.source.md",
-      "target_sha256": "143746677326c27745d91028488037deba8b3fa1c9eeda4c604d5dbfda5b0da7",
+      "target_sha256": "e29e725978783684d07969f8c25fb9f6a68a9a691066e8b37f7180e133226ded",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21492,6 +21492,201 @@
       ],
       "import_run_id": "website-effects-color-font",
       "imported_at": "2026-11-28T01:47:39Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
+      "source_sha256": "676361c4ab79b0a60c971323a32409506eb08634059dd13a43d13bf773081cc5",
+      "target_path": "knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md",
+      "target_sha256": "676361c4ab79b0a60c971323a32409506eb08634059dd13a43d13bf773081cc5",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
+      "source_sha256": "29679c59d76d762d6d946bf5a2b5e36b1463fe8afc69e7202b12c49f7f86af22",
+      "target_path": "knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md",
+      "target_sha256": "29679c59d76d762d6d946bf5a2b5e36b1463fe8afc69e7202b12c49f7f86af22",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md",
+      "source_sha256": "46795de6ff1453b813d1c9dc8c1bf5555e9cd5c8cf41125154f010255a82f1d4",
+      "target_path": "knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md",
+      "target_sha256": "46795de6ff1453b813d1c9dc8c1bf5555e9cd5c8cf41125154f010255a82f1d4",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
+      "source_sha256": "a90c6bfc6f08bea14c525e9c77669853f88ff33d25e2c3274fb35e5091e6f5ed",
+      "target_path": "knowledge/skills/research/scientific-search/search-arxiv/SKILL.md",
+      "target_sha256": "a90c6bfc6f08bea14c525e9c77669853f88ff33d25e2c3274fb35e5091e6f5ed",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md",
+      "source_sha256": "cd161aae469e55a33d090dcf13fe0064ca61c29d0a09b58f0b980287f34ef948",
+      "target_path": "knowledge/skills/research/scientific-search/search-crossref-scielo/SKILL.md",
+      "target_sha256": "cd161aae469e55a33d090dcf13fe0064ca61c29d0a09b58f0b980287f34ef948",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/scientific-search/search-openalex/SKILL.md",
+      "source_sha256": "55c0cf96bb09f438c3e81c4237da985c8d5277a1e5cfa2f965be4b406fc2ab85",
+      "target_path": "knowledge/skills/research/scientific-search/search-openalex/SKILL.md",
+      "target_sha256": "55c0cf96bb09f438c3e81c4237da985c8d5277a1e5cfa2f965be4b406fc2ab85",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md",
+      "source_sha256": "dfc22ca3dce9c755a32a84971003d91c9828d878dbcba1487c948a50ebdd6e1b",
+      "target_path": "knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md",
+      "target_sha256": "dfc22ca3dce9c755a32a84971003d91c9828d878dbcba1487c948a50ebdd6e1b",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md",
+      "source_sha256": "6bdf67e4cc6349e7b3bcb501c8a64b58ec4eaf33f5266b956eb30030ad6aa01e",
+      "target_path": "knowledge/skills/research/scientific-search/search-semantic-scholar/SKILL.md",
+      "target_sha256": "6bdf67e4cc6349e7b3bcb501c8a64b58ec4eaf33f5266b956eb30030ad6aa01e",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/web-search/search-brave/SKILL.md",
+      "source_sha256": "af4dde0e695be5ff70bb96b17210bb782991361fcc2ca11a50efda8dc865355e",
+      "target_path": "knowledge/skills/research/web-search/search-brave/SKILL.md",
+      "target_sha256": "af4dde0e695be5ff70bb96b17210bb782991361fcc2ca11a50efda8dc865355e",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md",
+      "source_sha256": "f04641aaff1c1b15af5b60b74cd6ded820bb1a00efb3d366470665ba90b12f70",
+      "target_path": "knowledge/skills/research/web-search/search-duckduckgo/SKILL.md",
+      "target_sha256": "f04641aaff1c1b15af5b60b74cd6ded820bb1a00efb3d366470665ba90b12f70",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/web-search/search-open-indices/SKILL.md",
+      "source_sha256": "3aaa628bf31f072a3f353ae365fc2772216dafe5c55f92e411abdf18eb93fd8a",
+      "target_path": "knowledge/skills/research/web-search/search-open-indices/SKILL.md",
+      "target_sha256": "3aaa628bf31f072a3f353ae365fc2772216dafe5c55f92e411abdf18eb93fd8a",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/research/web-search/search-searxng/SKILL.md",
+      "source_sha256": "37196299a7a634273e49105f8ffb3efb4f1d94aea2ea663b8d1607639595267b",
+      "target_path": "knowledge/skills/research/web-search/search-searxng/SKILL.md",
+      "target_sha256": "37196299a7a634273e49105f8ffb3efb4f1d94aea2ea663b8d1607639595267b",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
+    },
+    {
+      "source_repo": "authoring",
+      "source_commit": "native",
+      "source_path": "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
+      "source_sha256": "aa4ce6bfa6591052937de655ccd54022cc84fc493a54c51f191683da754bb634",
+      "target_path": "knowledge/skills/security/appsec/browser-platform-security/SKILL.md",
+      "target_sha256": "aa4ce6bfa6591052937de655ccd54022cc84fc493a54c51f191683da754bb634",
+      "origin_license": "AGPL-3.0",
+      "transform": [
+        "authored"
+      ],
+      "aliases": [],
+      "import_run_id": "authored-sync",
+      "imported_at": "2026-12-15T21:45:47Z"
     }
   ]
 }

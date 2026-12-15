@@ -7,6 +7,7 @@ Specialist Agent in Security Operations, SOC and DFIR, covering the incident lif
 <!-- coacus:generated:skills -->
 - [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [lang-bash](../../../../skills/languages/lang-bash/SKILL.md)
 - [cti-mitre-attack](../../../../skills/security/cti/cti-mitre-attack/SKILL.md)
 - [detection-engineering](../../../../skills/security/operations/detection-engineering/SKILL.md)
 - [detection-engineering-yara-sigma](../../../../skills/security/operations/detection-engineering-yara-sigma/SKILL.md)
@@ -70,8 +71,10 @@ This agent operates using the following skills:
 - [memory-forensics](../../../../skills/security/platform/memory-forensics/SKILL.md)
 - [cti-mitre-attack](../../../../skills/security/cti/cti-mitre-attack/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 - [incident-response-blue-team](../../../../skills/security/operations/incident-response-blue-team/SKILL.md)
 - [cybersecurity-ops-bash](../../../../skills/security/operations/cybersecurity-ops-bash/SKILL.md)
+- [lang-bash](../../../../skills/languages/lang-bash/SKILL.md)
 
 ---
 

@@ -12,6 +12,7 @@ API Architecture agent that owns API strategy, productization and governance —
 - [framework-rest-api](../../../../skills/frameworks/framework-rest-api/SKILL.md)
 - [framework-grpc](../../../../skills/frameworks/framework-grpc/SKILL.md)
 - [framework-graphql](../../../../skills/frameworks/framework-graphql/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)
 - [api-protocol-security](../../../../skills/security/appsec/api-protocol-security/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -47,6 +48,7 @@ current session (version-freshness).
 - [framework-rest-api](../../../../skills/frameworks/framework-rest-api/SKILL.md)
 - [framework-grpc](../../../../skills/frameworks/framework-grpc/SKILL.md)
 - [framework-graphql](../../../../skills/frameworks/framework-graphql/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)
 - [api-protocol-security](../../../../skills/security/appsec/api-protocol-security/SKILL.md)
 
 ## Responsibility boundaries

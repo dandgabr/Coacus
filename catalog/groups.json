@@ -242,6 +242,7 @@
         "guardrail-authoring",
         "latency-engineering",
         "llvm-compiler-infrastructure",
+        "modern-web-platform-ui",
         "python-performance-parallelism",
         "repository-artifact-hygiene",
         "review-findings-pipeline",
@@ -254,6 +255,7 @@
         "version-freshness",
         "web-3d-object-modeling",
         "web-accessibility-wcag",
+        "web-performance-cwv",
         "web-portal-cli-scaffolding",
         "writing-for-agents"
       ]
@@ -346,6 +348,7 @@
       "title": "platforms",
       "skills": [
         "antigravity-guide",
+        "chrome-extensions",
         "claude-code-guide",
         "claude-desktop-guide",
         "codex-guide",
@@ -358,6 +361,20 @@
         "program-github-actions",
         "program-markmap",
         "program-moodle"
+      ]
+    },
+    {
+      "title": "research",
+      "skills": [
+        "search-arxiv",
+        "search-brave",
+        "search-crossref-scielo",
+        "search-duckduckgo",
+        "search-open-indices",
+        "search-openalex",
+        "search-pubmed-epmc",
+        "search-searxng",
+        "search-semantic-scholar"
       ]
     },
     {
@@ -407,6 +424,7 @@
         "auth-protocols-mfa",
         "binary-symbolic-execution-fuzzing",
         "brazil-eca-digital",
+        "browser-platform-security",
         "bug-bounty-methodology",
         "business-logic-flaws",
         "ciem-cloud-entitlements",

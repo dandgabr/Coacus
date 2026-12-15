@@ -1,0 +1,18 @@
+{
+  "name": "coacus-scientific-search",
+  "transport": "stdio",
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "command": "python3",
+  "args": [
+    "scripts/coacus_scientific_search_mcp.py"
+  ],
+  "env": {
+    "OPENALEX_MAILTO": "{env:OPENALEX_MAILTO}",
+    "S2_API_KEY": "{env:S2_API_KEY}",
+    "CROSSREF_MAILTO": "{env:CROSSREF_MAILTO}"
+  }
+}

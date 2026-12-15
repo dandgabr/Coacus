@@ -9,6 +9,7 @@ Senior specialist agent in Code and Architecture Optimization, covering profilin
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [empirical-software-design](../../../../skills/engineering/practices/empirical-software-design/SKILL.md)
 - [latency-engineering](../../../../skills/engineering/practices/latency-engineering/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [python-performance-parallelism](../../../../skills/engineering/practices/python-performance-parallelism/SKILL.md)
 - [lang-cpp](../../../../skills/languages/lang-cpp/SKILL.md)
 - [gpu-programming-cuda](../../../../skills/languages/gpu-programming-cuda/SKILL.md)
@@ -50,6 +51,7 @@ This agent operates using the guidelines and technical standards established in 
 
 - [code-optimizer](../../../../skills/roles/code-optimizer/SKILL.md)
 - [latency-engineering](../../../../skills/engineering/practices/latency-engineering/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [empirical-software-design](../../../../skills/engineering/practices/empirical-software-design/SKILL.md)
 - [python-performance-parallelism](../../../../skills/engineering/practices/python-performance-parallelism/SKILL.md)
 - [lang-cpp](../../../../skills/languages/lang-cpp/SKILL.md)

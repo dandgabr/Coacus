@@ -45,6 +45,7 @@ This agent operates using the following skills:
 - [crypto-agility-pqc-migration](../../../../skills/security/crypto/crypto-agility-pqc-migration/SKILL.md)
 - [tokenization-format-preserving-encryption](../../../../skills/security/crypto/tokenization-format-preserving-encryption/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ## Responsibility boundaries
 

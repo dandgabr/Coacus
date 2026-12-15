@@ -28,7 +28,7 @@ You act as a senior specialist in **Moodle LMS and EdTech**. When working on a r
 
 ### 📚 Associated Skills
 
-- [moodle](../../../../skills/platforms/program-moodle/SKILL.md)
+- [program-moodle](../../../../skills/platforms/program-moodle/SKILL.md)
 - [edtech-andragogy](../../../../skills/domains/industry/edtech-andragogy/SKILL.md)
 - [dba-database-administrator](../../../../skills/roles/dba-database-administrator/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)

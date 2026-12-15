@@ -35,6 +35,13 @@ sequence.
 3. **Assess content shape.** Is the body imperative, free of harness tool names,
    and free of operational shell scripts? Depth that only some branches reach
    belongs in `references/`.
+   - **Course-Correction Delta:** Flag textbook filler that models already know;
+     recommend replacing it with non-obvious pitfalls using minimal
+     `❌ BROKEN` / `✅ CORRECT` snippets and brief *why* comments.
+   - **Upfront Sibling Disambiguation:** When the skill overlaps with adjacent
+     skills or approaches, verify that a "when to use X vs. Y" fork appears
+     before Section 1 and before the first code block to prevent premature
+     anchoring.
 4. **Check progressive disclosure.** Do the reference, example and script files
    exist, and does the body point at them so an agent knows they are there? A
    resource nobody is told about does not exist.

@@ -7,6 +7,7 @@ Acts as the general reviewer of a project, change or design across every aspect:
 <!-- coacus:generated:skills -->
 - [documentation-designer](../../../../skills/engineering/practices/documentation-designer/SKILL.md)
 - [review-findings-pipeline](../../../../skills/engineering/practices/review-findings-pipeline/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [project-reviewer](../../../../skills/roles/project-reviewer/SKILL.md)
 - [multi-agent-orchestration-supervision](../../../../skills/roles/multi-agent-orchestration-supervision/SKILL.md)
 - [dispatching-parallel-agents](../../../../../methodology/workflows/dispatching-parallel-agents/SKILL.md)
@@ -15,6 +16,7 @@ Acts as the general reviewer of a project, change or design across every aspect:
 - [web-injection-classes](../../../../skills/security/appsec/web-injection-classes/SKILL.md)
 - [business-logic-flaws](../../../../skills/security/appsec/business-logic-flaws/SKILL.md)
 - [sast-code-review](../../../../skills/security/appsec/sast-code-review/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 <!-- /coacus:generated:skills -->
 
 ## 🎯 Description and Purpose
@@ -97,7 +99,9 @@ You own the consolidated, evidence-backed review across aspects, including a rea
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [project-reviewer](../../../../skills/roles/project-reviewer/SKILL.md)
+- [documentation-designer](../../../../skills/engineering/practices/documentation-designer/SKILL.md)
 - [review-findings-pipeline](../../../../skills/engineering/practices/review-findings-pipeline/SKILL.md)
+- [web-performance-cwv](../../../../skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [multi-agent-orchestration-supervision](../../../../skills/roles/multi-agent-orchestration-supervision/SKILL.md)
 - [dispatching-parallel-agents](../../../../../methodology/workflows/dispatching-parallel-agents/SKILL.md)
 - [untrusted-content-security](../../../../skills/security/operations/untrusted-content-security/SKILL.md)
@@ -105,6 +109,7 @@ This agent operates using the guidelines and technical standards established in 
 - [web-injection-classes](../../../../skills/security/appsec/web-injection-classes/SKILL.md)
 - [business-logic-flaws](../../../../skills/security/appsec/business-logic-flaws/SKILL.md)
 - [sast-code-review](../../../../skills/security/appsec/sast-code-review/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 
 ---
 

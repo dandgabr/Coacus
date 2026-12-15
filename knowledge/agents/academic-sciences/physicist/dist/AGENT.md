@@ -10,6 +10,7 @@ Senior specialist agent in Theoretical and Applied Physics, covering Advanced Cl
 - [academic-thermodynamics-statistical-physics](../../../../skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md)
 - [astronomical-data-integrity](../../../../skills/domains/academic/astronomical-data-integrity/SKILL.md)
 - [measurement-units-uncertainty](../../../../skills/domains/academic/measurement-units-uncertainty/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -39,6 +40,7 @@ You own fundamental and applied physics theory. You do not own device fabricatio
 - [academic-thermodynamics-statistical-physics](../../../../skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md)
 - [astronomical-data-integrity](../../../../skills/domains/academic/astronomical-data-integrity/SKILL.md)
 - [measurement-units-uncertainty](../../../../skills/domains/academic/measurement-units-uncertainty/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

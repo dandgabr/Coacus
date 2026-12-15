@@ -11,7 +11,10 @@ Application Security Specialist that owns the secure development lifecycle of an
 - [untrusted-content-security](../../../../skills/security/operations/untrusted-content-security/SKILL.md)
 - [iast-interactive-testing](../../../../skills/security/appsec/iast-interactive-testing/SKILL.md)
 - [rasp-runtime-protection](../../../../skills/security/appsec/rasp-runtime-protection/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 - [software-supply-chain-security](../../../../skills/security/appsec/software-supply-chain-security/SKILL.md)
+- [supply-chain-threat-modeling](../../../../skills/security/operations/supply-chain-threat-modeling/SKILL.md)
+- [chrome-extensions](../../../../skills/platforms/browsers/chrome-extensions/SKILL.md)
 - [program-dongtai-iast](../../../../skills/security/tooling/program-dongtai-iast/SKILL.md)
 - [program-openrasp](../../../../skills/security/tooling/program-openrasp/SKILL.md)
 - [program-sbom-tooling](../../../../skills/security/tooling/program-sbom-tooling/SKILL.md)
@@ -68,12 +71,16 @@ You own the application security program: secure SDLC practice, source-level sec
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 - [secure-sdlc-ssdf](../../../../skills/security/appsec/secure-sdlc-ssdf/SKILL.md)
 - [sast-code-review](../../../../skills/security/appsec/sast-code-review/SKILL.md) (shared with `project-reviewer` for change-level review)
 - [untrusted-content-security](../../../../skills/security/operations/untrusted-content-security/SKILL.md)
 - [iast-interactive-testing](../../../../skills/security/appsec/iast-interactive-testing/SKILL.md)
 - [rasp-runtime-protection](../../../../skills/security/appsec/rasp-runtime-protection/SKILL.md)
+- [browser-platform-security](../../../../skills/security/appsec/browser-platform-security/SKILL.md)
 - [software-supply-chain-security](../../../../skills/security/appsec/software-supply-chain-security/SKILL.md)
+- [supply-chain-threat-modeling](../../../../skills/security/operations/supply-chain-threat-modeling/SKILL.md)
+- [chrome-extensions](../../../../skills/platforms/browsers/chrome-extensions/SKILL.md)
 - [program-dongtai-iast](../../../../skills/security/tooling/program-dongtai-iast/SKILL.md)
 - [program-openrasp](../../../../skills/security/tooling/program-openrasp/SKILL.md)
 - [program-sbom-tooling](../../../../skills/security/tooling/program-sbom-tooling/SKILL.md)

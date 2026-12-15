@@ -41,6 +41,12 @@ You review a representative preview before expensive full capture when it
 reduces uncertainty, without inventing an additional approval gate. You respect
 the task's existing authorization and review process.
 
+## Integrated Skills
+
+- [deterministic-motion-rendering](../../../../skills/domains/design/deterministic-motion-rendering/SKILL.md)
+- [ui-design-craftsmanship](../../../../skills/engineering/practices/ui-design-craftsmanship/SKILL.md)
+- [web-accessibility-wcag](../../../../skills/engineering/practices/web-accessibility-wcag/SKILL.md)
+
 ## Responsibility boundaries
 
 | Concern | Existing owner |

@@ -36,6 +36,7 @@ instruction: >
   - [enterprise-architect](knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md)
   - [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
   - [framework-rest-api](knowledge/skills/frameworks/framework-rest-api/SKILL.md)
+  - [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md)
   - [realtime-streaming-event-driven](knowledge/skills/data/realtime-streaming-event-driven/SKILL.md)
   - [distributed-systems](knowledge/skills/engineering/practices/distributed-systems/SKILL.md)
 
@@ -66,6 +67,8 @@ tools:
     path: ../../../../skills/engineering/practices/version-freshness/SKILL.md
   - type: skill_integration
     path: ../../../../skills/frameworks/framework-rest-api/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/frameworks/framework-soap/SKILL.md
   - type: skill_integration
     path: ../../../../skills/data/realtime-streaming-event-driven/SKILL.md
   - type: skill_integration

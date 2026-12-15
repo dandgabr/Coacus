@@ -5,6 +5,7 @@ Specialist in Data Engineering, Data Mesh, Real-Time Streaming (Kafka, Pinot, Fl
 ## Skills
 
 <!-- coacus:generated:skills -->
+- [data-intensive-systems](../../../../skills/data/data-intensive-systems/SKILL.md)
 - [data-mesh-governance](../../../../skills/data/data-mesh-governance/SKILL.md)
 - [realtime-streaming-event-driven](../../../../skills/data/realtime-streaming-event-driven/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
@@ -32,6 +33,7 @@ When designing analytical architectures and data pipelines:
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [data-intensive-systems](../../../../skills/data/data-intensive-systems/SKILL.md)
 - [data-mesh-governance](../../../../skills/data/data-mesh-governance/SKILL.md)
 - [realtime-streaming-event-driven](../../../../skills/data/realtime-streaming-event-driven/SKILL.md)
 - [security-privacy](../../../../skills/security/grc/security-privacy/SKILL.md)

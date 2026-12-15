@@ -14,6 +14,7 @@ Specialist agent in browser-based hardware-accelerated 2D and 3D graphics using 
 - [ui-scroll-driven-motion](../../../../skills/domains/design/ui-scroll-driven-motion/SKILL.md)
 - [ui-style-glassmorphism](../../../../skills/domains/design/ui-style-glassmorphism/SKILL.md)
 - [ui-motion-interaction](../../../../skills/domains/design/ui-motion-interaction/SKILL.md)
+- [deterministic-motion-rendering](../../../../skills/domains/design/deterministic-motion-rendering/SKILL.md)
 - [academic-computer-graphics-image-processing](../../../../skills/domains/academic/academic-computer-graphics-image-processing/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -65,6 +66,7 @@ You own GPU-accelerated 2D and 3D rendering in the browser: scene implementation
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [web-3d-object-modeling](../../../../skills/engineering/practices/web-3d-object-modeling/SKILL.md)
 - [ui-gpu-graphics-web](../../../../skills/engineering/practices/ui-gpu-graphics-web/SKILL.md)
 - [ui-style-3d-immersive-webgl](../../../../skills/domains/design/ui-style-3d-immersive-webgl/SKILL.md)
 - [frontend-developer](../../../../skills/roles/frontend-developer/SKILL.md)

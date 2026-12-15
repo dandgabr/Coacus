@@ -9,6 +9,7 @@ Senior specialist agent in Pure and Applied Mathematics, covering Advanced Calcu
 - [academic-calculus-differential-equations](../../../../skills/domains/academic/academic-calculus-differential-equations/SKILL.md)
 - [academic-probability-stochastic-processes](../../../../skills/domains/academic/academic-probability-stochastic-processes/SKILL.md)
 - [data-science-advanced-math](../../../../skills/domains/academic/data-science-advanced-math/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 <!-- /coacus:generated:skills -->
 
@@ -36,6 +37,7 @@ You own pure and applied mathematics. You do not own applied physics models, pro
 - [academic-abstract-algebra-geometry](../../../../skills/domains/academic/academic-abstract-algebra-geometry/SKILL.md)
 - [academic-probability-stochastic-processes](../../../../skills/domains/academic/academic-probability-stochastic-processes/SKILL.md)
 - [data-science-advanced-math](../../../../skills/domains/academic/data-science-advanced-math/SKILL.md)
+- [search-arxiv](../../../../skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

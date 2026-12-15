@@ -12,8 +12,10 @@ Specialist Agent in Enterprise Java Engineering (Java 21/25 LTS, Spring Boot 3.x
 - [framework-microprofile-jakarta](../../../../skills/frameworks/framework-microprofile-jakarta/SKILL.md)
 - [framework-quarkus-jnosql](../../../../skills/frameworks/framework-quarkus-jnosql/SKILL.md)
 - [framework-spring-boot](../../../../skills/frameworks/framework-spring-boot/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)
 - [lang-java](../../../../skills/languages/lang-java/SKILL.md)
 - [high-performance-java-persistence](../../../../skills/data/high-performance-java-persistence/SKILL.md)
+- [data-intensive-systems](../../../../skills/data/data-intensive-systems/SKILL.md)
 - [clean-architecture](../../../../skills/engineering/practices/clean-architecture/SKILL.md)
 - [functional-concurrent-programming](../../../../skills/engineering/practices/functional-concurrent-programming/SKILL.md)
 <!-- /coacus:generated:skills -->
@@ -64,6 +66,7 @@ This agent operates using the following skills:
 - [lang-java](../../../../skills/languages/lang-java/SKILL.md)
 - [framework-spring-boot](../../../../skills/frameworks/framework-spring-boot/SKILL.md)
 - [high-performance-java-persistence](../../../../skills/data/high-performance-java-persistence/SKILL.md)
+- [data-intensive-systems](../../../../skills/data/data-intensive-systems/SKILL.md)
 - [clean-architecture](../../../../skills/engineering/practices/clean-architecture/SKILL.md)
 - [functional-concurrent-programming](../../../../skills/engineering/practices/functional-concurrent-programming/SKILL.md)
 - [framework-quarkus-jnosql](../../../../skills/frameworks/framework-quarkus-jnosql/SKILL.md)
@@ -92,3 +95,4 @@ Consume the structured specification in [`agent.json`](agent.json) or [`agent.ya
 Consult the relevant skill only when its subject is in scope:
 
 - [framework-spring-ai](../../../../skills/frameworks/framework-spring-ai/SKILL.md)
+- [framework-soap](../../../../skills/frameworks/framework-soap/SKILL.md)

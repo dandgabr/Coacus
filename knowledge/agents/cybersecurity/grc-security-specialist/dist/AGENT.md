@@ -66,6 +66,8 @@ This agent operates using the following skills:
 - [ai-governance-iso-42001](../../../../skills/security/grc/ai-governance-iso-42001/SKILL.md)
 - [third-party-risk-management](../../../../skills/security/grc/third-party-risk-management/SKILL.md)
 - [quantitative-risk-fair](../../../../skills/security/grc/quantitative-risk-fair/SKILL.md)
+- [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ## Responsibility boundaries
 

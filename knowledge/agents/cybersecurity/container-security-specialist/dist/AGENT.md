@@ -47,6 +47,7 @@ This agent operates using the following skills:
 - [k8s-container-mapping](../../../../skills/mapping/k8s-container-mapping/SKILL.md)
 - [program-sigstore-cosign](../../../../skills/security/tooling/program-sigstore-cosign/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ## Responsibility boundaries
 

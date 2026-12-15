@@ -35,6 +35,7 @@ You act as the Information Systems Specialist. When working on a request:
 - [iam-access-power-platform](../../../../skills/security/iam/iam-access-power-platform/SKILL.md)
 - [clean-code-reusability](../../../../skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [enterprise-it-governance-cobit-itil](../../../../skills/security/grc/enterprise-it-governance-cobit-itil/SKILL.md)
+- [version-freshness](../../../../skills/engineering/practices/version-freshness/SKILL.md)
 
 ---
 

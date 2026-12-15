@@ -53,6 +53,8 @@ instruction: >
   - [agentic-state-sync-hitl](knowledge/skills/engineering/practices/agentic-state-sync-hitl/SKILL.md)
   - [untrusted-content-security](knowledge/skills/security/operations/untrusted-content-security/SKILL.md)
   - [web-search-specialist](knowledge/skills/roles/web-search-specialist/SKILL.md)
+  - [search-duckduckgo](knowledge/skills/research/web-search/search-duckduckgo/SKILL.md)
+  - [search-brave](knowledge/skills/research/web-search/search-brave/SKILL.md)
   - [lang-latex](knowledge/skills/languages/lang-latex/SKILL.md)
   - [lang-typst](knowledge/skills/languages/lang-typst/SKILL.md)
   - [antigravity-guide](knowledge/skills/platforms/antigravity-guide/SKILL.md)
@@ -96,6 +98,10 @@ tools:
     path: ../../../../skills/languages/lang-typst/SKILL.md
   - type: skill_integration
     path: ../../../../skills/platforms/antigravity-guide/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/research/web-search/search-brave/SKILL.md
+  - type: skill_integration
+    path: ../../../../skills/research/web-search/search-duckduckgo/SKILL.md
   - type: skill_integration
     path: ../../../../skills/roles/ats-resume-optimization/SKILL.md
   - type: skill_integration

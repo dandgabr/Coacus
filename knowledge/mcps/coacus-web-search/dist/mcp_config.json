@@ -1,0 +1,15 @@
+{
+  "name": "coacus-web-search",
+  "description": "Searches the open web through SearXNG, Brave Search, DuckDuckGo, Marginalia Search, and Wikipedia over stdio using only the Python standard library. Use when web research requires compact, token-bounded results across multiple independent search backends.",
+  "requires": [
+    "Python 3.10+"
+  ],
+  "env_vars": [
+    "SEARXNG_URL",
+    "BRAVE_API_KEY"
+  ],
+  "docs": "https://modelcontextprotocol.io/specification",
+  "author": "Coacus",
+  "license": "MIT",
+  "version": "1.0.0"
+}
