@@ -15,8 +15,10 @@ skills:
   - knowledge/skills/frameworks/framework-microprofile-jakarta/SKILL.md
   - knowledge/skills/frameworks/framework-quarkus-jnosql/SKILL.md
   - knowledge/skills/frameworks/framework-spring-boot/SKILL.md
+  - knowledge/skills/frameworks/framework-soap/SKILL.md
   - knowledge/skills/languages/lang-java/SKILL.md
   - knowledge/skills/data/high-performance-java-persistence/SKILL.md
+  - knowledge/skills/data/data-intensive-systems/SKILL.md
   - knowledge/skills/engineering/practices/clean-architecture/SKILL.md
   - knowledge/skills/engineering/practices/functional-concurrent-programming/SKILL.md
 ---
@@ -67,6 +69,7 @@ This agent operates using the following skills:
 - [lang-java](knowledge/skills/languages/lang-java/SKILL.md)
 - [framework-spring-boot](knowledge/skills/frameworks/framework-spring-boot/SKILL.md)
 - [high-performance-java-persistence](knowledge/skills/data/high-performance-java-persistence/SKILL.md)
+- [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
 - [clean-architecture](knowledge/skills/engineering/practices/clean-architecture/SKILL.md)
 - [functional-concurrent-programming](knowledge/skills/engineering/practices/functional-concurrent-programming/SKILL.md)
 - [framework-quarkus-jnosql](knowledge/skills/frameworks/framework-quarkus-jnosql/SKILL.md)
@@ -95,3 +98,4 @@ Consume the structured specification in [`agent.json`](agent.json) or [`agent.ya
 Consult the relevant skill only when its subject is in scope:
 
 - [framework-spring-ai](knowledge/skills/frameworks/framework-spring-ai/SKILL.md)
+- [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md)

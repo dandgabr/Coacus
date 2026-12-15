@@ -17,6 +17,7 @@ skills:
   - knowledge/skills/domains/design/ui-scroll-driven-motion/SKILL.md
   - knowledge/skills/domains/design/ui-style-glassmorphism/SKILL.md
   - knowledge/skills/domains/design/ui-motion-interaction/SKILL.md
+  - knowledge/skills/domains/design/deterministic-motion-rendering/SKILL.md
   - knowledge/skills/domains/academic/academic-computer-graphics-image-processing/SKILL.md
 tags:
   - webgpu
@@ -79,6 +80,7 @@ You own GPU-accelerated 2D and 3D rendering in the browser: scene implementation
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [web-3d-object-modeling](knowledge/skills/engineering/practices/web-3d-object-modeling/SKILL.md)
 - [ui-gpu-graphics-web](knowledge/skills/engineering/practices/ui-gpu-graphics-web/SKILL.md)
 - [ui-style-3d-immersive-webgl](knowledge/skills/domains/design/ui-style-3d-immersive-webgl/SKILL.md)
 - [frontend-developer](knowledge/skills/roles/frontend-developer/SKILL.md)

@@ -9,6 +9,8 @@ description: >-
 skills:
   - knowledge/skills/frameworks/framework-tabler/SKILL.md
   - knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md
+  - knowledge/skills/roles/ui-ux-designer/SKILL.md
+  - knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
   - knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md
   - knowledge/skills/domains/design/color-contrast-accessibility/SKILL.md
@@ -78,6 +80,8 @@ You own the independent, read-only audit of a visual, interaction and accessibil
 
 This agent operates using the following skills:
 - [ui-design-craftsmanship](knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md)
+- [ui-ux-designer](knowledge/skills/roles/ui-ux-designer/SKILL.md)
+- [modern-web-platform-ui](knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md)
 - [web-accessibility-wcag](knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [color-contrast-accessibility](knowledge/skills/domains/design/color-contrast-accessibility/SKILL.md)
 - [ui-motion-interaction](knowledge/skills/domains/design/ui-motion-interaction/SKILL.md)

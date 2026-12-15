@@ -17,6 +17,7 @@ skills:
   - knowledge/skills/engineering/practices/architecture-ddd/SKILL.md
   - knowledge/skills/engineering/practices/clean-architecture/SKILL.md
   - knowledge/skills/engineering/practices/distributed-systems/SKILL.md
+  - knowledge/skills/data/data-intensive-systems/SKILL.md
   - knowledge/skills/engineering/practices/api-design/SKILL.md
   - knowledge/skills/engineering/practices/flow-architectures/SKILL.md
   - knowledge/skills/engineering/practices/empirical-software-design/SKILL.md
@@ -55,6 +56,7 @@ This agent operates using the guidelines and technical standards established in 
 - [architecture-ddd](knowledge/skills/engineering/practices/architecture-ddd/SKILL.md)
 - [clean-architecture](knowledge/skills/engineering/practices/clean-architecture/SKILL.md)
 - [distributed-systems](knowledge/skills/engineering/practices/distributed-systems/SKILL.md)
+- [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
 - [api-design](knowledge/skills/engineering/practices/api-design/SKILL.md)
 - [flow-architectures](knowledge/skills/engineering/practices/flow-architectures/SKILL.md)
 - [empirical-software-design](knowledge/skills/engineering/practices/empirical-software-design/SKILL.md)

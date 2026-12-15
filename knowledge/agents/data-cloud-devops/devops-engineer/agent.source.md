@@ -12,6 +12,8 @@ skills:
   - knowledge/skills/engineering/practices/desktop-app-distribution/SKILL.md
   - knowledge/skills/engineering/practices/repository-artifact-hygiene/SKILL.md
   - knowledge/skills/infrastructure/program-containers/SKILL.md
+  - knowledge/skills/languages/lang-bash/SKILL.md
+  - knowledge/skills/languages/lang-perl/SKILL.md
   - knowledge/skills/platforms/program-azure-devops/SKILL.md
   - knowledge/skills/roles/devops-engineer/SKILL.md
   - knowledge/skills/security/grc/cis-controls/SKILL.md
@@ -39,7 +41,9 @@ This agent operates using the guidelines and technical standards established in 
 
 - [devops-engineer](knowledge/skills/roles/devops-engineer/SKILL.md)
 - [program-azure-devops](knowledge/skills/platforms/program-azure-devops/SKILL.md)
-- [containers](knowledge/skills/infrastructure/program-containers/SKILL.md)
+- [program-containers](knowledge/skills/infrastructure/program-containers/SKILL.md)
+- [lang-bash](knowledge/skills/languages/lang-bash/SKILL.md)
+- [lang-perl](knowledge/skills/languages/lang-perl/SKILL.md)
 - [program-opengrep](knowledge/skills/security/tooling/program-opengrep/SKILL.md)
 - [program-owasp-zap](knowledge/skills/security/tooling/program-owasp-zap/SKILL.md)
 - [program-owasp-dependency-check](knowledge/skills/security/tooling/program-owasp-dependency-check/SKILL.md)

@@ -44,6 +44,7 @@ This agent operates using the guidelines and technical standards established in 
 
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 - [documentation-designer](knowledge/skills/engineering/practices/documentation-designer/SKILL.md)
+- [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 
 ---
 

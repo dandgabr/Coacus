@@ -15,6 +15,7 @@ skills:
   - knowledge/skills/languages/lang-go/SKILL.md
   - knowledge/skills/languages/lang-python/SKILL.md
   - knowledge/skills/languages/lang-rust/SKILL.md
+  - knowledge/skills/languages/lang-bash/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 tags:
   - tui
@@ -74,4 +75,5 @@ You own terminal applications and portal-to-CLI scaffolding for web portals, inc
 - [lang-go](../../../skills/languages/lang-go/SKILL.md)
 - [lang-python](../../../skills/languages/lang-python/SKILL.md)
 - [lang-rust](../../../skills/languages/lang-rust/SKILL.md)
+- [lang-bash](../../../skills/languages/lang-bash/SKILL.md)
 - [clean-code-reusability](../../../skills/engineering/practices/clean-code-reusability/SKILL.md)

@@ -13,6 +13,9 @@ skills:
   - knowledge/skills/domains/industry/seo-aeo-engineering/SKILL.md
   - knowledge/skills/domains/industry/lifecycle-revops-paid-growth/SKILL.md
   - knowledge/skills/roles/product-owner/SKILL.md
+  - knowledge/skills/roles/web-search-specialist/SKILL.md
+  - knowledge/skills/research/web-search/search-duckduckgo/SKILL.md
+  - knowledge/skills/research/web-search/search-brave/SKILL.md
   - knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 tags:
@@ -67,6 +70,9 @@ This agent operates using the guidelines and technical standards established in 
 - [seo-aeo-engineering](knowledge/skills/domains/industry/seo-aeo-engineering/SKILL.md)
 - [lifecycle-revops-paid-growth](knowledge/skills/domains/industry/lifecycle-revops-paid-growth/SKILL.md)
 - [product-owner](knowledge/skills/roles/product-owner/SKILL.md)
+- [web-search-specialist](knowledge/skills/roles/web-search-specialist/SKILL.md)
+- [search-duckduckgo](knowledge/skills/research/web-search/search-duckduckgo/SKILL.md)
+- [search-brave](knowledge/skills/research/web-search/search-brave/SKILL.md)
 - [ui-ux-principles](knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 

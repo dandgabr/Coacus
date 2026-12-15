@@ -7,6 +7,7 @@ description: >-
   data structures and Theory of Computation and Automata (Sipser).
 skills:
   - knowledge/skills/domains/academic/academic-algorithms-data-structures/SKILL.md
+  - knowledge/skills/research/scientific-search/search-arxiv/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 ---
 
@@ -32,6 +33,7 @@ You own algorithms, data structures and the theory of computation. You do not ow
 ### 📚 Associated Skills
 
 - [academic-algorithms-data-structures](knowledge/skills/domains/academic/academic-algorithms-data-structures/SKILL.md)
+- [search-arxiv](knowledge/skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

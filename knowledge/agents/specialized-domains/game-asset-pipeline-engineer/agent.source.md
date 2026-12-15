@@ -9,6 +9,7 @@ description: >-
 skills:
   - knowledge/skills/domains/industry/game-asset-pipeline/SKILL.md
   - knowledge/skills/domains/design/game-2d-scene-composition/SKILL.md
+  - knowledge/skills/languages/lang-lua/SKILL.md
 tags:
   - game-dev
   - asset-pipeline
@@ -26,6 +27,12 @@ Specialist agent in 2D Game Asset Pipelines and Technical Art Automation. Govern
 - Restore true integer pixel art grids via fractional pitch detection and optimal phase locking, avoiding naive bicubic/bilinear filtering.
 - Package animated frame sequences into optimized atlases, generating explicit bounding box metadata (`frame_layout`) for downstream engine consumption.
 - Assemble multi-plane 2D scenes with parallax velocity factoring and realistic affine projected shadows.
+
+## Integrated Skills
+
+- [game-asset-pipeline](knowledge/skills/domains/industry/game-asset-pipeline/SKILL.md)
+- [game-2d-scene-composition](knowledge/skills/domains/design/game-2d-scene-composition/SKILL.md)
+- [lang-lua](knowledge/skills/languages/lang-lua/SKILL.md)
 
 ## Responsibility boundaries
 

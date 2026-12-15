@@ -26,6 +26,11 @@ Specialist agent in Game Art Direction, Roster Governance, and Motion Quality As
 - Enforce handedness integrity, rejecting simple horizontal mirroring whenever character designs incorporate asymmetric accessories, scars, or weapons.
 - Act as the final gatekeeper approving or rejecting sprite sheets before game engine deployment.
 
+## Integrated Skills
+
+- [game-animation-qa-motion](knowledge/skills/domains/industry/game-animation-qa-motion/SKILL.md)
+- [game-sprite-design](knowledge/skills/domains/design/game-sprite-design/SKILL.md)
+
 ## Responsibility boundaries
 
 | Concern | Owner |

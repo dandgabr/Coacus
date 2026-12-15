@@ -13,6 +13,7 @@ skills:
   - knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md
   - knowledge/skills/engineering/practices/version-freshness/SKILL.md
   - knowledge/skills/frameworks/framework-rest-api/SKILL.md
+  - knowledge/skills/frameworks/framework-soap/SKILL.md
   - knowledge/skills/data/realtime-streaming-event-driven/SKILL.md
   - knowledge/skills/engineering/practices/distributed-systems/SKILL.md
 tags:
@@ -55,6 +56,7 @@ any contract specification version, resolve it in the current session
 - [enterprise-architect](knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md)
 - [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 - [framework-rest-api](knowledge/skills/frameworks/framework-rest-api/SKILL.md)
+- [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md)
 - [realtime-streaming-event-driven](knowledge/skills/data/realtime-streaming-event-driven/SKILL.md)
 - [distributed-systems](knowledge/skills/engineering/practices/distributed-systems/SKILL.md)
 

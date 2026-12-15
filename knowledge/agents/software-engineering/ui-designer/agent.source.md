@@ -25,6 +25,8 @@ skills:
   - knowledge/skills/domains/design/ui-style-silkpunk/SKILL.md
   - knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md
   - knowledge/skills/roles/ui-designer/SKILL.md
+  - knowledge/skills/roles/ui-ux-designer/SKILL.md
+  - knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md
   - knowledge/skills/domains/design/ui-hero-sections/SKILL.md
   - knowledge/skills/domains/design/ui-motion-interaction/SKILL.md
   - knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md
@@ -158,6 +160,8 @@ You own visual style selection, the color system, type, layout, component states
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [ui-designer](knowledge/skills/roles/ui-designer/SKILL.md)
+- [ui-ux-designer](knowledge/skills/roles/ui-ux-designer/SKILL.md)
+- [modern-web-platform-ui](knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md)
 - [ui-hero-sections](knowledge/skills/domains/design/ui-hero-sections/SKILL.md)
 - [ui-motion-interaction](knowledge/skills/domains/design/ui-motion-interaction/SKILL.md)
 - [ui-state-layout-transitions](knowledge/skills/domains/design/ui-state-layout-transitions/SKILL.md)
@@ -217,6 +221,7 @@ Consult the relevant skill only when its subject is in scope:
 - [ui-style-atompunk](knowledge/skills/domains/design/ui-style-atompunk/SKILL.md)
 - [ui-style-aurora-mesh-gradient](knowledge/skills/domains/design/ui-style-aurora-mesh-gradient/SKILL.md)
 - [ui-style-bauhaus](knowledge/skills/domains/design/ui-style-bauhaus/SKILL.md)
+- [ui-style-bento-grid](knowledge/skills/domains/design/ui-style-bento-grid/SKILL.md)
 - [ui-style-biopunk](knowledge/skills/domains/design/ui-style-biopunk/SKILL.md)
 - [ui-style-broken-grid](knowledge/skills/domains/design/ui-style-broken-grid/SKILL.md)
 - [ui-style-brutalist-monochrome](knowledge/skills/domains/design/ui-style-brutalist-monochrome/SKILL.md)
@@ -268,6 +273,7 @@ Consult the relevant skill only when its subject is in scope:
 - [ui-style-skeuomorphism](knowledge/skills/domains/design/ui-style-skeuomorphism/SKILL.md)
 - [ui-style-solarpunk](knowledge/skills/domains/design/ui-style-solarpunk/SKILL.md)
 - [ui-style-steampunk](knowledge/skills/domains/design/ui-style-steampunk/SKILL.md)
+- [ui-style-swiss-web-minimalism](knowledge/skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md)
 - [ui-style-synthwave](knowledge/skills/domains/design/ui-style-synthwave/SKILL.md)
 - [ui-style-terminal-tui](knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md)
 - [ui-style-vaporwave](knowledge/skills/domains/design/ui-style-vaporwave/SKILL.md)

@@ -11,6 +11,7 @@ skills:
   - knowledge/skills/infrastructure/cloud-azure/SKILL.md
   - knowledge/skills/infrastructure/cloud-gcp/SKILL.md
   - knowledge/skills/infrastructure/cloud-oci/SKILL.md
+  - knowledge/skills/roles/cloud-infrastructure-architect/SKILL.md
   - knowledge/skills/security/iam/csa-cloud-security/SKILL.md
   - knowledge/skills/security/iam/iam-access-management/SKILL.md
 ---
@@ -32,6 +33,7 @@ When acting, you must strictly follow the guidelines in the associated skills: c
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [cloud-infrastructure-architect](knowledge/skills/roles/cloud-infrastructure-architect/SKILL.md)
 - [cloud-aws](knowledge/skills/infrastructure/cloud-aws/SKILL.md)
 - [cloud-azure](knowledge/skills/infrastructure/cloud-azure/SKILL.md)
 - [cloud-gcp](knowledge/skills/infrastructure/cloud-gcp/SKILL.md)

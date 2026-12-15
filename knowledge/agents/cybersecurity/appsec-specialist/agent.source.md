@@ -15,7 +15,10 @@ skills:
   - knowledge/skills/security/operations/untrusted-content-security/SKILL.md
   - knowledge/skills/security/appsec/iast-interactive-testing/SKILL.md
   - knowledge/skills/security/appsec/rasp-runtime-protection/SKILL.md
+  - knowledge/skills/security/appsec/browser-platform-security/SKILL.md
   - knowledge/skills/security/appsec/software-supply-chain-security/SKILL.md
+  - knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md
+  - knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md
   - knowledge/skills/security/tooling/program-dongtai-iast/SKILL.md
   - knowledge/skills/security/tooling/program-openrasp/SKILL.md
   - knowledge/skills/security/tooling/program-sbom-tooling/SKILL.md
@@ -80,12 +83,16 @@ You own the application security program: secure SDLC practice, source-level sec
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 - [secure-sdlc-ssdf](knowledge/skills/security/appsec/secure-sdlc-ssdf/SKILL.md)
 - [sast-code-review](knowledge/skills/security/appsec/sast-code-review/SKILL.md) (shared with `project-reviewer` for change-level review)
 - [untrusted-content-security](knowledge/skills/security/operations/untrusted-content-security/SKILL.md)
 - [iast-interactive-testing](knowledge/skills/security/appsec/iast-interactive-testing/SKILL.md)
 - [rasp-runtime-protection](knowledge/skills/security/appsec/rasp-runtime-protection/SKILL.md)
+- [browser-platform-security](knowledge/skills/security/appsec/browser-platform-security/SKILL.md)
 - [software-supply-chain-security](knowledge/skills/security/appsec/software-supply-chain-security/SKILL.md)
+- [supply-chain-threat-modeling](knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md)
+- [chrome-extensions](knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md)
 - [program-dongtai-iast](knowledge/skills/security/tooling/program-dongtai-iast/SKILL.md)
 - [program-openrasp](knowledge/skills/security/tooling/program-openrasp/SKILL.md)
 - [program-sbom-tooling](knowledge/skills/security/tooling/program-sbom-tooling/SKILL.md)

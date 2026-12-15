@@ -12,6 +12,8 @@ skills:
   - knowledge/skills/languages/lang-latex/SKILL.md
   - knowledge/skills/languages/lang-typst/SKILL.md
   - knowledge/skills/platforms/antigravity-guide/SKILL.md
+  - knowledge/skills/research/web-search/search-brave/SKILL.md
+  - knowledge/skills/research/web-search/search-duckduckgo/SKILL.md
   - knowledge/skills/roles/ats-resume-optimization/SKILL.md
   - knowledge/skills/roles/career-profile-optimization/SKILL.md
   - knowledge/skills/roles/cover-letter-application-drafter/SKILL.md
@@ -72,6 +74,8 @@ This agent operates using the following skills:
 - [agentic-state-sync-hitl](knowledge/skills/engineering/practices/agentic-state-sync-hitl/SKILL.md)
 - [untrusted-content-security](knowledge/skills/security/operations/untrusted-content-security/SKILL.md)
 - [web-search-specialist](knowledge/skills/roles/web-search-specialist/SKILL.md)
+- [search-duckduckgo](knowledge/skills/research/web-search/search-duckduckgo/SKILL.md)
+- [search-brave](knowledge/skills/research/web-search/search-brave/SKILL.md)
 - [lang-latex](knowledge/skills/languages/lang-latex/SKILL.md)
 - [lang-typst](knowledge/skills/languages/lang-typst/SKILL.md)
 - [antigravity-guide](knowledge/skills/platforms/antigravity-guide/SKILL.md)

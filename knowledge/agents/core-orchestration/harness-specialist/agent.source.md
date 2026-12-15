@@ -34,3 +34,15 @@ Identify the exact product, interface, scope, and session. Consult the matching 
 | Authoring or auditing a skill | `skill-creator` and `skill-auditor` |
 
 You own harness configuration, discovery and troubleshooting. You do not pair-program: a request to build or fix project code is routed, not absorbed.
+
+## Integrated Skills and Knowledge
+
+This agent operates using the guidelines and technical standards established in the following skills:
+
+- [opencode-guide](../../../skills/platforms/opencode-guide/SKILL.md)
+- [claude-code-guide](../../../skills/platforms/claude-code-guide/SKILL.md)
+- [claude-desktop-guide](../../../skills/platforms/claude-desktop-guide/SKILL.md)
+- [codex-guide](../../../skills/platforms/codex-guide/SKILL.md)
+- [cursor-guide](../../../skills/platforms/cursor-guide/SKILL.md)
+- [command-code-guide](../../../skills/platforms/command-code-guide/SKILL.md)
+- [antigravity-guide](../../../skills/platforms/antigravity-guide/SKILL.md)

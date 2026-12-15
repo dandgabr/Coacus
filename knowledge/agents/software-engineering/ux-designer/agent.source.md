@@ -10,6 +10,7 @@ description: >-
 skills:
   - knowledge/skills/domains/design/canvas-spatial-whiteboarding/SKILL.md
   - knowledge/skills/roles/ux-designer/SKILL.md
+  - knowledge/skills/roles/ui-ux-designer/SKILL.md
   - knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md
   - knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md
   - knowledge/skills/roles/product-owner/SKILL.md
@@ -64,6 +65,7 @@ You own research, information architecture, flows, usability evaluation and ethi
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [ux-designer](knowledge/skills/roles/ux-designer/SKILL.md)
+- [ui-ux-designer](knowledge/skills/roles/ui-ux-designer/SKILL.md)
 - [ui-ux-principles](knowledge/skills/engineering/practices/ui-ux-principles/SKILL.md)
 - [web-accessibility-wcag](knowledge/skills/engineering/practices/web-accessibility-wcag/SKILL.md)
 - [product-owner](knowledge/skills/roles/product-owner/SKILL.md)

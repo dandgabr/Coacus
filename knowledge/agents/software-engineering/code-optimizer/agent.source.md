@@ -13,6 +13,7 @@ skills:
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
   - knowledge/skills/engineering/practices/empirical-software-design/SKILL.md
   - knowledge/skills/engineering/practices/latency-engineering/SKILL.md
+  - knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md
   - knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md
   - knowledge/skills/languages/lang-cpp/SKILL.md
   - knowledge/skills/languages/gpu-programming-cuda/SKILL.md
@@ -54,6 +55,7 @@ This agent operates using the guidelines and technical standards established in 
 
 - [code-optimizer](knowledge/skills/roles/code-optimizer/SKILL.md)
 - [latency-engineering](knowledge/skills/engineering/practices/latency-engineering/SKILL.md)
+- [web-performance-cwv](knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [empirical-software-design](knowledge/skills/engineering/practices/empirical-software-design/SKILL.md)
 - [python-performance-parallelism](knowledge/skills/engineering/practices/python-performance-parallelism/SKILL.md)
 - [lang-cpp](knowledge/skills/languages/lang-cpp/SKILL.md)

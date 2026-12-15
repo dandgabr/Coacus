@@ -12,6 +12,7 @@ skills:
   - knowledge/skills/engineering/practices/c4-model-architecture/SKILL.md
   - knowledge/skills/infrastructure/zero-trust-architecture-engineering/SKILL.md
   - knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md
+  - knowledge/skills/security/appsec/browser-platform-security/SKILL.md
   - knowledge/skills/security/grc/quantitative-risk-fair/SKILL.md
   - knowledge/skills/security/grc/security-privacy/SKILL.md
   - knowledge/skills/security/operations/security-architecture-patterns/SKILL.md
@@ -19,6 +20,7 @@ skills:
   - knowledge/skills/security/operations/security-technical-opinion/SKILL.md
   - knowledge/skills/security/operations/secure-by-design/SKILL.md
   - knowledge/skills/security/operations/threat-modeler/SKILL.md
+  - knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md
 ---
 
 ## 🎯 Description and Purpose
@@ -64,11 +66,14 @@ This agent operates using the guidelines and technical standards established in 
 - [secure-by-design](knowledge/skills/security/operations/secure-by-design/SKILL.md)
 - [zero-trust-architecture-engineering](knowledge/skills/infrastructure/zero-trust-architecture-engineering/SKILL.md)
 - [threat-modeler](knowledge/skills/security/operations/threat-modeler/SKILL.md)
+- [supply-chain-threat-modeling](knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md)
 - [security-technical-opinion](knowledge/skills/security/operations/security-technical-opinion/SKILL.md)
 - [quantitative-risk-fair](knowledge/skills/security/grc/quantitative-risk-fair/SKILL.md)
 - [appsec-owasp-asvs](knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](knowledge/skills/security/appsec/browser-platform-security/SKILL.md)
 - [security-privacy](knowledge/skills/security/grc/security-privacy/SKILL.md)
 - [c4-model-architecture](knowledge/skills/engineering/practices/c4-model-architecture/SKILL.md)
+- [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 
 ---
 

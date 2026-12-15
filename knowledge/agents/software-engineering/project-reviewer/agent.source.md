@@ -10,6 +10,7 @@ description: >-
 skills:
   - knowledge/skills/engineering/practices/documentation-designer/SKILL.md
   - knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md
+  - knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md
   - knowledge/skills/roles/project-reviewer/SKILL.md
   - knowledge/skills/roles/multi-agent-orchestration-supervision/SKILL.md
   - methodology/workflows/dispatching-parallel-agents/SKILL.md
@@ -18,6 +19,7 @@ skills:
   - knowledge/skills/security/appsec/web-injection-classes/SKILL.md
   - knowledge/skills/security/appsec/business-logic-flaws/SKILL.md
   - knowledge/skills/security/appsec/sast-code-review/SKILL.md
+  - knowledge/skills/security/appsec/browser-platform-security/SKILL.md
 ---
 
 ## 🎯 Description and Purpose
@@ -100,7 +102,9 @@ You own the consolidated, evidence-backed review across aspects, including a rea
 This agent operates using the guidelines and technical standards established in the following skills:
 
 - [project-reviewer](knowledge/skills/roles/project-reviewer/SKILL.md)
+- [documentation-designer](knowledge/skills/engineering/practices/documentation-designer/SKILL.md)
 - [review-findings-pipeline](knowledge/skills/engineering/practices/review-findings-pipeline/SKILL.md)
+- [web-performance-cwv](knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [multi-agent-orchestration-supervision](knowledge/skills/roles/multi-agent-orchestration-supervision/SKILL.md)
 - [dispatching-parallel-agents](methodology/workflows/dispatching-parallel-agents/SKILL.md)
 - [untrusted-content-security](knowledge/skills/security/operations/untrusted-content-security/SKILL.md)
@@ -108,6 +112,7 @@ This agent operates using the guidelines and technical standards established in 
 - [web-injection-classes](knowledge/skills/security/appsec/web-injection-classes/SKILL.md)
 - [business-logic-flaws](knowledge/skills/security/appsec/business-logic-flaws/SKILL.md)
 - [sast-code-review](knowledge/skills/security/appsec/sast-code-review/SKILL.md)
+- [browser-platform-security](knowledge/skills/security/appsec/browser-platform-security/SKILL.md)
 
 ---
 

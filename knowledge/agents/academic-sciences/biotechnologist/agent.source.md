@@ -11,6 +11,8 @@ skills:
   - knowledge/skills/domains/academic/academic-biotechnology-bioprocesses/SKILL.md
   - knowledge/skills/domains/academic/laboratory-automation-research/SKILL.md
   - knowledge/skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md
+  - knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md
+  - knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 ---
 
@@ -38,6 +40,8 @@ You own the bioprocess: cell culture, bioreactors, upstream and downstream proce
 - [academic-biotechnology-bioprocesses](knowledge/skills/domains/academic/academic-biotechnology-bioprocesses/SKILL.md)
 - [laboratory-automation-research](knowledge/skills/domains/academic/laboratory-automation-research/SKILL.md)
 - [academic-chemical-engineering-reactors](knowledge/skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md)
+- [ai-drug-discovery](knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md)
+- [search-pubmed-epmc](knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

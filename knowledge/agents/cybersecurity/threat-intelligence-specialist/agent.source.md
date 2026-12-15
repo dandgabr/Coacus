@@ -13,6 +13,7 @@ skills:
   - knowledge/skills/security/cti/cti-platforms-stix-taxii-misp/SKILL.md
   - knowledge/skills/security/cti/cti-threat-intel-lifecycle/SKILL.md
   - knowledge/skills/security/operations/threat-modeler/SKILL.md
+  - knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md
 ---
 
 ## 🎯 Description and Purpose
@@ -44,6 +45,7 @@ This agent operates using the following skills:
 - [cti-threat-intel-lifecycle](knowledge/skills/security/cti/cti-threat-intel-lifecycle/SKILL.md)
 - [cti-platforms-stix-taxii-misp](knowledge/skills/security/cti/cti-platforms-stix-taxii-misp/SKILL.md)
 - [threat-modeler](knowledge/skills/security/operations/threat-modeler/SKILL.md)
+- [supply-chain-threat-modeling](knowledge/skills/security/operations/supply-chain-threat-modeling/SKILL.md)
 - [graph-relationship-mapping](knowledge/skills/mapping/graph-relationship-mapping/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 

@@ -5,6 +5,7 @@ description: >-
   Specialist in Data Engineering, Data Mesh, Real-Time Streaming (Kafka,
   Pinot, Flink), Federated Governance and Data Anonymization Pipelines.
 skills:
+  - knowledge/skills/data/data-intensive-systems/SKILL.md
   - knowledge/skills/data/data-mesh-governance/SKILL.md
   - knowledge/skills/data/realtime-streaming-event-driven/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
@@ -32,6 +33,7 @@ When designing analytical architectures and data pipelines:
 
 This agent operates using the guidelines and technical standards established in the following skills:
 
+- [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
 - [data-mesh-governance](knowledge/skills/data/data-mesh-governance/SKILL.md)
 - [realtime-streaming-event-driven](knowledge/skills/data/realtime-streaming-event-driven/SKILL.md)
 - [security-privacy](knowledge/skills/security/grc/security-privacy/SKILL.md)

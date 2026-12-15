@@ -11,7 +11,9 @@ skills:
   - knowledge/skills/domains/industry/financial-transaction-processing/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
   - knowledge/skills/frameworks/framework-grpc/SKILL.md
+  - knowledge/skills/frameworks/framework-graphql/SKILL.md
   - knowledge/skills/frameworks/framework-rest-api/SKILL.md
+  - knowledge/skills/frameworks/framework-soap/SKILL.md
   - knowledge/skills/languages/lang-csharp/SKILL.md
   - knowledge/skills/languages/lang-go/SKILL.md
   - knowledge/skills/languages/lang-java/SKILL.md
@@ -24,6 +26,7 @@ skills:
   - knowledge/skills/engineering/practices/distributed-systems/SKILL.md
   - knowledge/skills/engineering/practices/clean-architecture/SKILL.md
   - knowledge/skills/data/high-performance-java-persistence/SKILL.md
+  - knowledge/skills/data/data-intensive-systems/SKILL.md
 ---
 
 ## 🎯 Description and Purpose
@@ -59,6 +62,7 @@ This agent operates using the guidelines and technical standards established in 
 - [backend-developer](knowledge/skills/roles/backend-developer/SKILL.md)
 - [framework-rest-api](knowledge/skills/frameworks/framework-rest-api/SKILL.md)
 - [framework-grpc](knowledge/skills/frameworks/framework-grpc/SKILL.md)
+- [framework-graphql](knowledge/skills/frameworks/framework-graphql/SKILL.md)
 - [lang-typescript](knowledge/skills/languages/lang-typescript/SKILL.md)
 - [lang-python](knowledge/skills/languages/lang-python/SKILL.md)
 - [lang-go](knowledge/skills/languages/lang-go/SKILL.md)
@@ -70,6 +74,7 @@ This agent operates using the guidelines and technical standards established in 
 - [distributed-systems](knowledge/skills/engineering/practices/distributed-systems/SKILL.md)
 - [clean-architecture](knowledge/skills/engineering/practices/clean-architecture/SKILL.md)
 - [high-performance-java-persistence](knowledge/skills/data/high-performance-java-persistence/SKILL.md)
+- [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---
@@ -92,3 +97,4 @@ Consume the structured specification in [`agent.json`](agent.json) or [`agent.ya
 ## Conditional domain references
 
 - Consult [financial-transaction-processing](knowledge/skills/domains/industry/financial-transaction-processing/SKILL.md) when designing or reviewing payment and financial transaction processing.
+- Consult [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md) when integrating with or maintaining SOAP/WSDL enterprise services.

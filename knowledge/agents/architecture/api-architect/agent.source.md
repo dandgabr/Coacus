@@ -14,6 +14,7 @@ skills:
   - knowledge/skills/frameworks/framework-rest-api/SKILL.md
   - knowledge/skills/frameworks/framework-grpc/SKILL.md
   - knowledge/skills/frameworks/framework-graphql/SKILL.md
+  - knowledge/skills/frameworks/framework-soap/SKILL.md
   - knowledge/skills/security/appsec/api-protocol-security/SKILL.md
 tags:
   - architecture
@@ -54,6 +55,7 @@ current session (version-freshness).
 - [framework-rest-api](knowledge/skills/frameworks/framework-rest-api/SKILL.md)
 - [framework-grpc](knowledge/skills/frameworks/framework-grpc/SKILL.md)
 - [framework-graphql](knowledge/skills/frameworks/framework-graphql/SKILL.md)
+- [framework-soap](knowledge/skills/frameworks/framework-soap/SKILL.md)
 - [api-protocol-security](knowledge/skills/security/appsec/api-protocol-security/SKILL.md)
 
 ## Responsibility boundaries

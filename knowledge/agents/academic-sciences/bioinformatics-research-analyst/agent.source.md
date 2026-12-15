@@ -16,6 +16,8 @@ skills:
   - knowledge/skills/domains/academic/constraint-based-metabolic-research/SKILL.md
   - knowledge/skills/domains/academic/isotope-flux-research/SKILL.md
   - knowledge/skills/domains/academic/animal-welfare-research-evidence/SKILL.md
+  - knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md
+  - knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 ---
 
@@ -57,4 +59,6 @@ You own the analysis of biological datasets and the integrity of their coordinat
 - [constraint-based-metabolic-research](knowledge/skills/domains/academic/constraint-based-metabolic-research/SKILL.md)
 - [isotope-flux-research](knowledge/skills/domains/academic/isotope-flux-research/SKILL.md)
 - [animal-welfare-research-evidence](knowledge/skills/domains/academic/animal-welfare-research-evidence/SKILL.md)
+- [ai-drug-discovery](knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md)
+- [search-pubmed-epmc](knowledge/skills/research/scientific-search/search-pubmed-epmc/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)

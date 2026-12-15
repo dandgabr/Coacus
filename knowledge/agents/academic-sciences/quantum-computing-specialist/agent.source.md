@@ -10,6 +10,7 @@ skills:
   - knowledge/skills/domains/academic/quantum-computing-algorithms/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
   - knowledge/skills/languages/lang-python/SKILL.md
+  - knowledge/skills/research/scientific-search/search-arxiv/SKILL.md
   - knowledge/skills/security/crypto/cryptography-pqc-standards/SKILL.md
 ---
 
@@ -50,6 +51,7 @@ This agent operates using the guidelines and technical standards established in 
 - [cryptography-pqc-standards](knowledge/skills/security/crypto/cryptography-pqc-standards/SKILL.md)
 - [data-science-advanced-math](knowledge/skills/domains/academic/data-science-advanced-math/SKILL.md)
 - [lang-python](knowledge/skills/languages/lang-python/SKILL.md)
+- [search-arxiv](knowledge/skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

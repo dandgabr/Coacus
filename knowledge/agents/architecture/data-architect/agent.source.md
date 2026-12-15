@@ -13,6 +13,7 @@ skills:
   - knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md
   - knowledge/skills/engineering/practices/version-freshness/SKILL.md
   - knowledge/skills/roles/dba-database-administrator/SKILL.md
+  - knowledge/skills/data/data-intensive-systems/SKILL.md
   - knowledge/skills/data/data-mesh-governance/SKILL.md
   - knowledge/skills/data/realtime-streaming-event-driven/SKILL.md
   - knowledge/skills/security/grc/security-privacy/SKILL.md
@@ -57,6 +58,7 @@ version, resolve it in the current session (version-freshness).
 - [enterprise-architect](knowledge/skills/architecture/enterprise/enterprise-architect/SKILL.md)
 - [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 - [dba-database-administrator](knowledge/skills/roles/dba-database-administrator/SKILL.md)
+- [data-intensive-systems](knowledge/skills/data/data-intensive-systems/SKILL.md)
 - [data-mesh-governance](knowledge/skills/data/data-mesh-governance/SKILL.md)
 - [realtime-streaming-event-driven](knowledge/skills/data/realtime-streaming-event-driven/SKILL.md)
 - [security-privacy](knowledge/skills/security/grc/security-privacy/SKILL.md)

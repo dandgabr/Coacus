@@ -85,6 +85,7 @@ This agent operates using the following skills:
 - [mobile-enterprise-mdm](knowledge/skills/security/operations/mobile-enterprise-mdm/SKILL.md)
 - [binary-app-reverse-mapping](knowledge/skills/mapping/binary-app-reverse-mapping/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 
 ## Responsibility boundaries
 

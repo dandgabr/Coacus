@@ -12,6 +12,7 @@ skills:
   - knowledge/skills/domains/academic/academic-calculus-differential-equations/SKILL.md
   - knowledge/skills/domains/academic/academic-probability-stochastic-processes/SKILL.md
   - knowledge/skills/domains/academic/data-science-advanced-math/SKILL.md
+  - knowledge/skills/research/scientific-search/search-arxiv/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 ---
 
@@ -39,6 +40,7 @@ You own pure and applied mathematics. You do not own applied physics models, pro
 - [academic-abstract-algebra-geometry](knowledge/skills/domains/academic/academic-abstract-algebra-geometry/SKILL.md)
 - [academic-probability-stochastic-processes](knowledge/skills/domains/academic/academic-probability-stochastic-processes/SKILL.md)
 - [data-science-advanced-math](knowledge/skills/domains/academic/data-science-advanced-math/SKILL.md)
+- [search-arxiv](knowledge/skills/research/scientific-search/search-arxiv/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

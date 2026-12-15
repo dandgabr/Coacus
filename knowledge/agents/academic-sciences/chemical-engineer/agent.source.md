@@ -12,6 +12,7 @@ skills:
   - knowledge/skills/domains/academic/academic-chemical-engineering-reactors/SKILL.md
   - knowledge/skills/domains/academic/academic-chemistry-synthesis-analysis/SKILL.md
   - knowledge/skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md
+  - knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
 ---
 
@@ -39,6 +40,7 @@ You own reactor design, mass and energy balances, synthesis and chemical process
 - [academic-chemistry-synthesis-analysis](knowledge/skills/domains/academic/academic-chemistry-synthesis-analysis/SKILL.md)
 - [tandem-mass-spectra-research](knowledge/skills/domains/academic/tandem-mass-spectra-research/SKILL.md)
 - [academic-thermodynamics-statistical-physics](knowledge/skills/domains/academic/academic-thermodynamics-statistical-physics/SKILL.md)
+- [ai-drug-discovery](knowledge/skills/domains/industry/ai-drug-discovery/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---

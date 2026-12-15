@@ -9,6 +9,7 @@ description: >-
 skills:
   - knowledge/skills/engineering/practices/version-freshness/SKILL.md
   - knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md
+  - knowledge/skills/languages/lang-bash/SKILL.md
   - knowledge/skills/security/cti/cti-mitre-attack/SKILL.md
   - knowledge/skills/security/operations/detection-engineering/SKILL.md
   - knowledge/skills/security/operations/detection-engineering-yara-sigma/SKILL.md
@@ -72,8 +73,10 @@ This agent operates using the following skills:
 - [memory-forensics](knowledge/skills/security/platform/memory-forensics/SKILL.md)
 - [cti-mitre-attack](knowledge/skills/security/cti/cti-mitre-attack/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
+- [version-freshness](knowledge/skills/engineering/practices/version-freshness/SKILL.md)
 - [incident-response-blue-team](knowledge/skills/security/operations/incident-response-blue-team/SKILL.md)
 - [cybersecurity-ops-bash](knowledge/skills/security/operations/cybersecurity-ops-bash/SKILL.md)
+- [lang-bash](knowledge/skills/languages/lang-bash/SKILL.md)
 
 ---
 

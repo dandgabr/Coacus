@@ -18,6 +18,10 @@ skills:
   - knowledge/skills/languages/lang-typescript/SKILL.md
   - knowledge/skills/roles/dba-database-administrator/SKILL.md
   - knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md
+  - knowledge/skills/security/appsec/browser-platform-security/SKILL.md
+  - knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md
+  - knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md
+  - knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md
 ---
 
 ## 🎯 Description and Purpose
@@ -59,6 +63,9 @@ This agent operates using the guidelines and technical standards established in 
 - [lang-python](knowledge/skills/languages/lang-python/SKILL.md)
 - [lang-java](knowledge/skills/languages/lang-java/SKILL.md)
 - [appsec-owasp-asvs](knowledge/skills/security/appsec/appsec-owasp-asvs/SKILL.md)
+- [browser-platform-security](knowledge/skills/security/appsec/browser-platform-security/SKILL.md)
+- [modern-web-platform-ui](knowledge/skills/engineering/practices/modern-web-platform-ui/SKILL.md)
+- [web-performance-cwv](knowledge/skills/engineering/practices/web-performance-cwv/SKILL.md)
 - [clean-code-reusability](knowledge/skills/engineering/practices/clean-code-reusability/SKILL.md)
 
 ---
@@ -83,3 +90,4 @@ Consume the structured specification in [`agent.json`](agent.json) or [`agent.ya
 Consult the relevant skill only when its subject is in scope:
 
 - [fullstack-developer](knowledge/skills/roles/fullstack-developer/SKILL.md)
+- [chrome-extensions](knowledge/skills/platforms/browsers/chrome-extensions/SKILL.md)
