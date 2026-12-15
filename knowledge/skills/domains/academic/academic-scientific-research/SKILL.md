@@ -49,14 +49,15 @@ Record the search date, source, exact query, filters, and access limitations for
 
 ## 📚 3. Strategies by Scientific Database and Indexers
 
-| Database | Primary Domain | Syntax and Key Features |
-| :--- | :--- | :--- |
-| **PubMed / MEDLINE** | Medicine, Biology, Health | `("term"[MeSH Terms] OR "term"[Title/Abstract]) AND ...` |
-| **arXiv.org** | Computing, Physics, Mathematics | Category filters (`cat:cs.AI`, `cat:stat.ML`), immediate preprint search. |
-| **Semantic Scholar** | Multidisciplinary / AI | Highly Influential Citation graphs, TLDRs, and semantic extraction. |
-| **IEEE Xplore** | Electrical Engineering, Computing | `("Document Title":term AND "Abstract":term)`, focus on IEEE standards and conferences. |
-| **Google Scholar** | Broad discovery (secondary) | Reverse citation tracking (*cited by*), canonical authors, and h5 metrics. |
-| **SciELO & BVS** | Latin America, Lusophone world | Articles in Portuguese/Spanish, bilingual DeCS descriptors. |
+| Database | Primary Domain | Syntax and Key Features | Provider Skill |
+| :--- | :--- | :--- | :--- |
+| **PubMed / Europe PMC** | Medicine, Biology, Health | `("term"[mh] OR "term"[tiab])`, `OPEN_ACCESS:y`, `SRC:MED`/`PPR`, `cursorMark` | [search-pubmed-epmc](../../../research/scientific-search/search-pubmed-epmc/SKILL.md) |
+| **arXiv.org** | Computing, Physics, Mathematics | Category filters (`cat:cs.AI`, `cat:stat.ML`), `submittedDate`, Atom API | [search-arxiv](../../../research/scientific-search/search-arxiv/SKILL.md) |
+| **OpenAlex** | Multidisciplinary open graph | `filter=` facets, `select=` projection, `cursor=*` deep paging, Polite Pool | [search-openalex](../../../research/scientific-search/search-openalex/SKILL.md) |
+| **Semantic Scholar** | Multidisciplinary / AI | Citation/reference snowballing, `influentialCitationCount`, `tldr`, `openAccessPdf` | [search-semantic-scholar](../../../research/scientific-search/search-semantic-scholar/SKILL.md) |
+| **Crossref, DOAJ, SciELO & BDTD** | DOI verification, OA, Latin America | Crossref `query.*`/`filter=`, DOAJ v4 Elasticsearch, bilingual SciELO/BDTD | [search-crossref-scielo](../../../research/scientific-search/search-crossref-scielo/SKILL.md) |
+| **IEEE Xplore** | Electrical Engineering, Computing | `("Document Title":term AND "Abstract":term)`, focus on IEEE standards and conferences. | — |
+| **Google Scholar** | Broad discovery (secondary) | Reverse citation tracking (*cited by*), canonical authors, and h5 metrics. | — |
 
 ---
 

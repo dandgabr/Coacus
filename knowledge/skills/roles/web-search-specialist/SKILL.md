@@ -5,7 +5,16 @@ description: "Specialist in Advanced Web Research and Search Engines (Google, Du
 
 # Web Search Specialist & Search Engine Intelligence
 
-This skill establishes the advanced methodology for investigation, information retrieval, and query engineering on internet search engines (**Google, DuckDuckGo, Bing, SearXNG, Yahoo, Mojeek, and Kagi**).
+This skill establishes the advanced methodology for investigation, information retrieval, and query engineering across open-web search engines (**Google, DuckDuckGo, Bing, SearXNG, Brave, Marginalia, Mojeek, and direct primary-source APIs**).
+
+## Engine-Specific Search Skills (Routing Table)
+
+| Engine / Surface | When to Route | Skill |
+| :--- | :--- | :--- |
+| **DuckDuckGo** | `!bangs`, zero-tracking HTML/Lite lookups, `kl=` locale and `df=` date filters | [search-duckduckgo](../../research/web-search/search-duckduckgo/SKILL.md) |
+| **SearXNG** | Self-hosted metasearch JSON API (`/search?format=json`), `!engine` bangs, `:lang` | [search-searxng](../../research/web-search/search-searxng/SKILL.md) |
+| **Brave Search API** | Authenticated independent Web, News, Discussions API, `freshness=`, Goggles | [search-brave](../../research/web-search/search-brave/SKILL.md) |
+| **Open Indices & Primary APIs** | Non-SEO indie web (Marginalia, Mojeek) and direct Wikipedia/Wikidata/MDN/RFC lookups | [search-open-indices](../../research/web-search/search-open-indices/SKILL.md) |
 
 ---
 
@@ -64,11 +73,13 @@ This skill establishes the advanced methodology for investigation, information r
 
 ---
 
-### C. Temporal Filters and Chronological Operators (Google)
+### C. Temporal Filters and Chronological Operators (Cross-Engine)
 
-- `after:YYYY-MM-DD`: Returns pages published or indexed after the specified date.
-- `before:YYYY-MM-DD`: Returns pages published or indexed before the given date.
-- **Combined Example**: `security incident after:2024-01-01 before:2024-12-31`
+- **Google / Bing:** `after:YYYY-MM-DD` and `before:YYYY-MM-DD` (e.g., `security incident after:2024-01-01 before:2024-12-31`).
+- **Brave Search API:** `freshness=pd|pw|pm|py` or custom `YYYY-MM-DDtoYYYY-MM-DD` (see [search-brave](../../research/web-search/search-brave/SKILL.md)).
+- **DuckDuckGo:** `df=d|w|m|y` URL parameter (see [search-duckduckgo](../../research/web-search/search-duckduckgo/SKILL.md)).
+- **SearXNG:** `time_range=day|week|month|year` API parameter (see [search-searxng](../../research/web-search/search-searxng/SKILL.md)).
+- **Mojeek:** `since:YYYYMMDD` and `before:YYYYMMDD` (see [search-open-indices](../../research/web-search/search-open-indices/SKILL.md)).
 
 ---
 
@@ -161,7 +172,7 @@ Before applying browser headers or automated scrapers to any external host:
 ### A. Temporal Query-Trap Pre-Flight
 - **Trap Detection:** Recognize relative temporal terms ("latest", "recent", "past month", "last 30 days", "current trends").
 - **Explicit Calendar Window:** Compute the precise ISO-8601 interval $[T - 30\text{d}, T]$ against the current session date $T$.
-- **Constraint Injection:** Append strict calendar bounds (`after:YYYY-MM-DD`) to search queries. Never trust search engine "freshness" algorithms without explicit date operators.
+- **Constraint Injection:** Append strict calendar bounds using the active engine's native temporal syntax (`after:YYYY-MM-DD`, Brave `freshness=YYYY-MM-DDtoYYYY-MM-DD`, DuckDuckGo `df=`, SearXNG `time_range=`, or Mojeek `since:YYYYMMDD`). Never trust search engine "freshness" algorithms without explicit date constraints.
 
 ### B. Entity Grounding Pre-Flight
 - When an entity or topic name is ambiguous (e.g. library names, protocol acronyms, corporate entities), resolve the canonical identifier first via authoritative registries (npm, PyPI, crates.io, IETF RFC index, GitHub repository namespace) before issuing exploratory web queries.

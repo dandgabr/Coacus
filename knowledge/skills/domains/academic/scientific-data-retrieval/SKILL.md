@@ -6,6 +6,18 @@ description: >-
 
 # Scientific data retrieval
 
+## Provider-Specific Scientific Search Skills
+
+| Provider / Corpus | Best For | Skill |
+| :--- | :--- | :--- |
+| **arXiv** | CS, physics, math, and statistics preprints via Atom API (`export.arxiv.org/api/query`) | [search-arxiv](../../../research/scientific-search/search-arxiv/SKILL.md) |
+| **OpenAlex** | Multidisciplinary scholarly graph, rich `filter=` facets, `select=` token economy, cursor paging | [search-openalex](../../../research/scientific-search/search-openalex/SKILL.md) |
+| **Semantic Scholar** | Forward/backward citation snowballing, `tldr`, `openAccessPdf`, Graph v1 bulk search | [search-semantic-scholar](../../../research/scientific-search/search-semantic-scholar/SKILL.md) |
+| **PubMed & Europe PMC** | Biomedical MeSH (`[mh]`), NCBI E-utilities, Europe PMC JSON & OA full-text XML | [search-pubmed-epmc](../../../research/scientific-search/search-pubmed-epmc/SKILL.md) |
+| **Crossref, DOAJ, SciELO & BDTD** | Authoritative DOI resolution, Open Access journals, and Latin American / PT-BR literature | [search-crossref-scielo](../../../research/scientific-search/search-crossref-scielo/SKILL.md) |
+
+## Core Retrieval Protocol
+
 1. Define the scientific question, required data type, organism or domain, identifiers and intended use. Select sources suited to that scope; distinguish primary records from aggregated or derived evidence.
 2. Check the provider's current documentation for the actual endpoint, access conditions, permitted use, response format, pagination and query limits. Do not assume a reference's service details are current or that public access permits every reuse.
 3. Preserve exact identifiers and the query, filters, retrieval date, dataset release, response status and scope. Record unresolved, ambiguous, inaccessible and not-found results separately; a not-found response from one provider does not establish universal nonexistence.
