@@ -93,9 +93,8 @@ The commands below assume this environment is active; use `python` in place of
 Core tooling uses the standard library; generation and validation additionally
 require the language-gate packages listed above. Once dependencies are present,
 the framework requires no third-party MCP servers, hosted endpoints, or API keys.
-The only MCP server distributed with the repository is the internal
-`coacus-catalog` helper (stdio), used for dynamic asset discovery and routing
-in supported harnesses.
+The internal `coacus-catalog` MCP supports dynamic asset discovery and routing.
+The two search MCPs are separate opt-in tools.
 
 ## Step 1 — render the artifacts
 
@@ -108,6 +107,44 @@ python3 scripts/coacus.py generate
 
 You now have `harnesses/<h>/bootstrap/`, the agent `dist/` trees, `.agents/`,
 `catalog/` and `docs/reference/python-api.md`.
+
+### Optional search MCPs
+
+Run `scripts/coacus_mcp_install.py` after generation to register the web and
+scientific search servers in a single harness. Choose `codex`, `claude-code`,
+`claude-desktop`, `opencode`, `antigravity` (CLI), or `antigravity-ide`.
+The regular Coacus installer does not register the search servers.
+
+```bash
+# Preview the commands without modifying configuration.
+python3 scripts/coacus_mcp_install.py codex --dry-run
+# Install both search servers in Codex.
+python3 scripts/coacus_mcp_install.py codex
+# Install just the scientific search server in Antigravity CLI.
+python3 scripts/coacus_mcp_install.py antigravity --server scientific
+# Register it separately in Antigravity IDE.
+python3 scripts/coacus_mcp_install.py antigravity-ide --server scientific
+```
+
+The opt-in installer uses each CLI's native user-level registration. OpenCode
+requires a CLI that supports `opencode mcp add --global`. For Claude Desktop and
+Antigravity IDE, the installer merges into the desktop configuration, preserves
+other servers, and updates exact legacy Coacus entries for the selected servers.
+Codex and OpenCode handle a pre-existing registration with the same name through
+their native `mcp add` command, which may update that entry.
+If both servers are selected and a CLI registration fails after the first one,
+retry only the failed server with `--server web` or `--server scientific`.
+
+The launch commands point to the current Coacus checkout by absolute path. If you
+move the checkout, remove the old entries and register them again. Start a new
+harness session to load the tools. Use the harness's MCP manager to disable or
+remove individual search servers.
+
+[Codex MCP](https://developers.openai.com/codex/mcp),
+[Claude Code MCP](https://code.claude.com/docs/en/mcp),
+[OpenCode MCP](https://opencode.ai/docs/mcp-servers/),
+[Antigravity MCP](https://antigravity.google/docs/mcp/), and
+[Claude Desktop local servers](https://modelcontextprotocol.io/docs/develop/connect-local-servers).
 
 ## Step 2 — install
 

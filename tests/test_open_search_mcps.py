@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import io
 import json
 import os
@@ -45,6 +46,36 @@ class TestMCPProtocolAndValidation(unittest.TestCase):
         errors = mcp_validator.validate(REPO_ROOT)
         self.assertEqual(errors, [])
 
+    def test_network_failures_return_tool_errors_and_keep_stdio_open(self) -> None:
+        for module, tool in ((web_mcp, "search_duckduckgo"), (sci_mcp, "search_arxiv")):
+            for exception, message in (
+                (TimeoutError("read timed out"), "timed out"),
+                (urllib.error.URLError(TimeoutError("connection timed out")), "timed out"),
+                (http.client.RemoteDisconnected("peer closed"), "Network error"),
+            ):
+                with self.subTest(server=module.SERVER_NAME, exception=exception):
+                    requests = [
+                        {
+                            "jsonrpc": "2.0",
+                            "id": 1,
+                            "method": "tools/call",
+                            "params": {"name": tool, "arguments": {"query": '"private query"'}},
+                        },
+                        {"jsonrpc": "2.0", "id": 2, "method": "ping"},
+                    ]
+                    inp = io.StringIO("\n".join(map(json.dumps, requests)))
+                    out = io.StringIO()
+                    with (
+                        patch.object(module, "_check_destination_ips"),
+                        patch.object(module.urllib.request, "build_opener") as build_opener,
+                    ):
+                        build_opener.return_value.open.side_effect = exception
+                        module.serve(inp, out)
+                    failure, ping = map(json.loads, out.getvalue().splitlines())
+                    self.assertTrue(failure["result"]["isError"])
+                    self.assertIn(message, failure["result"]["content"][0]["text"])
+                    self.assertEqual(ping, {"jsonrpc": "2.0", "id": 2, "result": {}})
+
     def test_initialize_tools_list_and_stdio_serve_web(self) -> None:
         init_resp = web_mcp.handle_message(
             {
@@ -74,10 +105,7 @@ class TestMCPProtocolAndValidation(unittest.TestCase):
         self.assertEqual(
             tool_names,
             {
-                "search_searxng",
-                "search_brave",
                 "search_duckduckgo",
-                "search_marginalia",
                 "fetch_wikipedia",
             },
         )
@@ -117,96 +145,13 @@ class TestMCPProtocolAndValidation(unittest.TestCase):
             {
                 "search_arxiv",
                 "search_openalex",
-                "search_semantic_scholar",
-                "search_pubmed_epmc",
                 "search_crossref",
-                "search_doaj_scielo",
+                "search_scielo",
             },
         )
 
 
 class TestWebSearchMCP(unittest.TestCase):
-    def test_searxng_missing_env_error(self) -> None:
-        with patch.dict(os.environ, {}, clear=True):
-            payload, is_error = _call_rpc(web_mcp, "search_searxng", {"query": "python stdlib"})
-        self.assertTrue(is_error)
-        self.assertIn("SEARXNG_URL", payload["error"])
-
-    def test_searxng_rejects_non_http_scheme(self) -> None:
-        with patch.dict(os.environ, {"SEARXNG_URL": "file:///etc/passwd"}, clear=True):
-            payload, is_error = _call_rpc(web_mcp, "search_searxng", {"query": "test"})
-        self.assertTrue(is_error)
-        self.assertIn("http or https", payload["error"])
-
-    def test_searxng_parsing_and_truncation(self) -> None:
-        long_snippet = "A" * 400
-        mock_body = json.dumps(
-            {
-                "results": [
-                    {
-                        "title": f"Result {i}",
-                        "url": f"https://example.org/{i}",
-                        "content": long_snippet,
-                        "engine": "duckduckgo",
-                    }
-                    for i in range(15)
-                ]
-            }
-        )
-        with (
-            patch.dict(os.environ, {"SEARXNG_URL": "https://searx.example.org"}, clear=True),
-            patch.object(web_mcp, "_http_fetch", return_value=(200, mock_body)) as mock_fetch,
-        ):
-            payload, is_error = _call_rpc(
-                web_mcp,
-                "search_searxng",
-                {"query": "coacus", "engines": "google,bing", "limit": 25},
-            )
-        self.assertFalse(is_error)
-        self.assertTrue(payload["untrusted_content"])
-        self.assertEqual(payload["count"], web_mcp.MAX_RESULTS)
-        self.assertEqual(len(payload["results"]), 10)
-        self.assertLessEqual(len(payload["results"][0]["snippet"]), web_mcp.MAX_SNIPPET_CHARS)
-        self.assertTrue(payload["results"][0]["snippet"].endswith("..."))
-        self.assertEqual(payload["results"][0]["source"], "duckduckgo")
-        called_url = mock_fetch.call_args[0][0]
-        self.assertIn("format=json", called_url)
-        self.assertIn("engines=google%2Cbing", called_url)
-
-    def test_brave_missing_env_error(self) -> None:
-        with patch.dict(os.environ, {}, clear=True):
-            payload, is_error = _call_rpc(web_mcp, "search_brave", {"query": "python"})
-        self.assertTrue(is_error)
-        self.assertIn("BRAVE_API_KEY", payload["error"])
-
-    def test_brave_parsing_and_headers(self) -> None:
-        mock_body = json.dumps(
-            {
-                "web": {
-                    "results": [
-                        {
-                            "title": "Python Docs",
-                            "url": "https://docs.python.org/3/",
-                            "description": "Official Python documentation.",
-                        }
-                    ]
-                }
-            }
-        )
-        with (
-            patch.dict(os.environ, {"BRAVE_API_KEY": "secret-token"}, clear=True),
-            patch.object(web_mcp, "_http_fetch", return_value=(200, mock_body)) as mock_fetch,
-        ):
-            payload, is_error = _call_rpc(
-                web_mcp,
-                "search_brave",
-                {"query": "python docs", "freshness": "pm", "country": "US", "limit": 3},
-            )
-        self.assertFalse(is_error)
-        self.assertEqual(payload["count"], 1)
-        self.assertEqual(payload["results"][0]["source"], "brave")
-        self.assertEqual(mock_fetch.call_args.kwargs["headers"]["X-Subscription-Token"], "secret-token")
-
     def test_duckduckgo_html_parsing_and_redirect_unwrap(self) -> None:
         sample_html = """
         <html><body>
@@ -234,23 +179,36 @@ class TestWebSearchMCP(unittest.TestCase):
         self.assertTrue(is_error)
         self.assertIn("CAPTCHA", payload["error"])
 
-    def test_marginalia_parsing(self) -> None:
-        mock_body = json.dumps(
-            {
-                "results": [
-                    {
-                        "title": "Indie Blog",
-                        "url": "https://indie.example.org/post",
-                        "description": "Small web essay on search.",
-                    }
-                ]
-            }
-        )
-        with patch.object(web_mcp, "_http_fetch", return_value=(200, mock_body)):
-            payload, is_error = _call_rpc(web_mcp, "search_marginalia", {"query": "small web"})
+    def test_duckduckgo_lite_parses_results_and_skips_sponsored_redirects(self) -> None:
+        page = """
+        <table>
+          <tr><td><a class="result-link" href="//duckduckgo.com/y.js?ad_domain=example.com">Ad</a></td></tr>
+          <tr><td class="result-snippet">Ad copy</td></tr>
+          <tr><td><a class="result-link" href="https://example.com">Sponsored</a></td></tr>
+          <tr class="result-sponsored"><td class="result-snippet">Sponsored copy</td></tr>
+          <tr><td><a class="result-link" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fpython.org%2F">Python, g-recaptcha and unusual traffic</a></td></tr>
+          <tr><td class="result-snippet">The <span>Python</span> homepage.</td></tr>
+          <tr class="result-sponsored"><td><a class="result-link" href="https://example.com">Another ad</a></td></tr>
+          <tr><td><a class="result-link" href="https://docs.python.org/">Python documentation</a></td></tr>
+        </table>
+        """
+        with patch.object(web_mcp, "_http_fetch", return_value=(200, page)) as fetch:
+            payload, is_error = _call_rpc(web_mcp, "search_duckduckgo", {
+                "query": "python", "region": "us-en", "time_range": "y", "limit": 1,
+            })
         self.assertFalse(is_error)
+        self.assertEqual(fetch.call_args.args[0], "https://lite.duckduckgo.com/lite/?q=python&kl=us-en&df=y")
         self.assertEqual(payload["count"], 1)
-        self.assertEqual(payload["results"][0]["source"], "marginalia")
+        self.assertEqual(payload["results"][0]["url"], "https://python.org/")
+        self.assertEqual(payload["results"][0]["snippet"], "The Python homepage.")
+
+    def test_duckduckgo_lite_detects_challenge_form_on_success_status(self) -> None:
+        page = '<form id="challenge-form"></form><a class="result-link" href="https://example.org">Example</a>'
+        with patch.object(web_mcp, "_http_fetch", return_value=(200, page)) as fetch:
+            payload, is_error = _call_rpc(web_mcp, "search_duckduckgo", {"query": "example"})
+        fetch.assert_called_once()
+        self.assertTrue(is_error)
+        self.assertIn("CAPTCHA", payload["error"])
 
     def test_wikipedia_opensearch_and_summary(self) -> None:
         opensearch_body = json.dumps(
@@ -356,69 +314,6 @@ class TestScientificSearchMCP(unittest.TestCase):
         self.assertTrue(rec["open_access"])
         self.assertIn("mailto=research%40example.org", mock_fetch.call_args[0][0])
 
-    def test_semantic_scholar_parsing_and_api_key(self) -> None:
-        mock_body = json.dumps(
-            {
-                "data": [
-                    {
-                        "paperId": "s2-abc",
-                        "title": "Graph Retrieval",
-                        "authors": [{"name": "Grace Hopper"}],
-                        "year": 2023,
-                        "venue": "NeurIPS",
-                        "externalIds": {"DOI": "10.5555/s2.1"},
-                        "url": "https://www.semanticscholar.org/paper/s2-abc",
-                        "tldr": {"text": "Short TLDR summary."},
-                        "openAccessPdf": {"url": "https://arxiv.org/pdf/2301.00001.pdf"},
-                    }
-                ]
-            }
-        )
-        with (
-            patch.dict(os.environ, {"S2_API_KEY": "s2-key-123"}, clear=True),
-            patch.object(sci_mcp, "_http_fetch", return_value=(200, mock_body)) as mock_fetch,
-        ):
-            payload, is_error = _call_rpc(
-                sci_mcp,
-                "search_semantic_scholar",
-                {"query": "graph retrieval", "year": "2023", "open_access_only": True},
-            )
-        self.assertFalse(is_error)
-        rec = payload["results"][0]
-        self.assertEqual(rec["abstract_snippet"], "Short TLDR summary.")
-        self.assertTrue(rec["open_access"])
-        self.assertEqual(mock_fetch.call_args.kwargs["headers"]["x-api-key"], "s2-key-123")
-
-    def test_europe_pmc_parsing(self) -> None:
-        mock_body = json.dumps(
-            {
-                "resultList": {
-                    "result": [
-                        {
-                            "pmid": "39000001",
-                            "source": "MED",
-                            "title": "Biomedical Finding",
-                            "authorList": {"author": [{"fullName": "Marie Curie"}]},
-                            "pubYear": "2024",
-                            "journalTitle": "Nature Medicine",
-                            "doi": "10.1038/s41591-024-00001-x",
-                            "abstractText": "<p>Clinical <b>trial</b> results.</p>",
-                            "isOpenAccess": "Y",
-                        }
-                    ]
-                }
-            }
-        )
-        with patch.object(sci_mcp, "_http_fetch", return_value=(200, mock_body)):
-            payload, is_error = _call_rpc(
-                sci_mcp, "search_pubmed_epmc", {"query": "clinical trial", "open_access_only": True}
-            )
-        self.assertFalse(is_error)
-        rec = payload["results"][0]
-        self.assertEqual(rec["id"], "39000001")
-        self.assertEqual(rec["abstract_snippet"], "Clinical trial results.")
-        self.assertTrue(rec["open_access"])
-
     def test_crossref_exact_doi_and_jats_stripping(self) -> None:
         mock_body = json.dumps(
             {
@@ -449,57 +344,20 @@ class TestScientificSearchMCP(unittest.TestCase):
         self.assertTrue(rec["open_access"])
         self.assertIn("mailto:polite@example.org", mock_fetch.call_args.kwargs["headers"]["User-Agent"])
 
-    def test_doaj_and_scielo_parsing(self) -> None:
-        doaj_body = json.dumps(
-            {
-                "results": [
-                    {
-                        "id": "doaj-1",
-                        "bibjson": {
-                            "title": "Open Science Article",
-                            "author": [{"name": "Jane Doe"}],
-                            "year": "2024",
-                            "journal": {"title": "DOAJ Journal"},
-                            "identifier": [{"type": "doi", "id": "10.1234/doaj.1"}],
-                            "link": [{"url": "https://doaj.example.org/1"}],
-                            "abstract": "Open access abstract.",
-                        },
-                    }
-                ]
-            }
-        )
-        scielo_body = json.dumps(
-            {
-                "response": {
-                    "docs": [
-                        {
-                            "id": "S0100-0001",
-                            "ti": ["Public Health in Latin America"],
-                            "au": ["Carlos Chagas"],
-                            "da": "2022",
-                            "ta": ["Revista de Saude Publica"],
-                            "doi": "10.1590/S0100-0001",
-                            "ur": ["https://scielo.org/article/S0100-0001"],
-                            "ab": ["Epidemiological study overview."],
-                        }
-                    ]
-                }
-            }
-        )
-        with patch.object(sci_mcp, "_http_fetch", return_value=(200, doaj_body)):
-            doaj_payload, doaj_err = _call_rpc(
-                sci_mcp, "search_doaj_scielo", {"query": "open science", "source": "doaj"}
-            )
-        self.assertFalse(doaj_err)
-        self.assertEqual(doaj_payload["results"][0]["doi"], "10.1234/doaj.1")
-
-        with patch.object(sci_mcp, "_http_fetch", return_value=(200, scielo_body)):
-            scielo_payload, scielo_err = _call_rpc(
-                sci_mcp, "search_doaj_scielo", {"query": "public health", "source": "scielo"}
-            )
-        self.assertFalse(scielo_err)
-        self.assertEqual(scielo_payload["results"][0]["id"], "S0100-0001")
-        self.assertEqual(scielo_payload["results"][0]["year"], 2022)
+    def test_scielo_queries_crossref_for_the_brazilian_collection(self) -> None:
+        body = json.dumps({"message": {"items": [
+            {"DOI": "10.1590/example", "title": ["SciELO article"]},
+        ]}})
+        with patch.object(sci_mcp, "_http_fetch", return_value=(200, body)) as fetch:
+            payload, is_error = _call_rpc(sci_mcp, "search_scielo", {"query": "diabetes", "limit": 1})
+        fetch.assert_called_once()
+        url = fetch.call_args.args[0]
+        self.assertTrue(url.startswith("https://api.crossref.org/works?"))
+        self.assertIn("filter=prefix%3A10.1590%2Ctype%3Ajournal-article", url)
+        self.assertFalse(is_error)
+        self.assertEqual(payload["source"], "scielo")
+        self.assertEqual(payload["metadata_provider"], "crossref")
+        self.assertEqual(payload["results"][0]["doi"], "10.1590/example")
 
 
 class TestOpenSearchSecurityHardening(unittest.TestCase):
@@ -551,10 +409,11 @@ class TestOpenSearchSecurityHardening(unittest.TestCase):
         fake_public = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
         handler = web_mcp._SafeRedirectHandler(allow_private=False, max_redirects=3)
         req = urllib.request.Request(
-            "https://api.search.brave.com/res/v1/web/search?q=test",
+            "https://search.example.org/res/v1/web/search?q=test",
             headers={
                 "X-Subscription-Token": "brave-secret",
                 "x-api-key": "s2-secret",
+                "API-Key": "marginalia-secret",
                 "Authorization": "Bearer secret",
                 "Cookie": "sid=123",
                 "Accept": "application/json",
@@ -569,7 +428,7 @@ class TestOpenSearchSecurityHardening(unittest.TestCase):
             lowered_headers = {k.lower() for k in new_req.headers} | {
                 k.lower() for k in new_req.unredirected_hdrs
             }
-            for sensitive in ("x-subscription-token", "x-api-key", "authorization", "cookie"):
+            for sensitive in ("x-subscription-token", "x-api-key", "api-key", "authorization", "cookie"):
                 self.assertNotIn(sensitive, lowered_headers)
             self.assertIn("accept", lowered_headers)
 
@@ -578,9 +437,9 @@ class TestOpenSearchSecurityHardening(unittest.TestCase):
                 handler.redirect_request(req, None, 302, "Found", {}, "file:///etc/passwd")
 
             # Exceeding max_redirects (3) raises ValueError
-            handler.redirect_request(req, None, 302, "Found", {}, "https://api.search.brave.com/a")
+            handler.redirect_request(req, None, 302, "Found", {}, "https://search.example.org/a")
             with self.assertRaisesRegex(ValueError, "too many HTTP redirects"):
-                handler.redirect_request(req, None, 302, "Found", {}, "https://api.search.brave.com/b")
+                handler.redirect_request(req, None, 302, "Found", {}, "https://search.example.org/b")
 
     def test_dangerous_result_urls_and_bidi_control_chars_stripped(self) -> None:
         web_res = web_mcp._normalize_result(

@@ -69,6 +69,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.desktop_paths import desktop_layout  # noqa: E402
+from scripts.coacus_mcp_install import SEARCH_MCPS  # noqa: E402
 from engine.hook_commands import (  # noqa: E402
     OPTIONAL,
     hook_arguments,
@@ -1299,6 +1300,8 @@ def _mcp_servers(root: Path, base_executable: str | None = None) -> dict[str, di
     for manifest in sorted(mcp_root.glob("*/dist/mcp.json")):
         data = _load_existing_json(manifest)
         name = str(data.get("name") or manifest.parent.parent.name)
+        if name in SEARCH_MCPS.values():
+            continue
         if str(data.get("transport") or "").lower() == "stdio":
             entry: dict = {"transport": "stdio", "enabled": True}
             if name == "coacus-catalog":
@@ -2911,7 +2914,11 @@ def self_protection_step(
 
 def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     """Parse arguments and run install, uninstall, verify or list."""
-    parser = argparse.ArgumentParser(prog="coacus-install", description=__doc__)
+    parser = argparse.ArgumentParser(
+        prog="coacus-install",
+        description=__doc__,
+        epilog="For optional search MCPs, run python3 scripts/coacus_mcp_install.py <harness>.",
+    )
     parser.add_argument(
         "harness",
         nargs="?",

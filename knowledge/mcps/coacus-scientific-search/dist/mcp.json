@@ -12,7 +12,6 @@
   ],
   "env": {
     "OPENALEX_MAILTO": "{env:OPENALEX_MAILTO}",
-    "S2_API_KEY": "{env:S2_API_KEY}",
     "CROSSREF_MAILTO": "{env:CROSSREF_MAILTO}"
   }
 }

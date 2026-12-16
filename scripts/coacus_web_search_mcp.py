@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import argparse
 import html
+import http.client
 import ipaddress
 import json
-import os
 import re
 import socket
 import sys
@@ -39,61 +39,21 @@ PROTOCOL_FALLBACK = "2025-11-25"
 
 _WIKI_LANG_RE = re.compile(r"^[a-z]{2,3}(?:-[a-z0-9]{2,8})?$")
 _SENSITIVE_HEADERS = frozenset(
-    {"x-subscription-token", "x-api-key", "authorization", "cookie"}
+    {"x-subscription-token", "x-api-key", "api-key", "authorization", "cookie"}
 )
 _CAPTCHA_MARKERS = (
     "anomaly-modal",
     "challenge-form",
-    "bots use duckduckgo",
-    "unusual traffic",
-    "please complete the following challenge",
     "g-recaptcha",
     "cf-turnstile",
 )
+_CAPTCHA_TEXT = ("bots use duckduckgo", "unusual traffic", "please complete the following challenge")
 
 TOOLS: list[dict[str, Any]] = [
     {
-        "name": "search_searxng",
-        "description": (
-            "Search a configured SearXNG metasearch instance (requires SEARXNG_URL) "
-            "and return compact, token-bounded results."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "query": {"type": "string", "minLength": 1, "maxLength": 512},
-                "engines": {"type": "string", "maxLength": 256},
-                "categories": {"type": "string", "maxLength": 128},
-                "time_range": {"type": "string", "enum": ["", "day", "week", "month", "year"]},
-                "language": {"type": "string", "maxLength": 32},
-                "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
-            },
-            "required": ["query"],
-        },
-    },
-    {
-        "name": "search_brave",
-        "description": (
-            "Search the Brave Search Web API (requires BRAVE_API_KEY) "
-            "and return compact, token-bounded results."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "query": {"type": "string", "minLength": 1, "maxLength": 512},
-                "freshness": {"type": "string", "maxLength": 64},
-                "country": {"type": "string", "maxLength": 16},
-                "search_lang": {"type": "string", "maxLength": 16},
-                "goggles_id": {"type": "string", "maxLength": 256},
-                "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
-            },
-            "required": ["query"],
-        },
-    },
-    {
         "name": "search_duckduckgo",
         "description": (
-            "Search DuckDuckGo HTML endpoint with stdlib HTML parsing and graceful "
+            "Search DuckDuckGo Lite with stdlib HTML parsing and graceful "
             "rate-limit or CAPTCHA detection."
         ),
         "inputSchema": {
@@ -102,22 +62,6 @@ TOOLS: list[dict[str, Any]] = [
                 "query": {"type": "string", "minLength": 1, "maxLength": 512},
                 "region": {"type": "string", "maxLength": 32},
                 "time_range": {"type": "string", "enum": ["", "d", "w", "m", "y"]},
-                "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
-            },
-            "required": ["query"],
-        },
-    },
-    {
-        "name": "search_marginalia",
-        "description": (
-            "Search the Marginalia Search public API for independent, non-commercial "
-            "web content."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "query": {"type": "string", "minLength": 1, "maxLength": 512},
-                "index": {"type": "string", "maxLength": 32},
                 "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
             },
             "required": ["query"],
@@ -322,7 +266,13 @@ def _http_fetch(
             return exc.code, body
         raise RuntimeError(f"HTTP {exc.code} fetching {err_url}: {exc.reason}") from exc
     except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            raise RuntimeError(f"Request timed out fetching {err_url}") from exc
         raise RuntimeError(f"Network error fetching {err_url}: {exc.reason}") from exc
+    except TimeoutError as exc:
+        raise RuntimeError(f"Request timed out fetching {err_url}") from exc
+    except (OSError, http.client.HTTPException) as exc:
+        raise RuntimeError(f"Network error fetching {err_url}: {type(exc).__name__}") from exc
 
 
 def _format_response(engine: str, query: str, results: list[dict[str, str]]) -> dict[str, Any]:
@@ -348,154 +298,69 @@ def _normalize_result(title: Any, url: Any, snippet: Any, source: str) -> dict[s
     }
 
 
-def search_searxng(
-    query: str,
-    engines: str = "",
-    categories: str = "general",
-    time_range: str = "",
-    language: str = "",
-    limit: int = DEFAULT_LIMIT,
-) -> dict[str, Any]:
-    """Query a SearXNG instance JSON API configured via SEARXNG_URL."""
-    q = _require_query(query)
-    bounded = _clamp_limit(limit)
-    base_url = os.environ.get("SEARXNG_URL", "").strip()
-    if not base_url:
-        raise ValueError(
-            "SEARXNG_URL environment variable is not set. Set SEARXNG_URL to your "
-            "SearXNG instance base URL (for example, https://searx.example.org)."
-        )
-    safe_base = _validate_http_url(base_url, allow_private=True).rstrip("/")
-    params: dict[str, str] = {"q": q, "format": "json"}
-    if engines:
-        params["engines"] = str(engines).strip()
-    if categories:
-        params["categories"] = str(categories).strip()
-    if time_range:
-        params["time_range"] = str(time_range).strip()
-    if language:
-        params["language"] = str(language).strip()
-
-    url = f"{safe_base}/search?{urllib.parse.urlencode(params)}"
-    _, body = _http_fetch(url, headers={"Accept": "application/json"}, allow_private=True)
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"SearXNG returned invalid JSON: {exc.msg}") from exc
-
-    raw_results = payload.get("results") if isinstance(payload, dict) else []
-    if not isinstance(raw_results, list):
-        raw_results = []
-    results = [
-        _normalize_result(
-            item.get("title", ""),
-            item.get("url", ""),
-            item.get("content") or item.get("snippet") or "",
-            str(item.get("engine") or "searxng"),
-        )
-        for item in raw_results[:bounded]
-        if isinstance(item, dict)
-    ]
-    return _format_response("searxng", q, results)
-
-
-def search_brave(
-    query: str,
-    freshness: str = "",
-    country: str = "",
-    search_lang: str = "",
-    goggles_id: str = "",
-    limit: int = DEFAULT_LIMIT,
-) -> dict[str, Any]:
-    """Query the Brave Search Web API using BRAVE_API_KEY."""
-    q = _require_query(query)
-    bounded = _clamp_limit(limit)
-    api_key = os.environ.get("BRAVE_API_KEY", "").strip()
-    if not api_key:
-        raise ValueError(
-            "BRAVE_API_KEY environment variable is not set. Set BRAVE_API_KEY to "
-            "your Brave Search API subscription token."
-        )
-    params: dict[str, Any] = {"q": q, "count": bounded}
-    if freshness:
-        params["freshness"] = str(freshness).strip()
-    if country:
-        params["country"] = str(country).strip()
-    if search_lang:
-        params["search_lang"] = str(search_lang).strip()
-    if goggles_id:
-        params["goggles_id"] = str(goggles_id).strip()
-
-    url = f"https://api.search.brave.com/res/v1/web/search?{urllib.parse.urlencode(params)}"
-    _, body = _http_fetch(
-        url,
-        headers={
-            "Accept": "application/json",
-            "X-Subscription-Token": api_key,
-        },
-    )
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"Brave Search returned invalid JSON: {exc.msg}") from exc
-
-    web_block = payload.get("web") if isinstance(payload, dict) else {}
-    raw_results = web_block.get("results") if isinstance(web_block, dict) else []
-    if not isinstance(raw_results, list):
-        raw_results = []
-    results = [
-        _normalize_result(
-            item.get("title", ""),
-            item.get("url", ""),
-            item.get("description") or "",
-            "brave",
-        )
-        for item in raw_results[:bounded]
-        if isinstance(item, dict)
-    ]
-    return _format_response("brave", q, results)
-
-
 class _DuckDuckGoHTMLParser(HTMLParser):
     """Parse result titles, links, and snippets from DuckDuckGo HTML output."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.results: list[dict[str, str]] = []
+        self.has_challenge = False
         self._current: dict[str, str] | None = None
-        self._capture: str | None = None
+        self._capture: tuple[str, str] | None = None
+        self._capture_depth = 0
+        self._sponsored_row = False
         self._buf: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr_map = dict(attrs)
         classes = (attr_map.get("class") or "").split()
-        if tag == "a" and "result__a" in classes:
+        if not self.has_challenge:
+            marker_names = [name.lower().partition("__")[0] for name in classes]
+            marker_names.append((attr_map.get("id") or "").lower())
+            self.has_challenge = any(name in _CAPTCHA_MARKERS for name in marker_names)
+        if tag == "tr":
+            self._sponsored_row = "result-sponsored" in classes
+        is_title = tag == "a" and any(name in classes for name in ("result-link", "result__a"))
+        is_snippet = tag in ("a", "div", "span", "td") and any(
+            name in classes for name in ("result-snippet", "result__snippet")
+        )
+        if self._sponsored_row:
+            if is_title and self._current:
+                self.results.append(self._current)
+            if is_title or is_snippet:
+                self._current = None
+                self._capture = None
+            return
+        if is_title:
             if self._current:
                 self.results.append(self._current)
             href = _unwrap_ddg_url(attr_map.get("href") or "")
-            self._current = {"title": "", "url": href, "snippet": ""}
-            self._capture = "title"
+            self._current = {"title": "", "url": href, "snippet": ""} if href else None
+            self._capture = ("title", tag) if href else None
+            self._capture_depth = 0
             self._buf = []
-        elif tag in ("a", "div", "span") and "result__snippet" in classes:
+        elif is_snippet:
             if self._current is not None:
-                self._capture = "snippet"
+                self._capture = ("snippet", tag)
+                self._capture_depth = 0
                 self._buf = []
+        elif self._capture and tag == self._capture[1]:
+            self._capture_depth += 1
 
     def handle_data(self, data: str) -> None:
         if self._capture is not None:
             self._buf.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if self._capture == "title" and tag == "a":
-            if self._current is not None:
-                self._current["title"] = "".join(self._buf).strip()
-            self._capture = None
-            self._buf = []
-        elif self._capture == "snippet" and tag in ("a", "div", "span"):
-            if self._current is not None:
-                self._current["snippet"] = "".join(self._buf).strip()
-            self._capture = None
-            self._buf = []
+        if not self._capture or tag != self._capture[1]:
+            return
+        if self._capture_depth:
+            self._capture_depth -= 1
+            return
+        if self._current is not None:
+            self._current[self._capture[0]] = "".join(self._buf).strip()
+        self._capture = None
+        self._buf = []
 
     def finalize(self) -> list[dict[str, str]]:
         if self._current:
@@ -511,11 +376,14 @@ def _unwrap_ddg_url(href: str) -> str:
         raw = "https:" + raw
     parsed = urllib.parse.urlparse(raw)
     host = (parsed.hostname or "").lower()
-    if (host == "duckduckgo.com" or host.endswith(".duckduckgo.com")) and parsed.path.startswith("/l/"):
-        qs = urllib.parse.parse_qs(parsed.query)
-        target = qs.get("uddg", [""])[0]
-        if target:
-            return _sanitize_result_url(target)
+    if host == "duckduckgo.com" or host.endswith(".duckduckgo.com"):
+        if parsed.path == "/y.js":
+            return ""
+        if parsed.path.startswith("/l/"):
+            qs = urllib.parse.parse_qs(parsed.query)
+            target = qs.get("uddg", [""])[0]
+            if target:
+                return _sanitize_result_url(target)
     return _sanitize_result_url(raw)
 
 
@@ -525,7 +393,7 @@ def search_duckduckgo(
     time_range: str = "",
     limit: int = DEFAULT_LIMIT,
 ) -> dict[str, Any]:
-    """Query DuckDuckGo HTML endpoint with graceful rate-limit/CAPTCHA detection."""
+    """Query DuckDuckGo Lite with graceful rate-limit/CAPTCHA detection."""
     q = _require_query(query)
     bounded = _clamp_limit(limit)
     params: dict[str, str] = {"q": q}
@@ -534,61 +402,28 @@ def search_duckduckgo(
     if time_range:
         params["df"] = str(time_range).strip()
 
-    url = f"https://html.duckduckgo.com/html/?{urllib.parse.urlencode(params)}"
+    url = f"https://lite.duckduckgo.com/lite/?{urllib.parse.urlencode(params)}"
     status, body = _http_fetch(url, headers={"Accept": "text/html"})
     lowered = body.lower()
-    if status in (202, 403, 429) or any(marker in lowered for marker in _CAPTCHA_MARKERS):
-        raise RuntimeError(
-            "DuckDuckGo returned a rate-limit or CAPTCHA challenge. "
-            "Automatic bypass is disabled; retry using another engine such as "
-            "search_searxng, search_brave, search_marginalia, or fetch_wikipedia."
-        )
-
     parser = _DuckDuckGoHTMLParser()
     parser.feed(body)
     parsed = parser.finalize()
+    if (
+        status in (202, 403, 429)
+        or parser.has_challenge
+        or (not parsed and any(marker in lowered for marker in _CAPTCHA_TEXT))
+    ):
+        raise RuntimeError(
+            "DuckDuckGo returned a rate-limit or CAPTCHA challenge. "
+            "Try fetch_wikipedia for encyclopedic topics."
+        )
+
     results = [
         _normalize_result(item["title"], item["url"], item["snippet"], "duckduckgo")
         for item in parsed[:bounded]
         if item.get("title") or item.get("url")
     ]
     return _format_response("duckduckgo", q, results)
-
-
-def search_marginalia(
-    query: str,
-    index: str = "",
-    limit: int = DEFAULT_LIMIT,
-) -> dict[str, Any]:
-    """Query Marginalia Search public API."""
-    q = _require_query(query)
-    bounded = _clamp_limit(limit)
-    encoded_q = urllib.parse.quote(q, safe="")
-    params: dict[str, Any] = {"count": bounded}
-    if index:
-        params["index"] = str(index).strip()
-
-    url = f"https://api.marginalia.nu/public/search/{encoded_q}?{urllib.parse.urlencode(params)}"
-    _, body = _http_fetch(url, headers={"Accept": "application/json"})
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"Marginalia returned invalid JSON: {exc.msg}") from exc
-
-    raw_results = payload.get("results") if isinstance(payload, dict) else []
-    if not isinstance(raw_results, list):
-        raw_results = []
-    results = [
-        _normalize_result(
-            item.get("title", ""),
-            item.get("url", ""),
-            item.get("description") or item.get("snippet") or "",
-            "marginalia",
-        )
-        for item in raw_results[:bounded]
-        if isinstance(item, dict)
-    ]
-    return _format_response("marginalia", q, results)
 
 
 def fetch_wikipedia(
@@ -656,35 +491,11 @@ def fetch_wikipedia(
 def _call_tool(name: str, arguments: object) -> dict[str, Any]:
     if not isinstance(arguments, dict):
         raise ValueError("tool arguments must be an object")
-    if name == "search_searxng":
-        return search_searxng(
-            query=arguments.get("query"),
-            engines=str(arguments.get("engines") or ""),
-            categories=str(arguments.get("categories") or "general"),
-            time_range=str(arguments.get("time_range") or ""),
-            language=str(arguments.get("language") or ""),
-            limit=arguments.get("limit", DEFAULT_LIMIT),
-        )
-    if name == "search_brave":
-        return search_brave(
-            query=arguments.get("query"),
-            freshness=str(arguments.get("freshness") or ""),
-            country=str(arguments.get("country") or ""),
-            search_lang=str(arguments.get("search_lang") or ""),
-            goggles_id=str(arguments.get("goggles_id") or ""),
-            limit=arguments.get("limit", DEFAULT_LIMIT),
-        )
     if name == "search_duckduckgo":
         return search_duckduckgo(
             query=arguments.get("query"),
             region=str(arguments.get("region") or ""),
             time_range=str(arguments.get("time_range") or ""),
-            limit=arguments.get("limit", DEFAULT_LIMIT),
-        )
-    if name == "search_marginalia":
-        return search_marginalia(
-            query=arguments.get("query"),
-            index=str(arguments.get("index") or ""),
             limit=arguments.get("limit", DEFAULT_LIMIT),
         )
     if name == "fetch_wikipedia":

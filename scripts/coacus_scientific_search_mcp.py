@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import http.client
 import ipaddress
 import json
 import os
@@ -89,39 +90,6 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
-        "name": "search_semantic_scholar",
-        "description": (
-            "Search Semantic Scholar Graph API papers with optional S2_API_KEY, "
-            "year filter, and open-access filter."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "query": {"type": "string", "minLength": 1, "maxLength": 512},
-                "year": {"type": "string", "maxLength": 32},
-                "open_access_only": {"type": "boolean"},
-                "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
-            },
-            "required": ["query"],
-        },
-    },
-    {
-        "name": "search_pubmed_epmc",
-        "description": (
-            "Search Europe PMC / PubMed biomedical literature with optional "
-            "open-access filtering."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "query": {"type": "string", "minLength": 1, "maxLength": 512},
-                "open_access_only": {"type": "boolean"},
-                "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
-            },
-            "required": ["query"],
-        },
-    },
-    {
         "name": "search_crossref",
         "description": (
             "Search Crossref works by keywords or look up an exact DOI with "
@@ -138,16 +106,14 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {
-        "name": "search_doaj_scielo",
+        "name": "search_scielo",
         "description": (
-            "Search open-access journal articles in DOAJ or SciELO (including "
-            "Latin American scholarly literature)."
+            "Search journal articles indexed by Crossref under the SciELO Brazil DOI prefix 10.1590."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "minLength": 1, "maxLength": 512},
-                "source": {"type": "string", "enum": ["doaj", "scielo"]},
                 "limit": {"type": "integer", "minimum": 1, "maximum": MAX_RESULTS},
             },
             "required": ["query"],
@@ -370,7 +336,13 @@ def _http_fetch(
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"HTTP {exc.code} fetching {err_url}: {exc.reason}") from exc
     except urllib.error.URLError as exc:
+        if isinstance(exc.reason, TimeoutError):
+            raise RuntimeError(f"Request timed out fetching {err_url}") from exc
         raise RuntimeError(f"Network error fetching {err_url}: {exc.reason}") from exc
+    except TimeoutError as exc:
+        raise RuntimeError(f"Request timed out fetching {err_url}") from exc
+    except (OSError, http.client.HTTPException) as exc:
+        raise RuntimeError(f"Network error fetching {err_url}: {type(exc).__name__}") from exc
 
 
 def _normalize_record(
@@ -581,160 +553,6 @@ def search_openalex(
     return _format_response("openalex", q, results)
 
 
-def search_semantic_scholar(
-    query: str,
-    year: str = "",
-    open_access_only: bool = False,
-    limit: int = DEFAULT_LIMIT,
-) -> dict[str, Any]:
-    """Query Semantic Scholar Graph API paper search."""
-    q = _require_query(query)
-    bounded = _clamp_limit(limit)
-    params: dict[str, Any] = {
-        "query": q,
-        "limit": bounded,
-        "fields": (
-            "paperId,title,authors,year,venue,externalIds,url,"
-            "tldr,openAccessPdf,citationCount,abstract"
-        ),
-    }
-    if year:
-        params["year"] = str(year).strip()
-    if open_access_only:
-        params["openAccessPdf"] = ""
-
-    headers = {"Accept": "application/json"}
-    api_key = os.environ.get("S2_API_KEY", "").strip()
-    if api_key:
-        headers["x-api-key"] = api_key
-
-    url = f"https://api.semanticscholar.org/graph/v1/paper/search?{urllib.parse.urlencode(params)}"
-    _, body = _http_fetch(url, headers=headers)
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"Semantic Scholar returned invalid JSON: {exc.msg}") from exc
-
-    raw_results = payload.get("data") if isinstance(payload, dict) else []
-    if not isinstance(raw_results, list):
-        raw_results = []
-
-    results: list[dict[str, Any]] = []
-    for item in raw_results[:bounded]:
-        if not isinstance(item, dict):
-            continue
-        raw_authors = item.get("authors") or []
-        authors = [
-            str(a.get("name", ""))
-            for a in raw_authors
-            if isinstance(a, dict) and a.get("name")
-        ]
-        ext_ids = item.get("externalIds") or {}
-        doi = ext_ids.get("DOI", "") if isinstance(ext_ids, dict) else ""
-        tldr = item.get("tldr") or {}
-        snippet = (
-            tldr.get("text", "")
-            if isinstance(tldr, dict) and tldr.get("text")
-            else item.get("abstract", "")
-        )
-        oa_pdf = item.get("openAccessPdf")
-        is_oa = bool(isinstance(oa_pdf, dict) and oa_pdf.get("url"))
-        results.append(
-            _normalize_record(
-                record_id=item.get("paperId", ""),
-                title=item.get("title", ""),
-                authors=authors,
-                year=_parse_year(item.get("year")),
-                venue=item.get("venue", ""),
-                doi=doi,
-                url=item.get("url", ""),
-                abstract=snippet,
-                open_access=is_oa,
-            )
-        )
-    return _format_response("semantic_scholar", q, results)
-
-
-def search_pubmed_epmc(
-    query: str,
-    open_access_only: bool = False,
-    limit: int = DEFAULT_LIMIT,
-) -> dict[str, Any]:
-    """Query Europe PMC / PubMed REST API."""
-    q = _require_query(query)
-    bounded = _clamp_limit(limit)
-    effective_query = f"({q}) AND OPEN_ACCESS:y" if open_access_only else q
-    params = urllib.parse.urlencode(
-        {
-            "query": effective_query,
-            "format": "json",
-            "resultType": "core",
-            "pageSize": bounded,
-        }
-    )
-    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{params}"
-    _, body = _http_fetch(url, headers={"Accept": "application/json"})
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"Europe PMC returned invalid JSON: {exc.msg}") from exc
-
-    result_list = payload.get("resultList") if isinstance(payload, dict) else {}
-    raw_results = result_list.get("result") if isinstance(result_list, dict) else []
-    if not isinstance(raw_results, list):
-        raw_results = []
-
-    results: list[dict[str, Any]] = []
-    for item in raw_results[:bounded]:
-        if not isinstance(item, dict):
-            continue
-        authors: list[str] = []
-        author_list = item.get("authorList")
-        if isinstance(author_list, dict) and isinstance(author_list.get("author"), list):
-            for author in author_list["author"]:
-                if isinstance(author, dict):
-                    name = author.get("fullName") or author.get("collectiveName") or ""
-                    if name:
-                        authors.append(str(name))
-        elif item.get("authorString"):
-            authors = [a.strip() for a in str(item["authorString"]).split(",") if a.strip()]
-
-        pmid = str(item.get("pmid") or "").strip()
-        pmcid = str(item.get("pmcid") or "").strip()
-        rec_id = pmid or pmcid or str(item.get("id") or "").strip()
-        doi = str(item.get("doi") or "").strip()
-        source_code = str(item.get("source") or "MED").strip()
-        if pmid:
-            rec_url = f"https://europepmc.org/article/{source_code}/{pmid}"
-        elif doi:
-            rec_url = f"https://doi.org/{_clean_doi(doi)}"
-        else:
-            rec_url = ""
-
-        venue = ""
-        journal_info = item.get("journalInfo")
-        if isinstance(journal_info, dict) and isinstance(journal_info.get("journal"), dict):
-            venue = str(journal_info["journal"].get("title") or "")
-        if not venue:
-            venue = str(item.get("journalTitle") or "")
-
-        is_oa = str(item.get("isOpenAccess") or "").strip().upper() == "Y"
-        results.append(
-            _normalize_record(
-                record_id=rec_id,
-                title=item.get("title", ""),
-                authors=authors,
-                year=_parse_year(item.get("pubYear")),
-                venue=venue,
-                doi=doi,
-                url=rec_url,
-                abstract=item.get("abstractText", ""),
-                open_access=is_oa,
-            )
-        )
-    return _format_response("europe_pmc", q, results)
-
-
 def _crossref_item_to_record(item: dict[str, Any]) -> dict[str, Any]:
     titles = item.get("title") or []
     title = str(titles[0]) if isinstance(titles, list) and titles else str(titles or "")
@@ -841,117 +659,13 @@ def search_crossref(
     return _format_response("crossref", q, results)
 
 
-def search_doaj_scielo(
-    query: str,
-    source: str = "doaj",
-    limit: int = DEFAULT_LIMIT,
-) -> dict[str, Any]:
-    """Query DOAJ or SciELO open-access scholarly article search APIs."""
+def search_scielo(query: str, limit: int = DEFAULT_LIMIT) -> dict[str, Any]:
+    """Search SciELO Brazil journal articles indexed by Crossref."""
     q = _require_query(query)
-    bounded = _clamp_limit(limit)
-    clean_source = str(source or "doaj").strip().lower()
-    if clean_source not in ("doaj", "scielo"):
-        raise ValueError("source must be 'doaj' or 'scielo'")
-
-    if clean_source == "doaj":
-        encoded_q = urllib.parse.quote(q, safe="")
-        url = f"https://doaj.org/api/search/articles/{encoded_q}?pageSize={bounded}"
-        _, body = _http_fetch(url, headers={"Accept": "application/json"})
-        try:
-            payload = json.loads(body)
-        except json.JSONDecodeError as exc:
-            raise RuntimeError(f"DOAJ returned invalid JSON: {exc.msg}") from exc
-
-        raw_results = payload.get("results") if isinstance(payload, dict) else []
-        if not isinstance(raw_results, list):
-            raw_results = []
-        results: list[dict[str, Any]] = []
-        for item in raw_results[:bounded]:
-            if not isinstance(item, dict):
-                continue
-            bib = item.get("bibjson") if isinstance(item.get("bibjson"), dict) else {}
-            authors = [
-                str(a.get("name", ""))
-                for a in bib.get("author") or []
-                if isinstance(a, dict) and a.get("name")
-            ]
-            doi = ""
-            for ident in bib.get("identifier") or []:
-                if isinstance(ident, dict) and str(ident.get("type", "")).lower() == "doi":
-                    doi = str(ident.get("id", ""))
-                    break
-            rec_url = ""
-            for link in bib.get("link") or []:
-                if isinstance(link, dict) and link.get("url"):
-                    rec_url = str(link["url"])
-                    break
-            journal = bib.get("journal") if isinstance(bib.get("journal"), dict) else {}
-            results.append(
-                _normalize_record(
-                    record_id=item.get("id", ""),
-                    title=bib.get("title", ""),
-                    authors=authors,
-                    year=_parse_year(bib.get("year")),
-                    venue=journal.get("title", ""),
-                    doi=doi,
-                    url=rec_url,
-                    abstract=bib.get("abstract", ""),
-                    open_access=True,
-                )
-            )
-        return _format_response("doaj", q, results)
-
-    params = urllib.parse.urlencode({"q": q, "output": "json", "count": bounded})
-    url = f"https://search.scielo.org/?{params}"
-    _, body = _http_fetch(url, headers={"Accept": "application/json"})
-    try:
-        payload = json.loads(body)
-    except json.JSONDecodeError as exc:
-        raise RuntimeError(f"SciELO returned invalid JSON: {exc.msg}") from exc
-
-    raw_docs: list[Any] = []
-    if isinstance(payload, dict):
-        if isinstance(payload.get("response"), dict) and isinstance(
-            payload["response"].get("docs"), list
-        ):
-            raw_docs = payload["response"]["docs"]
-        elif isinstance(payload.get("objects"), list):
-            raw_docs = payload["objects"]
-        elif isinstance(payload.get("results"), list):
-            raw_docs = payload["results"]
-
-    results = []
-    for doc in raw_docs[:bounded]:
-        if not isinstance(doc, dict):
-            continue
-        raw_title = doc.get("ti") or doc.get("title") or ""
-        title = raw_title[0] if isinstance(raw_title, list) and raw_title else raw_title
-        raw_authors = doc.get("au") or doc.get("authors") or []
-        authors = (
-            [str(a) for a in raw_authors]
-            if isinstance(raw_authors, list)
-            else [str(raw_authors)] if raw_authors else []
-        )
-        raw_abs = doc.get("ab") or doc.get("abstract") or ""
-        abstract = raw_abs[0] if isinstance(raw_abs, list) and raw_abs else raw_abs
-        raw_venue = doc.get("ta") or doc.get("journal") or ""
-        venue = raw_venue[0] if isinstance(raw_venue, list) and raw_venue else raw_venue
-        raw_url = doc.get("ur") or doc.get("url") or ""
-        rec_url = raw_url[0] if isinstance(raw_url, list) and raw_url else raw_url
-        results.append(
-            _normalize_record(
-                record_id=doc.get("id") or doc.get("pid") or "",
-                title=title,
-                authors=authors,
-                year=_parse_year(doc.get("da") or doc.get("year") or doc.get("publication_year")),
-                venue=venue,
-                doi=doc.get("doi", ""),
-                url=rec_url,
-                abstract=abstract,
-                open_access=True,
-            )
-        )
-    return _format_response("scielo", q, results)
+    result = search_crossref(q, filter_expr="prefix:10.1590,type:journal-article", limit=limit)
+    result["source"] = "scielo"
+    result["metadata_provider"] = "crossref"
+    return result
 
 
 def _call_tool(name: str, arguments: object) -> dict[str, Any]:
@@ -971,19 +685,6 @@ def _call_tool(name: str, arguments: object) -> dict[str, Any]:
             sort=str(arguments.get("sort") or ""),
             limit=arguments.get("limit", DEFAULT_LIMIT),
         )
-    if name == "search_semantic_scholar":
-        return search_semantic_scholar(
-            query=arguments.get("query"),
-            year=str(arguments.get("year") or ""),
-            open_access_only=bool(arguments.get("open_access_only", False)),
-            limit=arguments.get("limit", DEFAULT_LIMIT),
-        )
-    if name == "search_pubmed_epmc":
-        return search_pubmed_epmc(
-            query=arguments.get("query"),
-            open_access_only=bool(arguments.get("open_access_only", False)),
-            limit=arguments.get("limit", DEFAULT_LIMIT),
-        )
     if name == "search_crossref":
         return search_crossref(
             query=str(arguments.get("query") or ""),
@@ -991,10 +692,9 @@ def _call_tool(name: str, arguments: object) -> dict[str, Any]:
             doi=str(arguments.get("doi") or ""),
             limit=arguments.get("limit", DEFAULT_LIMIT),
         )
-    if name == "search_doaj_scielo":
-        return search_doaj_scielo(
+    if name == "search_scielo":
+        return search_scielo(
             query=arguments.get("query"),
-            source=str(arguments.get("source") or "doaj"),
             limit=arguments.get("limit", DEFAULT_LIMIT),
         )
     raise ValueError(f"unknown scientific search tool {name!r}")

@@ -1971,6 +1971,38 @@ default answer is No). Like every generated policy it is machine-local and opt-i
 
 Parse arguments and run install, uninstall, verify or list.
 
+### `scripts/coacus_mcp_install.py`
+
+Register the optional local Coacus search MCPs with a harness.
+
+#### `def read_config(path: Path) -> dict`
+
+Read a JSON object, treating only a missing file as empty.
+
+#### `def search_servers(root: Path, selected: tuple[str, ...]) -> dict[str, list[str]]`
+
+Resolve the selected stdio launch commands from the rendered manifests.
+
+#### `def registration_command(harness: str, name: str, launch: list[str]) -> list[str]`
+
+Build a native CLI registration command without a shell.
+
+#### `def pending_servers(path: Path, servers: dict[str, list[str]], *, migrate_legacy: bool=False) -> tuple[dict, dict[str, list[str]]]`
+
+Skip identical registrations and protect conflicting names in JSON configs.
+
+#### `def register_desktop(path: Path, servers: dict[str, list[str]]) -> None`
+
+Merge registrations into a desktop MCP configuration atomically.
+
+#### `def desktop_config_path(home: Path) -> Path`
+
+Prefer an existing desktop config or the detected package's config directory.
+
+#### `def main(argv: list[str] | None=None) -> int`
+
+Register selected search MCPs or preview the registration without writing.
+
 ### `scripts/coacus_route.py`
 
 Select agents for a prompt (routing) — manual and automated modes.
@@ -2028,21 +2060,13 @@ Query arXiv Atom XML API and parse bibliographic metadata.
 
 Query OpenAlex works with field projection and optional polite-pool mailto.
 
-#### `def search_semantic_scholar(query: str, year: str='', open_access_only: bool=False, limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
-
-Query Semantic Scholar Graph API paper search.
-
-#### `def search_pubmed_epmc(query: str, open_access_only: bool=False, limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
-
-Query Europe PMC / PubMed REST API.
-
 #### `def search_crossref(query: str='', filter_expr: str='', doi: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
 
 Query Crossref works API by keywords or exact DOI lookup.
 
-#### `def search_doaj_scielo(query: str, source: str='doaj', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
+#### `def search_scielo(query: str, limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
 
-Query DOAJ or SciELO open-access scholarly article search APIs.
+Search SciELO Brazil journal articles indexed by Crossref.
 
 #### `def handle_message(message: dict[str, Any]) -> dict[str, Any] | None`
 
@@ -2130,21 +2154,9 @@ Uses only the Python 3.10+ standard library (zero external runtime
 dependencies). Enforces http/https URL schemes, 10-second timeouts, bounded
 result counts (<= 10), and snippet truncation (<= 280 chars).
 
-#### `def search_searxng(query: str, engines: str='', categories: str='general', time_range: str='', language: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
-
-Query a SearXNG instance JSON API configured via SEARXNG_URL.
-
-#### `def search_brave(query: str, freshness: str='', country: str='', search_lang: str='', goggles_id: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
-
-Query the Brave Search Web API using BRAVE_API_KEY.
-
 #### `def search_duckduckgo(query: str, region: str='', time_range: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
 
-Query DuckDuckGo HTML endpoint with graceful rate-limit/CAPTCHA detection.
-
-#### `def search_marginalia(query: str, index: str='', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
-
-Query Marginalia Search public API.
+Query DuckDuckGo Lite with graceful rate-limit/CAPTCHA detection.
 
 #### `def fetch_wikipedia(query: str, lang: str='en', limit: int=DEFAULT_LIMIT) -> dict[str, Any]`
 
