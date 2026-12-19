@@ -55,7 +55,7 @@ existence of a hook or ledger alone does not establish enforcement.
 
 The OpenCode gate treats the v2 `subagent` tool as a background dispatch,
 including calls that omit a background flag. It allows fresh child sessions
-on the verified OpenCode release and requires a live event subscription. The
+on verified OpenCode releases and requires a live event subscription. The
 slot stays RUNNING until a terminal event matches the structured child session
 ID. A terminal event received before the tool returns is used only when the
 gate also observed that child being created by the calling parent during the
@@ -75,12 +75,15 @@ follow-ups to existing background sessions because a session ID alone cannot
 distinguish successive executions. Use a supported foreground dispatch where
 available on unverified versions.
 
-The verified host is [OpenCode 2.5.1](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)
-on Linux. An isolated run with a simulated
-model and cap 1 observed two native `subagent` calls. The second child started
-after the first child's terminal event, and both slots were released. The
-offline adapter suite additionally exercises early, duplicate, unrelated and
-missing events, shutdown interruption, and ledger failure.
+The verified Linux releases are
+[OpenCode 2.5.1](https://github.com/anomalyco/opencode/releases/tag/v2.5.1) and
+[OpenCode 2.6.4](https://github.com/anomalyco/opencode/releases/tag/v2.6.4).
+Isolated runs with a simulated model exercised the native `subagent` tool.
+On 2.5.1 with a cap of one, the second child waited for the first child to
+finish. On 2.6.4 with a cap of seven, the eighth child waited for a slot.
+Both runs released all slots while the server was still running. The offline
+adapter suite also exercises early, duplicate, unrelated and missing events,
+shutdown interruption, and ledger failure.
 
 The Antigravity hook correlates subagent dispatch and worker lifetime across
 `PreToolUse`, `PostToolUse`, and `Stop` using `toolCall.id` and the spawned

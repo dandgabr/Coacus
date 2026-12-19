@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HOST_CHECK = "process.platform === 'linux' && stdout.trim() === VERIFIED_BACKGROUND_HOST"
+HOST_CHECK = "process.platform === 'linux' && VERIFIED_BACKGROUND_HOSTS.has(stdout.trim())"
 
 
 @unittest.skipUnless(shutil.which('node'), 'Node is required')
@@ -356,29 +356,51 @@ process.exit(0);
             from engine.governor.ledger import Ledger
             self.assertEqual(Ledger(Path(tmp), scope='opencode').status()['running'], 0)
 
-    def test_background_is_denied_on_unverified_host(self):
+    def test_background_requires_an_exact_verified_linux_release(self):
         with tempfile.TemporaryDirectory() as tmp:
             from engine.generators.plugins import _opencode_governor_gate
 
-            (Path(tmp) / 'gate.mjs').write_text(_opencode_governor_gate(), encoding='utf-8')
+            source = _opencode_governor_gate().replace(
+                'const exec = promisify(execFile);',
+                "const exec = async (_file, args) => ({stdout: args[0] === '--version'"
+                " ? process.argv[1] : 'fixture-token'});",
+            )
+            (Path(tmp) / 'gate.mjs').write_text(source, encoding='utf-8')
             script = '''
 import assert from 'node:assert/strict';
 import plugin from './gate.mjs';
+const [, , platform, expected] = process.argv;
+Object.defineProperty(process, 'platform', {value: platform});
 let before;
 const dispose = await plugin.setup({
   event: {subscribe: async function* () { await new Promise(() => {}); }},
   tool: {hook: async (name, fn) => { if (name === 'execute.before') before = fn; }}
 });
-await assert.rejects(before({
+const dispatch = before({
   tool: 'subagent', sessionID: 'parent', id: 'call', input: {prompt: 'fixture'}
-}), /unverified OpenCode version/);
-dispose();
+});
+try {
+  if (expected === 'allow') await dispatch;
+  else await assert.rejects(dispatch, /unverified OpenCode version/);
+} finally {
+  dispose();
+}
 '''
-            result = subprocess.run(
-                [shutil.which('node'), '--input-type=module', '-e', script], cwd=tmp,
-                text=True, capture_output=True, timeout=10,
-            )
-            self.assertEqual(result.returncode, 0, result.stderr)
+            cases = [
+                ('opencode v2.5.1\n', 'linux', 'allow'),
+                ('opencode v2.6.4\n', 'linux', 'allow'),
+                ('opencode v2.6.4-dev', 'linux', 'deny'),
+                ('opencode v2.6.5', 'linux', 'deny'),
+                ('opencode v2.6.4', 'darwin', 'deny'),
+            ]
+            for version, platform, expected in cases:
+                with self.subTest(version=version, platform=platform):
+                    result = subprocess.run(
+                        [shutil.which('node'), '--input-type=module', '-e', script,
+                         version, platform, expected],
+                        cwd=tmp, text=True, capture_output=True, timeout=10,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_background_event_order_and_uncertain_completion(self):
         script = r'''
