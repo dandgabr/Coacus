@@ -16,7 +16,7 @@ const MAX_TOTAL = String(process.env.COACUS_MAX_OPENCODE ?? process.env.ORCH_MAX
 const leaseRaw = Number.parseInt(process.env.GOVERNOR_LEASE_SECONDS ?? '', 10);
 const LEASE_SECONDS = Number.isFinite(leaseRaw) && leaseRaw >= 0 ? leaseRaw : 7200;
 const RELEASE_RETRIES = 3;
-const VERIFIED_BACKGROUND_HOST = 'opencode v2.5.1';
+const VERIFIED_BACKGROUND_HOSTS = new Set(['opencode v2.5.1', 'opencode v2.6.4']);
 const SPAWN_TOOLS = new Set(['task', 'subagent']);
 const TERMINAL_EVENTS = new Set([
   'session.execution.succeeded', 'session.execution.failed',
@@ -55,7 +55,7 @@ const exec = promisify(execFile);
 const backgroundHostVerified = async () => {
   try {
     const {stdout} = await exec(process.execPath, ['--version'], {encoding: 'utf8', timeout: 3000});
-    return process.platform === 'linux' && stdout.trim() === VERIFIED_BACKGROUND_HOST;
+    return process.platform === 'linux' && VERIFIED_BACKGROUND_HOSTS.has(stdout.trim());
   } catch {
     return false;
   }

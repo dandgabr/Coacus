@@ -424,7 +424,7 @@ never shares slots with another harness. Inspect every scope with
 `python3 scripts/coacus_governor.py status --all`.
 
 The governor permits fresh background dispatch on the
-[verified OpenCode release](standards/orchestration-governance.md#the-governor)
+[verified OpenCode releases](standards/orchestration-governance.md#the-governor)
 with a live event stream. The child session keeps its slot until a matching
 terminal event arrives. Use supported foreground dispatch when background
 dispatch cannot be governed.
