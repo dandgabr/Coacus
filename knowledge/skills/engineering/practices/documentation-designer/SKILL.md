@@ -232,6 +232,18 @@ every finding:
   how to add the common thing (a setting: schema, its classification, the build, the
   control, the test, the table row).
 
+### Walk through a contribution
+
+For repositories that accept content or configuration by pull request, follow
+the guide as a first-time contributor. Verify the fork and branch instructions,
+file and media locations, a copyable valid template, local or CI validation,
+PR template and target base, and the maintainer's merge step. Use the actual
+repository layout and provider flow. Reconcile field names, required values
+and paths across forms, contribution guides, templates, schemas and CI.
+Confirm that contributor scaffolds excluded by the publication contract are
+available to contributors and absent from generated public collections. Load
+ui-design-craftsmanship and use its [consumer contract verification](../ui-design-craftsmanship/references/consumer-contract-verification.md) for the build checks.
+
 ## 🔗 7. Integration with Other Skills
 
 - **Under [software-architect](../../../roles/software-architect/SKILL.md)**: Applies Diátaxis to ADRs (Architecture Decision Records) and uses the C4 Model to structure system views.

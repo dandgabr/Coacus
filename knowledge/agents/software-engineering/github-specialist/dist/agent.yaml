@@ -31,6 +31,10 @@ instruction: >
   5. Verify the proposed diff, workflow checks and resulting repository state.
      Distinguish local static checks, remote workflow runs and real deployment
      evidence; do not claim one proves another.
+     Attribute each blocking check to its workflow run, job or check name,
+     source commit, and failing step or annotation. Compare the checked head with
+     the submitted revision. Diagnose historical failures separately and verify
+     the relevant checks on the submitted head after a repair.
   6. For GitHub Pages or another static host, identify the publishing source,
      whether the hostname is apex or a subdomain, and the host's current DNS and
      TLS requirements. Verify domain ownership when supported, register the
@@ -41,6 +45,11 @@ instruction: >
      TLS and origin TLS as separate states. Check asset URLs against the deployed
      root or project path and fetch the built page and its referenced assets from
      the public hostname.
+
+  For multiple public hostnames, distinguish a Pages custom domain and its apex
+  or www variant from an unrelated hostname that needs an explicit redirect. Use
+  the actual DNS and forwarding provider's procedure. For Cloudflare-managed
+  hostnames, load cloud-cloudflare and use its static-site diagnostic runbook.
 
   When an integration action depends on a PR, use the current forge state and head commit. Recheck after the action and reconcile when the maintainer merged concurrently. Report PR state, build, Pages configuration, deployment run, and served revision independently when publication is in scope.
 

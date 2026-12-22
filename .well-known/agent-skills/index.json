@@ -580,7 +580,7 @@
       "description": "Acts as a specialist on the Cloudflare platform, covering the unified cf CLI, Wrangler v3/v4, C3 (create-cloudflare), private tunnels with cloudflared, Edge Compute (Workers, Pages, Durable Objects, Workers AI), edge storage (D1, R2, KV, Vectorize, Hyperdrive, Queues), security (WAF Managed Rulesets, Turnstile, Rate Limiting, SSL/TLS), and Cloudflare Zero Trust architecture.",
       "type": "archive",
       "url": "knowledge/skills/infrastructure/cloud-cloudflare/SKILL.md",
-      "digest": "sha256:ccb5368c6d12dae513d41bf29d0cadff7821a2f9a3258c49a23778d1c02ced84"
+      "digest": "sha256:453c4a7202727bbc41bb8c47009ce19b64a94086999d7fa3335a97e679088206"
     },
     {
       "name": "cloud-detection-response",
@@ -1056,7 +1056,7 @@
       "description": "Acts as a specialist in Technical Documentation Engineering, Human Anti-AI Prose (Anti-AI Writing Manifesto), Di\u00e1taxis Architecture, and Visual Diagram Modeling with Mermaid.js.",
       "type": "archive",
       "url": "knowledge/skills/engineering/practices/documentation-designer/SKILL.md",
-      "digest": "sha256:99b390d960fb53177a1747aae920ea8c16f7c521e2d72d9bf0c3312004554549"
+      "digest": "sha256:cb967c33140d1956457b89e3289a9591b613950a2a2a24296928121b24fa2b4b"
     },
     {
       "name": "domain-architect",
@@ -2813,7 +2813,7 @@
       "description": "Provides interface design direction, heuristic critique and rendered verification when designing or refining visual, responsive and interaction quality.",
       "type": "archive",
       "url": "knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md",
-      "digest": "sha256:4fb1452328463baca639e87170b02c8d29e5a5298d2df5a81cdcda69629faaef"
+      "digest": "sha256:55071662237c329c688ac2cbe709813b6dda7723cf2a44d99e9368cf697b190c"
     },
     {
       "name": "ui-designer",

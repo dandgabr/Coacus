@@ -1,6 +1,6 @@
 # Consumer Contract Verification
 
-Use when a component-library update or shared style change may break existing markup. This is a consuming-project verification procedure, not an automatic Coacus runtime validator.
+Use when a component-library update or shared style change may break existing markup, or when changes to published content collections may break their public outputs. This is a consuming-project verification procedure, not an automatic Coacus runtime validator.
 
 ## Establish inputs and scope
 
@@ -29,6 +29,23 @@ Run the fixture's assertions against the pinned baseline before interpreting the
 If both revisions fail because a fixture references a nonexistent component class, the fixture cannot establish a newly introduced regression. Do not fix the fixture by weakening an assertion merely to obtain green output.
 
 Source/API checks establish contract availability. Rendered geometry, visibility, keyboard behavior and focus require [rendered verification](rendered-interface-verification.md). Record the environments and selected cases; passing samples do not establish compatibility for every consumer.
+
+## Published content collections
+
+Use production-mode builds with both empty and populated collections. Define
+expected document IDs and order from the release brief and compare the built
+routes, public indexes, feeds and search entries where applicable. Exercise
+the agreed recent-entry limit on the home page with more entries than the
+limit. Keep contributor templates and samples excluded by the project's
+publication contract. Assert that those files never become public entries
+and that allowed examples still render.
+
+For a rendered article, check the order of the introductory summary, table of
+contents and article sections. Verify the visible contents and anchor targets,
+including exclusion of a summary placed before the index. Check an empty
+collection's normal page and its feed or listing contract. For a requested
+removal, trace the element to its data fields and consumers before changing
+it. Verify the approved result on affected forms, schemas, views and exports.
 
 Sources reviewed 2026-10-28:
 - [Upstream stale-exception check](https://github.com/tabler/tabler/blob/7ec9589ba63da56be273a12d9da9b9dfce59f5ee/.build/check-markup-classes.ts#L97-L103).

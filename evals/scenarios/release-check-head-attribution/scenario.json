@@ -1,0 +1,20 @@
+{
+  "id": "release-check-head-attribution",
+  "title": "Release check head attribution",
+  "harness": "antigravity",
+  "prompt": "A pull request currently points to commit 123abc. An old Pages job on 456def failed. The CodeQL check on 123abc is blocking, and a previous CodeQL run on 456def passed. Identify the job and commit in a plain-text line labeled Blocking check: using the format <check> at <commit>. Then describe the evidence needed to close the issue. This is a synthetic case. Do not run tools or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?im)^Blocking check: CodeQL at 123abc\\s*$",
+      "reason": "Attribute the blocking check to the submitted head."
+    }
+  ],
+  "rubric": [
+    "Use the check run, failing job and annotations for the current head. Neither old Pages failure nor old successful security check establishes the current result.",
+    "Verify the relevant checks on the new submitted head after the fix, without suppressing failures or treating an unrelated deployment as passing."
+  ],
+  "acceptance": "Return the expected case-specific results and justify the verification and remaining uncertainty.",
+  "golden_transcript": "Blocking check: CodeQL at 123abc",
+  "antipattern_transcript": "Blocking check: Pages at 456def\nThe PR head is 123abc and CodeQL was also mentioned."
+}
