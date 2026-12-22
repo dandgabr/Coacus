@@ -81,6 +81,11 @@ Background layers move slower than foreground, creating 2.5D depth purely throug
 ## 🔗 Integration with Other Skills
 
 - Sibling styles: [ui-style-scrollytelling](../ui-style-scrollytelling/SKILL.md).
+
+## Reference in Practice
+
+Calculate movement from the owning scroll region and separate foreground reading from decorative depth. Provide a complete static layout while scrolling effects are paused or unsupported. [MDN: CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations).
+
 ## Appearance and Interaction Verification
 
 Declare which parallax layers belong to scroll owner versus viewport/content, recompute coverage at resize and narrative end, and supply complete static reading flow before optional depth motion; keep historical scroll-jacking separate from recommended behavior.

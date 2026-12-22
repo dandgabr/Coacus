@@ -262,6 +262,10 @@ A small pill badge reflecting gradient light along its translucent perimeter.
 
 ---
 
+## Reference in Practice
+
+Set broad color anchors outside reading zones and sample the brightest and darkest interpolated points behind text. Preserve a composed static gradient when motion is reduced. [Apple: Create custom visual effects with SwiftUI](https://developer.apple.com/videos/play/wwdc2024/10151/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Optical Styles:** [ui-style-glassmorphism](../ui-style-glassmorphism/SKILL.md), [ui-style-gradient-duotone](../ui-style-gradient-duotone/SKILL.md), [ui-style-holographic-foil-iridescent](../ui-style-holographic-foil-iridescent/SKILL.md).

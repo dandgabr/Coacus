@@ -230,6 +230,10 @@ A tab system resembling wooden paper screens sliding along brass guide rails.
 
 ---
 
+## Reference in Practice
+
+Let the behavior of tensioned silk, bamboo and paper inform frames and hinges. Preserve the functional order of panels when decorative linkages collapse. [Ken Liu: Redefining Technology for The Grace of Kings](https://www.space.com/29048-defining-silkpunk-technology-in-novel-grace-of-kings.html).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Speculative Aesthetics:** [ui-style-steampunk](../ui-style-steampunk/SKILL.md), [ui-style-clockpunk](../ui-style-clockpunk/SKILL.md), [ui-style-sandalpunk](../ui-style-sandalpunk/SKILL.md).

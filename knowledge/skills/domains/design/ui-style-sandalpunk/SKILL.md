@@ -215,6 +215,10 @@ A horizontal decorative band repeating the traditional Greek key geometric patte
 
 ---
 
+## Reference in Practice
+
+Extract painted architectural frames and broad mineral fields as a speculative visual reference. Use legible body type inside the frame and let relief ornament recede on small screens. [The Met: Roman Painting](https://www.metmuseum.org/essays/roman-painting).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Antiquity & Clockwork Styles:** [ui-style-clockpunk](../ui-style-clockpunk/SKILL.md), [ui-style-steampunk](../ui-style-steampunk/SKILL.md), [ui-style-silkpunk](../ui-style-silkpunk/SKILL.md).

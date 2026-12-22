@@ -104,6 +104,11 @@ body { background: var(--scrap-bg); color: var(--scrap-ink); }
 ## 🔗 Integration with Other Skills
 
 - Sibling expressive styles: [ui-style-risograph](../ui-style-risograph/SKILL.md), [ui-style-hand-drawn-sketch](../ui-style-hand-drawn-sketch/SKILL.md), [ui-style-constructivism](../ui-style-constructivism/SKILL.md).
+
+## Reference in Practice
+
+Layer visible cut edges and one directional piece to lead into the content. Keep each interactive label on a single paper fragment with space for translation. See [the Berlin museum record of the collage with an arrow](https://search.smb.museum/en/object/obj-967050).
+
 ## Appearance and Interaction Verification
 
 Scope paper tilt to fragments that retain readable line lengths and accessible targets; straighten or reflow dense/long fragments in narrow owners while retaining torn paper, mixed-media hierarchy and static overlaps where legible.

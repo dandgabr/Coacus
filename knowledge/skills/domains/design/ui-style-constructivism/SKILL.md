@@ -273,6 +273,11 @@ Constructivism is an early 20th-century avant-garde movement founded in post-rev
 - Christina Lodder, *Russian Constructivism* (Yale University Press, 1983).
 - Aleksandr Rodchenko & Varvara Stepanova, *The Future Is Our Only Goal* (Prestel, 1991).
 - El Lissitzky, *About Two Squares: A Suprematist Tale in Six Constructions* (1922).
+
+## Reference in Practice
+
+Use repeated structural modules and purposeful directional tension across the layout; let the diagonal emerge from modular alignment, including when panels stack. [MoMA: Rodchenko, Spatial Construction no. 12](https://www.moma.org/collection/works/81043).
+
 ## Appearance and Interaction Verification
 
 Separate wedge/diagonal clipping from reading and focus owners; check rotated long titles in actual panel width and create a cream reading plane where a red wedge crosses ink, preserving hard geometric thrust and thick structural bars.

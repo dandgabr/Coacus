@@ -222,6 +222,10 @@ A horizontal ribbon reflecting dynamic rainbow light flares on cursor movement.
 
 ---
 
+## Reference in Practice
+
+Restrict spectral reflections to a thin foil band or one accent plane; place text on stable ink and keep a static reflective cue when tilt is unavailable. [Exploratorium: Facets of Light](https://www.exploratorium.edu/sites/default/files/pdfs/facets_of_light1980.pdf).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Optical Styles:** [ui-style-glassmorphism](../ui-style-glassmorphism/SKILL.md), [ui-style-aurora-mesh-gradient](../ui-style-aurora-mesh-gradient/SKILL.md), [ui-style-gradient-duotone](../ui-style-gradient-duotone/SKILL.md).

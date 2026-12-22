@@ -223,6 +223,10 @@ A dense header ribbon continuously displaying active base-pair coordinates (`A-T
 
 ---
 
+## Reference in Practice
+
+Use the film's organic prop language as a visual analogy for one membrane or seam around the interface. Give interactive controls a separate readable instrument surface. See [the Toronto film archive entry on organic game props](https://cfe.tiff.net/canadianfilmencyclopedia/content/films/existenz).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Speculative Styles:** [ui-style-cyberpunk](../ui-style-cyberpunk/SKILL.md), [ui-style-nanopunk](../ui-style-nanopunk/SKILL.md), [ui-style-solarpunk](../ui-style-solarpunk/SKILL.md).

@@ -230,6 +230,10 @@ A progress bar rendered with mechanical halftone screening and a physical needle
 
 ---
 
+## Reference in Practice
+
+Combine streamline ribs and stamped instrument plates. Limit machined texture to structural surfaces and put working labels on the calm enamel field. [ASME: Pioneer Zephyr](https://www.asme.org/about-asme/engineering-history/landmarks/58-pioneer-zephyr).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Machine Age Styles:** [ui-style-steampunk](../ui-style-steampunk/SKILL.md), [ui-style-atompunk](../ui-style-atompunk/SKILL.md), [ui-style-art-deco](../ui-style-art-deco/SKILL.md).

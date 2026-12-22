@@ -319,6 +319,11 @@ Cassette Futurism is an analog retrofuturist aesthetic derived from the consumer
 - Ron Cobb, *The Semiotic Standard for All Commercial and Non-Commercial Spaceflight* (20th Century Fox, 1979).
 - Syd Mead, *Oblagon: Concepts of Syd Mead* (Dentsu, 1985).
 - Hewlett-Packard Company, *HP 9845B Desktop Computer Operating and Service Manual* (1979).
+
+## Reference in Practice
+
+Frame each readout like a replaceable instrument beside a physical labeled key. Keep CRT effects on readout glass while labels and control boundaries stay crisp. [BFI: Alien encounter on set](https://www.bfi.org.uk/sight-and-sound/features/alien-encounter-set-ridley-scotts-sci-fi-horror).
+
 ## Appearance and Interaction Verification
 
 Define CRT power-on completion as the full visible readout and immediately show it under reduced motion; wrap physical rocker controls as well as telemetry columns and preserve latched state in semantic text/pressed state.

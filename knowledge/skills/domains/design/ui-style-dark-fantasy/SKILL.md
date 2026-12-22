@@ -196,6 +196,11 @@ Dark Fantasy is an epic, visceral subgenre of fantasy that emphasizes dread, mor
 
 - Albrecht Dürer, *The Apocalypse & Knight, Death and the Devil* (Nuremberg, 1498–1513).
 - H.P. Lovecraft, *Supernatural Horror in Literature* (The Recluse, 1927).
+
+## Reference in Practice
+
+Keep ornament to the margins of a dark folio and limit decorative lettering to initials and titles. Read body copy against a steady field with restrained highlights. [Morgan Library: The Black Hours](https://www.themorgan.org/collection/Black-Hours?page=1).
+
 ## Appearance and Interaction Verification
 
 Check the darkest tarnished gradient stop against the actual iron/stone backdrop and supply solid gilt ink for functional titles when needed; make ember drift decorative, scoped and static/off under reduced motion without brightening the grimdark substrate.

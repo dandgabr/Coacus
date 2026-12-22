@@ -221,6 +221,10 @@ A high-velocity horizontal ticker continuously cycling fragmented typographic sl
 
 ---
 
+## Reference in Practice
+
+Reserve skewed baselines, collisions and extreme tracking for one display layer; keep button labels on a stable baseline and let the poster fold stack in reading order. [Letterform Archive: Emigre](https://letterformarchive.org/news/emigre/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Rebellious Styles:** [ui-style-neo-brutalism](../ui-style-neo-brutalism/SKILL.md), [ui-style-glitch](../ui-style-glitch/SKILL.md), [ui-style-y2k-revival](../ui-style-y2k-revival/SKILL.md).

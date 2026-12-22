@@ -114,3 +114,7 @@ body { background: var(--bg); color: var(--fg);
 - For conformance discipline, see [web-accessibility-wcag](../../../engineering/practices/web-accessibility-wcag/SKILL.md).
 - Sibling styles: [ui-style-cyberpunk](../ui-style-cyberpunk/SKILL.md), [ui-style-retro-computing](../ui-style-retro-computing/SKILL.md), [ui-style-dark-mode-first](../ui-style-dark-mode-first/SKILL.md), [ui-style-glitch](../ui-style-glitch/SKILL.md).
 - For typed output and line-by-line reveal with an accessible-text contract, see [text-effect-recipes.md](../ui-motion-interaction/references/text-effect-recipes.md).
+
+## Reference in Practice
+
+Distinguish prompts, editable fields and status by stable positions and text markers. Pair visual keyboard hints with operable commands and provide a way to read content beyond the visible area. [IBM: Introduction to the 3270 terminal](https://www.ibm.com/docs/en/zos-basic-skills?topic=enhanced-introduction-3270-terminal).

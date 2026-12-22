@@ -251,6 +251,11 @@ Nordic is an arctic-inspired, functionalist design system derived from the offic
 
 - Sven Greb (Arctic Ice Studio), *Nord — An arctic, north-bluish color palette* (https://www.nordtheme.com).
 - Alvar Aalto Foundation, *Functionalism and Materials in Scandinavian Architecture* (Helsinki).
+
+## Reference in Practice
+
+Keep functional proportions, restrained material accents and comfortable spacing. Give long localizations room to wrap and maintain contrast across cool and warm surfaces. See [the design museum exhibition on Danish modern furniture](https://designmuseum.dk/en/exhibition/danish-modern/).
+
 ## Appearance and Interaction Verification
 
 Introduce semantic PolarNight/SnowStorm surface/ink roles for requested modes; verify nordic-label and primary-button hover on their actual backgrounds rather than quoting only nord0 pairs; preserve all four named Nord palette groups.

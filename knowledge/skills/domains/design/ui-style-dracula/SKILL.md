@@ -221,6 +221,11 @@ Dracula is an iconic, universal dark theme created by Zeno Rocha in 2013, design
 
 - Zeno Rocha, *Dracula Theme Official Specification* (https://draculatheme.com/contribute).
 - W3C, *Web Content Accessibility Guidelines (WCAG) 2.2* (Contrast SC 1.4.3 & 1.4.11).
+
+## Reference in Practice
+
+Map palette roles to semantic syntax and states. Keep the text-bearing background stable and pair diagnostics with labels or icons that retain meaning without hue. [Dracula: Official specification](https://spec.draculatheme.com/).
+
 ## Appearance and Interaction Verification
 
 Label the accessible comment token as a documented adaptation alongside the canonical palette; fit or locally scroll code and wrap header/status/action content by actual card width, preserving violet surfaces and distinct syntax accents instead of clipping long text.

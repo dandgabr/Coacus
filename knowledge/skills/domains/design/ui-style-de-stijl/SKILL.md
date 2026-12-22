@@ -5,9 +5,6 @@ description: "Provides the De Stijl / Neoplasticism UI style (1917-1931 lineage,
 
 # UI Style: De Stijl (Neoplasticism)
 
-> *"Art should not be concerned with reproduction of real objects, but with expressing only the absolutes of life. That is to say, it must express only vertical and horizontal lines and the primary colors."*  
-> — Piet Mondrian, *Neoplasticism in Painting* (De Stijl, 1917)
-
 De Stijl (The Style) and **Neoplasticism** (*Nieuwe Beelding*) represent the most unyielding, puritanical reduction in art history. Founded in the Netherlands in 1917 by Piet Mondrian, Theo van Doesburg, and Gerrit Rietveld, De Stijl strips visual reality down to its elemental cosmic grammar: thick continuous orthogonal black lines intersecting at 90-degree right angles, framing flat asymmetrical planes of the three primary colors (red, yellow, blue) and the three non-colors (white, gray, black). In digital design, the layout itself *is* the painting.
 
 ---
@@ -288,6 +285,10 @@ Typography in De Stijl is constructed, unadorned, and integrated directly into r
 3. **Jaffé, Hans L.C. (1956):** *De Stijl 1917–1931: The Dutch Contribution to Modern Art*, J.M. Meulenhoff.
 
 ---
+
+## Reference in Practice
+
+Use unequal orthogonal planes and a sparse primary-color cadence. Keep the black rail continuous through a stacked layout without making rails the only section labels. See [the Museum of Modern Art exhibition catalog](https://assets.moma.org/documents/moma_catalogue_1798_300159061.pdf).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

@@ -5,9 +5,6 @@ description: "Provides the Bauhaus UI style (1919-1933 lineage, revived for the 
 
 # UI Style: Bauhaus
 
-> *"Architects, sculptors, painters—we all must return to the crafts! For there is no such thing as 'professional art'. The artist is an exalted craftsman."*  
-> — Walter Gropius, *Bauhaus Manifesto* (Weimar, April 1919)
-
 Originating at the Staatliches Bauhaus in Germany (1919–1933), Bauhaus synthesizes fine art, craft, and industrial production under the radical principle that **form follows function**. Rejecting ornamental bourgeois excess, Bauhaus constructs visual language from pure geometric primitives—the circle, the square, and the equilateral triangle—anchored by primary pigment colors, dynamic asymmetric balance, heavy structural rules, and functional geometric typography.
 
 ---
@@ -363,6 +360,10 @@ Typography reflects the geometric revolution led by Herbert Bayer and Jan Tschic
 3. **Droste, Magdalena (2002):** *Bauhaus: 1919–1933*, Taschen / Bauhaus-Archiv.
 
 ---
+
+## Reference in Practice
+
+Assign geometric shapes practical roles such as indexing and selection; align type and borders to a repeatable grid with visible relationships when columns stack. [The Met: The Bauhaus](https://www.metmuseum.org/essays/the-bauhaus-1919-1933).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

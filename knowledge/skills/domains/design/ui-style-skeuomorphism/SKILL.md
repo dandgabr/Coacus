@@ -222,6 +222,10 @@ A mechanical lever toggle mounted in a recessed dark bezel.
 
 ---
 
+## Reference in Practice
+
+Define which physical cue explains each action and use a consistent light direction. Pair gloss with a deliberate pressed state and a visible conventional focus indicator. [Apple: Mac OS X and Aqua announcement](https://www.apple.com/newsroom/2000/01/05Apple-Unveils-Mac-OS-X/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Material Styles:** [ui-style-neumorphism](../ui-style-neumorphism/SKILL.md), [ui-style-claymorphism](../ui-style-claymorphism/SKILL.md), [ui-style-glassmorphism](../ui-style-glassmorphism/SKILL.md).

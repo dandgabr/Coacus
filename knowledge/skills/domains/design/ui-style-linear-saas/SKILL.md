@@ -5,9 +5,6 @@ description: "Provides the Linear-style SaaS UI style (2019-present): dark-first
 
 # UI Style: Linear SaaS
 
-> *"Speed is not just a feature; it is an aesthetic and a promise of respect for the operator's attention."*  
-> — Karri Saarinen, Linear Co-Founder & Head of Design
-
 Linear SaaS defines the high-craft product aesthetic of the 2020s: dark-first, low-chroma neutrals, perceptually uniform color spaces (LCH/OKLCH), tight Inter typography, hairline borders, structural radial glows, and hyper-responsive keyboard workflows.
 
 ---
@@ -318,6 +315,10 @@ Linear uses the **Inter** family exclusively, leveraging OpenType variable featu
 3. **Matteson, Steve & Inter Authors (Rasmus Andersson):** *"Inter Font Family Variable Design Specification"*, rsms.me/inter.
 
 ---
+
+## Reference in Practice
+
+Build a compact workspace around stable navigation and aligned lists; use quiet separators and make contextual actions visible on focus as well as hover. [Linear: A design reset](https://linear.app/now/a-design-reset).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

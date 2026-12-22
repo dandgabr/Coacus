@@ -184,6 +184,11 @@ reduce.addEventListener('change', fill);
 
 - Sibling typography styles: [ui-style-expressive-variable-typography](../ui-style-expressive-variable-typography/SKILL.md), [ui-style-scrollytelling](../ui-style-scrollytelling/SKILL.md), [ui-style-web-brutalism](../ui-style-web-brutalism/SKILL.md).
 - For scroll-linked typography (scroll and view timelines, ScrollTrigger, fallbacks), see [ui-scroll-driven-motion](../ui-scroll-driven-motion/SKILL.md).
+
+## Reference in Practice
+
+Choreograph short headline fragments to follow the reading rhythm. Keep the complete heading in one semantic node and reconcile language changes with an immediately readable still. [BFI: Saul Bass title sequences](https://www.bfi.org.uk/lists/celebrating-saul-basss-centenary-10-essential-title-sequences).
+
 ## Appearance and Interaction Verification
 
 Define a wrapping or scrollable static ticker fallback with all content reachable; size display type to its owner at font-load, hover-axis and localization extremes; provide a persistent operable pause control rather than treating hover/focus alone as the full pause contract.

@@ -5,9 +5,6 @@ description: "Provides the broadsheet newspaper and letterpress print UI style: 
 
 # UI Style: Broadsheet Newspaper & Letterpress
 
-> *"A newspaper is a nation talking to itself. The typography of a great daily is the typography of truth: authoritative, unvarnished, disciplined by ink, column rules, and the ticking clock of the midnight press."*  
-> — Historical Principles of Print Journalism & Letterpress Typography (19th Century)
-
 Broadsheet Newspaper & Letterpress translates the authoritative visual architecture of classical daily gazettes (*The New York Times*, *The Times of London*, *Neue Zürcher Zeitung*) and rotary hot-metal typesetting into the digital realm. Characterized by strict multi-column text flows, hairline vertical column rules, multi-tiered headline decks, ornate initial drop caps, and the warmth of unbleached woodpulp newsprint, this style conveys institutional credibility, journalistic integrity, and profound scholarly depth.
 
 ---
@@ -324,6 +321,10 @@ Typography is the absolute core and soul of broadsheet journalism:
 3. **Moxon, Joseph (1683):** *Mechanick Exercises: On the Whole Art of Printing*, London.
 
 ---
+
+## Reference in Practice
+
+Use a masthead and rules to separate editorial tiers. Collapse feature columns into the article reading order and keep captions with their images. [Library of Congress: Chronicling America](https://www.loc.gov/collections/chronicling-america/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

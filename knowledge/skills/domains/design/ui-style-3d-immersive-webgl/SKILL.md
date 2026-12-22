@@ -82,6 +82,11 @@ Browser-native 3D as a first-class medium: a single hero scene, scroll-linked ca
 - For performance budgets, see [latency-engineering](../../../engineering/practices/latency-engineering/SKILL.md).
 - Newer sibling styles: [ui-style-isometric](../ui-style-isometric/SKILL.md).
 - Scroll-scrubbed camera timelines (ScrollTrigger scrub, smooth-scroll interplay, reduced-motion static path): [ui-scroll-driven-motion](../ui-scroll-driven-motion/SKILL.md).
+
+## Reference in Practice
+
+Mount a usable scene description and equivalent controls before creating the canvas; show the same scene poster on context loss and resync the camera after restoration. [MDN: WebGL context loss](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/webglcontextlost_event).
+
 ## Appearance and Interaction Verification
 
 Specify scene-owned teardown for geometry, materials, textures, postprocessing and context listeners; distinguish frame interval targets from measured render cost, and keep poster/HTML usable after context loss.

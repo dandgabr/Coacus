@@ -232,6 +232,10 @@ A rectangular status badge rendered in fixed-width monospace with a 1px border.
 
 ---
 
+## Reference in Practice
+
+Let the exposed structure of thick dividers, abrupt mass and deep insets establish hierarchy. Mark selected items by reversal and a visible edge in monochrome. [Barbican: Our building](https://www.barbican.org.uk/our-story/architecture/our-building).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Brutalist Styles:** [ui-style-web-brutalism](../ui-style-web-brutalism/SKILL.md), [ui-style-neo-brutalism](../ui-style-neo-brutalism/SKILL.md), [ui-style-terminal-tui](../ui-style-terminal-tui/SKILL.md).

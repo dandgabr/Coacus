@@ -218,6 +218,10 @@ A telemetry container overlaid with an interactive SVG hexagonal bond lattice.
 
 ---
 
+## Reference in Practice
+
+Build a consistent visual scale for particle fields and clusters; provide stable legends or annotations with a readable conventional data view. [IBM: A Boy and His Atom](https://www.youtube.com/watch?v=oSCX78-8-q0).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Speculative Styles:** [ui-style-cyberpunk](../ui-style-cyberpunk/SKILL.md), [ui-style-biopunk](../ui-style-biopunk/SKILL.md), [ui-style-atompunk](../ui-style-atompunk/SKILL.md).

@@ -5,9 +5,6 @@ description: "Provides Material Design 3 / Material You (2021-present): Google's
 
 # UI Style: Material Design 3 (Material You)
 
-> *"Material You rethinks the entire relationship between people and their devices. We are creating an experience that is personal for every style, accessible for every need, alive and adaptive for every screen."*  
-> — Matías Duarte, VP of Material Design, Google I/O (May 2021)
-
 Material Design 3 (branded as **Material You**) represents Google's third-generation design language. Radically pivoting from the sterile, rigid white cards of Material 2, Material You introduces personal algorithmic computing: dynamic color extraction from user wallpapers into perceptually uniform **HCT** (Hue-Chroma-Tone) tonal palettes, oversized squircle pill geometry, tonal surface elevation (surface tinting replacing drop shadow stacking), and fluid spring physics.
 
 ---
@@ -350,6 +347,10 @@ M3 specifies a rigorous 15-role typographic system:
 3. **Duarte, Matías & Google Design:** *"Designing Material You"*, Google I/O 2021 Keynote.
 
 ---
+
+## Reference in Practice
+
+Generate role pairs such as surface and on-surface together. Test multiple seed colors and use the same role relationships when dynamic color is unavailable. [Google: Apply dynamic color](https://codelabs.developers.google.com/codelabs/apply-dynamic-color).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

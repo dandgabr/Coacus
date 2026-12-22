@@ -244,6 +244,10 @@ A clean collapse rule resetting overlapping layers into an orderly single-column
 
 ---
 
+## Reference in Practice
+
+Anchor every overlap to a named grid line and reserve the overlap for imagery; bring content back into its normal flow before the overlap can cover controls. [MDN: CSS grid layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Layout Styles:** [ui-style-swiss-web-minimalism](../ui-style-swiss-web-minimalism/SKILL.md), [ui-style-bento-grid](../ui-style-bento-grid/SKILL.md), [ui-style-card-based-ui](../ui-style-card-based-ui/SKILL.md).

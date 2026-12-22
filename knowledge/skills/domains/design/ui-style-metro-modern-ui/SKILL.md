@@ -5,9 +5,6 @@ description: "Provides the Metro / Microsoft Design Language style (2010-2015): 
 
 # UI Style: Metro / Modern UI (Microsoft Design Language)
 
-> *"Content before chrome. Be authentically digital. Clean, light, open, fast — celebrate the typography and let the user's data become the interface."*  
-> — Microsoft Design Principles, Windows Phone 7 & Windows 8 Design Guidelines (2010)
-
 Metro (later branded Microsoft Design Language / Modern UI) represents the boldest, most influential typography-first revolution in consumer user interfaces since the Xerox Star. Rejecting all skeuomorphic bevels, chrome textures, and artificial drops, Metro pioneered flat, authentically digital design rooted in the Swiss / International Typographic Style, Bauhaus reductionism, and airport wayfinding signage.
 
 ---
@@ -331,6 +328,10 @@ Metro's core soul is **Segoe UI** (authored by Steve Matteson):
 3. **Nielsen, Jakob (November 2012):** *"Windows 8 — Disappointing Usability for Both Novice and Power Users"*, Nielsen Norman Group.
 
 ---
+
+## Reference in Practice
+
+Treat display type and flat tile geometry as primary hierarchy. Set committed tile state with a label or glyph alongside color, especially on narrow layouts. [Microsoft: Windows Phone design guidance](https://learn.microsoft.com/en-us/archive/msdn-magazine/2012/january/windows-phone-design-your-windows-phone-apps-to-sell).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

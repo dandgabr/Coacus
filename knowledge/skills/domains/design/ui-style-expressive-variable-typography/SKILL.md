@@ -5,9 +5,6 @@ description: "Provides the expressive variable typography, big-type minimalism a
 
 # UI Style: Expressive Variable Typography & Monumental Anti-Hero
 
-> *"When typography is treated as monumental architecture rather than passive body copy, a single glyph carries more structural weight and emotional resonance than a dozen decorative 3D illustrations."*  
-> — Contemporary Type Foundry & Editorial Direction Manifesto (2020s)
-
 Expressive Variable Typography & Monumental Anti-Hero represents the triumph of pure typographic sculpture. Enabled by the **OpenType 1.8** variable font specification, this style repudiates the generic SaaS template playbook—stock 3D bubble renders, cartoon illustrations, and floating cards. Instead, a single variable font family is operated across continuous multidimensional axes (weight, width, optical size, grade), blown up to colossal viewport-filling proportions (`clamp(3.5rem, 9vw, 8.5rem)`) with ultra-tight leading and zero decorative distraction.
 
 ---
@@ -373,6 +370,10 @@ Typography is the complete identity of the interface:
 3. **Bringhurst, Robert (2004):** *The Elements of Typographic Style*, Hartley & Marks.
 
 ---
+
+## Reference in Practice
+
+Choose axes supported by the loaded face and constrain display width changes so emphasis leaves reading order intact. Check late font loads, fallback widths and translated titles. See [the browser guide to variable font axes](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

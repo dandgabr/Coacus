@@ -5,9 +5,6 @@ description: "Provides the architectural blueprint and CAD schematic UI style: e
 
 # UI Style: Blueprint & CAD Technical Schematic
 
-> *"An engineering drawing is not an artistic interpretation; it is an unambiguous legal and mathematical contract between designer and fabricator."*  
-> — Engineering Drafting & Dimensioning Standards (ISO 128 / ANSI Y14)
-
 Blueprint & CAD Schematic translates the authentic aesthetics of architectural cyanotype contact prints (Sir John Herschel, 1842) and computer-aided design drafting tools (AutoCAD, MicroStation) into user interfaces. Built on millimeter grid canvases, Prussian blue tones, precision dimensioning leader lines, coordinate crosshairs, and engineering title blocks, this style communicates mathematical rigor, physical transparency, and structural authority.
 
 ---
@@ -290,6 +287,10 @@ Blueprint typography honors standardized technical lettering (DIN 1451, ISO 3098
 3. **International Organization for Standardization:** *ISO 128: Technical Product Documentation (TPD) — General Principles of Execution*.
 
 ---
+
+## Reference in Practice
+
+Use dimension lines with endpoints and a distinct drawing legend. Reserve fine cyan strokes for drafting detail and use a heavier, higher-contrast stroke for selected measurements. [National Park Service: Architectural Drawings and Blueprints](https://home.nps.gov/long/learn/historyculture/upload/Architectural-Drawings-Finding-Aid-V3.pdf).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

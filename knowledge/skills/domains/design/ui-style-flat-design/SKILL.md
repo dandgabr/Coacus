@@ -5,9 +5,6 @@ description: "Provides the flat design 1.0 style (2012-2015): minimalist flat-co
 
 # UI Style: Flat Design 1.0 & Flat 2.0
 
-> *"True simplicity is derived from so much more than just the absence of clutter and ornamentation. It's about bringing order to complexity."*  
-> — Sir Jony Ive, iOS 7 Introduction (WWDC 2013)
-
 Flat Design represents the defining aesthetic watershed of digital interface history: the violent eradication of skeuomorphic realism (stitched leather, brushed metal, glassy buttons) in favor of pure 2D digital planes, bright saturated palettes, ghost buttons, and hairline geometry. While Flat 1.0 caused the infamous "signifier crisis" documented by Nielsen Norman Group, its maturation into Flat 2.0 established the foundational baseline of the modern responsive web.
 
 ---
@@ -288,6 +285,10 @@ Flat design popularized clean geometric and humanist sans-serifs:
 3. **Otto, Mark & Thornton, Jacob (August 2013):** *"Bootstrap 3 Release Notes and Grid System"*, blog.getbootstrap.com.
 
 ---
+
+## Reference in Practice
+
+Use visible signifiers on flat surfaces through shape, fill or underline. Check that interactive links and controls remain recognizable before any hover response. [Nielsen Norman Group: Flat Design](https://www.nngroup.com/articles/flat-design/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

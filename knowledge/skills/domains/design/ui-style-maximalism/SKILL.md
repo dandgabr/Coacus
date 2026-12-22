@@ -222,6 +222,10 @@ A circular badge filled with black-and-white checkerboard and bright central tex
 
 ---
 
+## Reference in Practice
+
+Use a repeated motif or color to tie dense sections together; reserve one uninterrupted plane for data or longer copy and keep control labels independent of the pattern. [ICA Boston: Maximalist art and design](https://www.icaboston.org/articles/ica-opens-major-survey-maximalist-art-and-design-june-26/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Rebellious Styles:** [ui-style-neo-brutalism](../ui-style-neo-brutalism/SKILL.md), [ui-style-acid-anti-design](../ui-style-acid-anti-design/SKILL.md), [ui-style-memphis](../ui-style-memphis/SKILL.md).

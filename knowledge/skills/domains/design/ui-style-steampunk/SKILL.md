@@ -246,6 +246,10 @@ An electrical knife-switch toggle replacing standard checkbox controls.
 
 ---
 
+## Reference in Practice
+
+Use mechanical linkage, instrument housings and brass as a coherent system. Give moving gauges labeled values and make their underlying state available when ornament is static. [Oxford History of Science Museum: Steampunk exhibition](https://www.mhs.ox.ac.uk/exhibits/steampunk/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Industrial Styles:** [ui-style-dieselpunk](../ui-style-dieselpunk/SKILL.md), [ui-style-clockpunk](../ui-style-clockpunk/SKILL.md), [ui-style-atompunk](../ui-style-atompunk/SKILL.md).
