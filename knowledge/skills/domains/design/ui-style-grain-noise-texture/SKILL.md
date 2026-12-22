@@ -113,3 +113,7 @@ A fine, random speckle laid over color, gradients and imagery so surfaces read a
 
 - For conformance discipline, see [web-accessibility-wcag](../../../engineering/practices/web-accessibility-wcag/SKILL.md).
 - Sibling styles: [ui-style-risograph](../ui-style-risograph/SKILL.md), [ui-style-collage-scrapbook](../ui-style-collage-scrapbook/SKILL.md), [ui-style-gradient-duotone](../ui-style-gradient-duotone/SKILL.md), [ui-style-aurora-mesh-gradient](../ui-style-aurora-mesh-gradient/SKILL.md), [ui-style-editorial-archive-luxury](../ui-style-editorial-archive-luxury/SKILL.md).
+
+## Reference in Practice
+
+Limit grain amplitude and spatial frequency to the substrate. Test both text at small sizes and solid focus outlines over the strongest patches of noise. See [the browser reference for the turbulence filter](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence).

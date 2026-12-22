@@ -5,9 +5,6 @@ description: "Provides the 1960s psychedelic rock poster UI style: melting liqui
 
 # UI Style: 1960s Psychedelic & Liquid Light
 
-> *"I was interested in creating an image that would make the eye vibrate. The lettering had to be deciphered, slowing down the viewer so the poster became an experience, not just a notice."*  
-> — Victor Moscoso, San Francisco Rock Poster Pioneer (1967)
-
 Born in the mid-1960s San Francisco counterculture revolution (1965–1970) surrounding the Fillmore Auditorium and Avalon Ballroom, 1960s Psychedelic design broke every rule of Swiss rationalism. Spearheaded by the "Big Five" poster artists (Wes Wilson, Victor Moscoso, Rick Griffin, Stanley Mouse, Alton Kelley), the style combines organic "melting" typography that expands to fill every square millimeter of negative space, vibrating optical color collisions rooted in Josef Albers's color theory, kaleidoscopic symmetry, and the fluid swirl of overhead projector liquid light shows.
 
 ---
@@ -287,6 +284,10 @@ Typography in psychedelic design is expressive, swollen, and elastic:
 3. **Albers, Josef (1963):** *Interaction of Color*, Yale University Press (theoretical foundation of simultaneous contrast).
 
 ---
+
+## Reference in Practice
+
+Use distorted display type and one concentrated poster composition. Provide conventional readable body text and keep intense adjacent hues away from small controls. [Cooper Hewitt: Deliberately Disorienting](https://www.cooperhewitt.org/2018/10/23/deliberately-disorienting/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

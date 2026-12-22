@@ -227,6 +227,10 @@ A circular status badge stamped in antique crimson wax with golden sigil embroid
 
 ---
 
+## Reference in Practice
+
+Set contemporary urban lettering against a weathered gothic frame. Use decorative blackletter for display and keep compact actions legible in a practical typeface. [Paradox: Vampire The Masquerade](https://www.paradoxinteractive.com/games/world-of-darkness/products/tabletop-roleplaying/vampire-the-masquerade).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Dark Speculative Styles:** [ui-style-dark-fantasy](../ui-style-dark-fantasy/SKILL.md), [ui-style-dungeon-synth](../ui-style-dungeon-synth/SKILL.md), [ui-style-cyberpunk](../ui-style-cyberpunk/SKILL.md).

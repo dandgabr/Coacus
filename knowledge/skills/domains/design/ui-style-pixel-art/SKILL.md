@@ -258,6 +258,10 @@ Pixel Art is a digital discipline originating in the memory- and hardware-constr
 
 Use the approved variant as the composition reference when rebuilding a lighting variant of the same scene. Identify the stable projection, scale, framing and landmark geometry and the lighting, weather or motion changes that are intentional. Prefer a shared geometry source when possible. Compare both variants at the same viewport, crop and animation phase. Historical palette and typography references support the visual direction; verify reading and control text at their actual sizes and backgrounds.
 
+## Reference in Practice
+
+Scale miniature sprites in integer steps where possible and use crisp sampling; keep paragraphs and long translated labels in a readable font that can reflow. [MDN: Crisp pixel art with image-rendering](https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look).
+
 ## Appearance and Interaction Verification
 
 Keep sprite integer scaling independent of readable text sizing; wrap HUD actions and translated dialogue within actual owner, preserve zoom and font fallback, and stop optional stepped prompt motion without suppressing game state.

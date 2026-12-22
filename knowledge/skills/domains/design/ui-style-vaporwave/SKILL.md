@@ -187,6 +187,11 @@ Vaporwave is an internet-native microgenre and aesthetic movement originating ar
 
 - Grafton Tanner, *Babbling Corpse: Vaporwave and the Commodification of Ghosts* (Zero Books, 2016).
 - Ramona Xavier, *Floral Shoppe* (Beer on the Rug, 2011).
+
+## Reference in Practice
+
+Compose a sparse nostalgic still life in contrasting planes of flat color and antiquity. Keep directory labels and actions distinct from decorative pseudo-system text. [The S.H.F.L.: Floral Shoppe](https://www.theshfl.com/album/Floral-Shoppe).
+
 ## Appearance and Interaction Verification
 
 Explain dark inset screen pods as a deliberate vaporwave dialect rather than implicit daylight palette coverage; retain classic window glyphs while increasing actual operable hit areas and allowing localized title/action text to wrap; stop decorative tape warble with complete static content.

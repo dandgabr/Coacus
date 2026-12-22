@@ -226,6 +226,10 @@ A horizontal status indicator displaying live memory and network ping metrics.
 
 ---
 
+## Reference in Practice
+
+Use a small number of practical neon emitters separated by dark structures. Give readouts solid backing and keep glow outside glyph counters and focus edges. [BFI: Blade Runner](https://www.bfi.org.uk/features/blade-runner).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Speculative Styles:** [ui-style-synthwave](../ui-style-synthwave/SKILL.md), [ui-style-atompunk](../ui-style-atompunk/SKILL.md), [ui-style-biopunk](../ui-style-biopunk/SKILL.md), [ui-style-nanopunk](../ui-style-nanopunk/SKILL.md).

@@ -5,9 +5,6 @@ description: "Provides the mid-century modern UI style (1945-1970s origin, reviv
 
 # UI Style: Mid-Century Modern (MCM)
 
-> *"The details are not the details. They make the design."*  
-> — Charles & Ray Eames (1950s)
-
 Mid-Century Modern (MCM) translates the golden age of postwar residential architecture and organic industrial design (1945–1970) into clean, human digital spaces. Exemplified by the Case Study Houses of Southern California, Scandinavian bentwood furniture (Alvar Aalto, Hans Wegner), and the molded plywood breakthroughs of Charles and Ray Eames, MCM balances geometric discipline with tactile warmth: oiled American walnut, warm cream paper, burnt terracotta, ocean teal, and gentle biomorphic curves.
 
 ---
@@ -304,6 +301,10 @@ Typography pairs geometric modernist display caps with graceful humanist body te
 3. **Shulman, Julius (1998):** *Architecture and its Photography*, Taschen.
 
 ---
+
+## Reference in Practice
+
+Combine a clear modular structure with a few warm color fields; let the contrasting materials define the frame while controls keep a quiet typography system. [Eames Foundation: Eames House history](https://eamesfoundation.org/eames-house/history/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

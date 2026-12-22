@@ -177,6 +177,11 @@ Art Nouveau is the international decorative movement that flourished between 189
 
 - Alphonse Mucha, *Documents Décoratifs* (Paris, 1902).
 - Victor Horta, *The Architecture of Art Nouveau* (Brussels, 1895).
+
+## Reference in Practice
+
+Let one asymmetric botanical curve connect a title to its frame. On narrow layouts crop the ornament at the edge while preserving the complete title and action. See [the museum collection of botanical and decorative work](https://www.vam.ac.uk/collections/art-nouveau).
+
 ## Appearance and Interaction Verification
 
 For unfurling panels keep final botanical frame/content immediately visible in reduced motion; bound iridescent reflection to glass decoration and give reading text a stable parchment or patinated-ink field.

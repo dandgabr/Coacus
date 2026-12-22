@@ -232,6 +232,10 @@ A rounded container housing floating clay button tabs with spring indicator pill
 
 ---
 
+## Reference in Practice
+
+Use paired inset shadows to model a soft edge with one shared light direction. Give pressed controls a stable fill or edge change that survives forced colors. [Hype4: Claymorphism in User Interfaces](https://hype4.academy/articles/design/claymorphism-in-user-interfaces).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling 3D & Material Styles:** [ui-style-neumorphism](../ui-style-neumorphism/SKILL.md), [ui-style-glassmorphism](../ui-style-glassmorphism/SKILL.md), [ui-style-skeuomorphism](../ui-style-skeuomorphism/SKILL.md).

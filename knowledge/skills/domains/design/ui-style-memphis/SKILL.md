@@ -5,9 +5,6 @@ description: "Provides the Memphis Design UI style (1980-1987 origin, recurring 
 
 # UI Style: Memphis Design (Milano Postmodernism)
 
-> *"When I was young, all we ever heard about was functionalism, functionalism, functionalism. It's not enough. Design should also be sensual and exciting."*  
-> — Ettore Sottsass, Founder of the Memphis Group (Milan, 1981)
-
 Born on an evening in Milan on December 11, 1980, the **Memphis Group** shattered the dogmatic severity of Bauhaus and International Style functionalism. Spearheaded by Ettore Sottsass, Michele De Lucchi, and Nathalie du Pasquier, Memphis celebrated vibrant vulgarity: clashing pastel and neon palettes, chaotic squiggles, plastic laminate textures (Abet Laminati's *Bacterio* pattern), terrazzo chip speckles, and irreverent geometric collisions. In user interfaces, Memphis delivers joyful energy, tactile humor, and radical visual freedom.
 
 ---
@@ -265,6 +262,10 @@ Memphis typography is bold, punchy, and expressive:
 3. **Horn, Richard (1985):** *Fifties Style: Then and Now*, Quick Fox (documenting the 1980s retro-modernist intersection).
 
 ---
+
+## Reference in Practice
+
+Compose asymmetric color blocks and diagonals around a stable structural outline; keep squiggles away from controls and maintain hierarchy after stacking. [MoMA: Carlton room divider](https://www.moma.org/collection/works/292736).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

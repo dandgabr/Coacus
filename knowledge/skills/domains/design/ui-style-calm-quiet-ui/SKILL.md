@@ -5,9 +5,6 @@ description: "Provides the calm / quiet UI style (1995-present): low-stimulation
 
 # UI Style: Calm / Quiet UI
 
-> *"A calm technology will move easily from the periphery of our attention, to the center, and back. The result of calm technology is to put us at home, in a familiar place."*  
-> — Mark Weiser & John Seely Brown, Xerox PARC (1995)
-
 Calm / Quiet UI rejects the attention-economy extraction playbook—urgency badges, neon alert banners, infinite scroll hooks, and intrusive notification spam. Rooted in Mark Weiser's foundational **Calm Technology** thesis and Amber Case's sensory principles, Calm UI creates restorative, sensory-friendly interfaces characterized by gentle earth and mineral tones, generous reading proportions, tactile natural typography, and peaceful user autonomy.
 
 ---
@@ -287,6 +284,10 @@ Typography prioritizes continuous reading comfort and cognitive ease:
 3. **Calm Tech Institute (2024):** *"Calm Technology Standards and Certification Framework"*, calmtech.com.
 
 ---
+
+## Reference in Practice
+
+Keep ordinary status on the periphery and promote only actionable changes into the reading path. Give errors a stable message and a discoverable next action. [Weiser and Brown: Designing Calm Technology](https://calmtech.com/papers/designing-calm-technology).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

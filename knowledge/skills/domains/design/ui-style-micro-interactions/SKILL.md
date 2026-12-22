@@ -78,6 +78,11 @@ Small, single-purpose feedback moments around one user action — the style defi
 - For interaction fundamentals, see [ui-ux-principles](../../../engineering/practices/ui-ux-principles/SKILL.md).
 - Newer sibling styles: [ui-style-linear-saas](../ui-style-linear-saas/SKILL.md).
 - For ripple, magnetic and drag mechanics, see [pointer-and-gesture.md](../ui-motion-interaction/references/pointer-and-gesture.md).
+
+## Reference in Practice
+
+Make trigger, feedback and final state observable for click, touch and keyboard. Interrupt an in-flight effect cleanly and keep real status independent of animation timing. [Smart Design: Microinteractions, Details Matter](https://smartdesignworldwide.com/ideas/microinteractions-details-matter/).
+
 ## Appearance and Interaction Verification
 
 Distinguish pending from confirmed success; make repeated submit/cancel/owner-change outcomes deterministic and prevent stale completions from changing the current control; retain immediate feedback and static final states independently of animation.

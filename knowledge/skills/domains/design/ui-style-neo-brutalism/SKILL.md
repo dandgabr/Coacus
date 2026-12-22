@@ -241,6 +241,10 @@ A text input container with solid 3px black borders, white interior fill, and ze
 
 ---
 
+## Reference in Practice
+
+Use one hard shadow direction and heavy strokes for physical feedback. Give the pressed state a small offset inside a stable hit area and preserve a separate focus outline. See [the interface design research guide to this style](https://www.nngroup.com/articles/neobrutalism/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Brutalist Styles:** [ui-style-web-brutalism](../ui-style-web-brutalism/SKILL.md), [ui-style-brutalist-monochrome](../ui-style-brutalist-monochrome/SKILL.md), [ui-style-acid-anti-design](../ui-style-acid-anti-design/SKILL.md).

@@ -122,6 +122,11 @@ body { background: var(--story-bg); color: var(--story-fg); scroll-behavior: smo
 
 - Sibling narrative and motion styles: [ui-style-parallax-scrolling](../ui-style-parallax-scrolling/SKILL.md), [ui-style-3d-immersive-webgl](../ui-style-3d-immersive-webgl/SKILL.md), [ui-style-editorial-archive-luxury](../ui-style-editorial-archive-luxury/SKILL.md).
 - Scroll mechanics, support matrix and fallbacks: [ui-scroll-driven-motion](../ui-scroll-driven-motion/SKILL.md).
+
+## Reference in Practice
+
+Sequence readable chapters with graphics anchored to the related passage. Represent every essential scene in flow and release pinned elements on short or reduced-motion viewports. See [the MIT case study of a multimedia avalanche story](https://docubase.mit.edu/project/snow-fall/).
+
 ## Appearance and Interaction Verification
 
 Choose continuous/reveal, pin/scrub or explicitly requested scene presentation before implementation; keep native behavior by default, scope any requested input handling with keyboard/touch exits, make oversized scenes reachable at actual usable height and verify progress over local stacking contexts.

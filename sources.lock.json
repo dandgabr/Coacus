@@ -18135,9 +18135,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-3d-immersive-webgl/SKILL.md",
-      "source_sha256": "b60141aebde32e8534465c0ed9817c74870903c97569faef866d2e8c228a742f",
+      "source_sha256": "43936f968ed9376fc427579e0e3f58eb5e2d8a4fb03d3a8582462dd96bbfd1ba",
       "target_path": "knowledge/skills/domains/design/ui-style-3d-immersive-webgl/SKILL.md",
-      "target_sha256": "b60141aebde32e8534465c0ed9817c74870903c97569faef866d2e8c228a742f",
+      "target_sha256": "43936f968ed9376fc427579e0e3f58eb5e2d8a4fb03d3a8582462dd96bbfd1ba",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18150,9 +18150,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-acid-anti-design/SKILL.md",
-      "source_sha256": "3edb3893ec5fcca80983ce4050ab23b94d4b88d8a995229c6c62279a8277a7b8",
+      "source_sha256": "793e0a23cce76ee7f88aa747e7a9450e77a75f0f7459e08b3e6a568dad2a5e30",
       "target_path": "knowledge/skills/domains/design/ui-style-acid-anti-design/SKILL.md",
-      "target_sha256": "3edb3893ec5fcca80983ce4050ab23b94d4b88d8a995229c6c62279a8277a7b8",
+      "target_sha256": "793e0a23cce76ee7f88aa747e7a9450e77a75f0f7459e08b3e6a568dad2a5e30",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18165,9 +18165,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-ai-native-generative-ui/SKILL.md",
-      "source_sha256": "f9e778969bc8cd11d43db107ce825e69393ddad66c22bca15816ec8ebb81664a",
+      "source_sha256": "6ce0786c9e2a5bb1e642a0c46d18f535e6566fa04077806af0b198d1c737155d",
       "target_path": "knowledge/skills/domains/design/ui-style-ai-native-generative-ui/SKILL.md",
-      "target_sha256": "f9e778969bc8cd11d43db107ce825e69393ddad66c22bca15816ec8ebb81664a",
+      "target_sha256": "6ce0786c9e2a5bb1e642a0c46d18f535e6566fa04077806af0b198d1c737155d",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18180,9 +18180,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-aurora-mesh-gradient/SKILL.md",
-      "source_sha256": "329ca1bf434538f6dcf8666dc1bb40f99312fbbfe422ba5faab4b01b27d09a43",
+      "source_sha256": "3b5b433c35f6cfba376b2622c48d74639aa06e7a57cb458d9c8ed9ec71fbb318",
       "target_path": "knowledge/skills/domains/design/ui-style-aurora-mesh-gradient/SKILL.md",
-      "target_sha256": "329ca1bf434538f6dcf8666dc1bb40f99312fbbfe422ba5faab4b01b27d09a43",
+      "target_sha256": "3b5b433c35f6cfba376b2622c48d74639aa06e7a57cb458d9c8ed9ec71fbb318",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18195,9 +18195,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-bento-grid/SKILL.md",
-      "source_sha256": "25e4207df49712bed3f03540558b26c5d06fb541e00df819c850749d1305fa84",
+      "source_sha256": "b892b946a8e63ba415e87845942523fa76de59be42e5806bf39d21765c389e30",
       "target_path": "knowledge/skills/domains/design/ui-style-bento-grid/SKILL.md",
-      "target_sha256": "25e4207df49712bed3f03540558b26c5d06fb541e00df819c850749d1305fa84",
+      "target_sha256": "b892b946a8e63ba415e87845942523fa76de59be42e5806bf39d21765c389e30",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18210,9 +18210,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-card-based-ui/SKILL.md",
-      "source_sha256": "7113eba70bcf931d564fd4bf56634adba6be071daaebf9cbf12be0df8be27e31",
+      "source_sha256": "533bd01f52e1ac0972c7060a86e5c8e7b2d4b2777a0cf6619e455cde2d172706",
       "target_path": "knowledge/skills/domains/design/ui-style-card-based-ui/SKILL.md",
-      "target_sha256": "7113eba70bcf931d564fd4bf56634adba6be071daaebf9cbf12be0df8be27e31",
+      "target_sha256": "533bd01f52e1ac0972c7060a86e5c8e7b2d4b2777a0cf6619e455cde2d172706",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18225,9 +18225,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-claymorphism/SKILL.md",
-      "source_sha256": "f329768d9efff27f5c4b49af5f172c5a0a19831297ff5e64387e5da1768edab4",
+      "source_sha256": "478e306b5138d1a530634a5d4f8b09b31252e11be3032e45aa745aa690af51b2",
       "target_path": "knowledge/skills/domains/design/ui-style-claymorphism/SKILL.md",
-      "target_sha256": "f329768d9efff27f5c4b49af5f172c5a0a19831297ff5e64387e5da1768edab4",
+      "target_sha256": "478e306b5138d1a530634a5d4f8b09b31252e11be3032e45aa745aa690af51b2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18240,9 +18240,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-dark-mode-first/SKILL.md",
-      "source_sha256": "5af725f04ed43470af7e647a443e2e28d496fb6395211b55e40182d08de35421",
+      "source_sha256": "8ae67bea18743cd1f9a55248ed3a2c6166d1fe74184cb990742e909ca7be050e",
       "target_path": "knowledge/skills/domains/design/ui-style-dark-mode-first/SKILL.md",
-      "target_sha256": "5af725f04ed43470af7e647a443e2e28d496fb6395211b55e40182d08de35421",
+      "target_sha256": "8ae67bea18743cd1f9a55248ed3a2c6166d1fe74184cb990742e909ca7be050e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18255,9 +18255,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-editorial-archive-luxury/SKILL.md",
-      "source_sha256": "29066b1e25192834932f9f45af8053478ca8ee15fc25c377855b765fdab850c9",
+      "source_sha256": "a4ae9b8ee531de7ba5e5631351d0cefa05fa3d62d4576629031bb957a9ec2d6e",
       "target_path": "knowledge/skills/domains/design/ui-style-editorial-archive-luxury/SKILL.md",
-      "target_sha256": "29066b1e25192834932f9f45af8053478ca8ee15fc25c377855b765fdab850c9",
+      "target_sha256": "a4ae9b8ee531de7ba5e5631351d0cefa05fa3d62d4576629031bb957a9ec2d6e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18270,9 +18270,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-expressive-variable-typography/SKILL.md",
-      "source_sha256": "f65f384beb922dd3c3ac4b507b7233833f75f527aa17f885323e650b7caa42cc",
+      "source_sha256": "7cff8040a5d00639f0eb406113b401cd71dbccb8836389123e3b102c8e3e0d49",
       "target_path": "knowledge/skills/domains/design/ui-style-expressive-variable-typography/SKILL.md",
-      "target_sha256": "f65f384beb922dd3c3ac4b507b7233833f75f527aa17f885323e650b7caa42cc",
+      "target_sha256": "7cff8040a5d00639f0eb406113b401cd71dbccb8836389123e3b102c8e3e0d49",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18285,9 +18285,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-flat-design/SKILL.md",
-      "source_sha256": "0ab097e03a9c58aeddd729c37182fc781f4f557a77811dac92607147bd2054fd",
+      "source_sha256": "5118d81dc0640409964c0a42642ea3ece7914da8f2ee326f954708f33058720e",
       "target_path": "knowledge/skills/domains/design/ui-style-flat-design/SKILL.md",
-      "target_sha256": "0ab097e03a9c58aeddd729c37182fc781f4f557a77811dac92607147bd2054fd",
+      "target_sha256": "5118d81dc0640409964c0a42642ea3ece7914da8f2ee326f954708f33058720e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18300,9 +18300,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-frutiger-aero/SKILL.md",
-      "source_sha256": "332d5ac00f7ff0df47f0cccca850cdd21a52c5bf4b5879a38aeb0afa0bbbef63",
+      "source_sha256": "94f72e949c2f3fa44b3c8fb80ddad09f979db28e83f14dcfbd15b6bb8fb158e8",
       "target_path": "knowledge/skills/domains/design/ui-style-frutiger-aero/SKILL.md",
-      "target_sha256": "332d5ac00f7ff0df47f0cccca850cdd21a52c5bf4b5879a38aeb0afa0bbbef63",
+      "target_sha256": "94f72e949c2f3fa44b3c8fb80ddad09f979db28e83f14dcfbd15b6bb8fb158e8",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18315,9 +18315,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-glassmorphism/SKILL.md",
-      "source_sha256": "2e931bcffdf2a6b3460ae43a0ab94f7a245464c3f4cd6c61213f7c6a4e3b1a3f",
+      "source_sha256": "6948aaed804b684ea48a2785cd27ad46a7accae50d3d08696d3665d939fb63e8",
       "target_path": "knowledge/skills/domains/design/ui-style-glassmorphism/SKILL.md",
-      "target_sha256": "2e931bcffdf2a6b3460ae43a0ab94f7a245464c3f4cd6c61213f7c6a4e3b1a3f",
+      "target_sha256": "6948aaed804b684ea48a2785cd27ad46a7accae50d3d08696d3665d939fb63e8",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18330,9 +18330,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-gradient-duotone/SKILL.md",
-      "source_sha256": "80c93b10a1d911e9979a3ffb9a7fb10220eb27f86d48a8be51b463f31585105e",
+      "source_sha256": "d0ffae49cdb6698255a122061d6da77392d0134258d6f10dc90a4a7324901d8c",
       "target_path": "knowledge/skills/domains/design/ui-style-gradient-duotone/SKILL.md",
-      "target_sha256": "80c93b10a1d911e9979a3ffb9a7fb10220eb27f86d48a8be51b463f31585105e",
+      "target_sha256": "d0ffae49cdb6698255a122061d6da77392d0134258d6f10dc90a4a7324901d8c",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18345,9 +18345,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-kinetic-typography/SKILL.md",
-      "source_sha256": "46c60db8538d951318c53b4affa8653c5d3cda386568ff652baec3a6f45ccf9b",
+      "source_sha256": "b2a13b2a2f794ef99892b718394c242e6c5e996b7c4356b22fcc9f6ccd5e8b2d",
       "target_path": "knowledge/skills/domains/design/ui-style-kinetic-typography/SKILL.md",
-      "target_sha256": "46c60db8538d951318c53b4affa8653c5d3cda386568ff652baec3a6f45ccf9b",
+      "target_sha256": "b2a13b2a2f794ef99892b718394c242e6c5e996b7c4356b22fcc9f6ccd5e8b2d",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18360,9 +18360,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-material-you/SKILL.md",
-      "source_sha256": "311c4fc15be38c8f2dbcaa2223b2308f4f5ef903c00896134dc81d6ced6ecf3f",
+      "source_sha256": "959997763a24f9644fad424d9d64d69e27efffe473d640f67cf579c4a734cc7b",
       "target_path": "knowledge/skills/domains/design/ui-style-material-you/SKILL.md",
-      "target_sha256": "311c4fc15be38c8f2dbcaa2223b2308f4f5ef903c00896134dc81d6ced6ecf3f",
+      "target_sha256": "959997763a24f9644fad424d9d64d69e27efffe473d640f67cf579c4a734cc7b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18375,9 +18375,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-maximalism/SKILL.md",
-      "source_sha256": "09e4d55fa7728f3ba2564408d799c64105aca981670c70ce750d6a7c97e4c7c8",
+      "source_sha256": "c1ef15b7af22637dab15b190068f39918b24a2a963b03fa74068f6d27b293197",
       "target_path": "knowledge/skills/domains/design/ui-style-maximalism/SKILL.md",
-      "target_sha256": "09e4d55fa7728f3ba2564408d799c64105aca981670c70ce750d6a7c97e4c7c8",
+      "target_sha256": "c1ef15b7af22637dab15b190068f39918b24a2a963b03fa74068f6d27b293197",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18390,9 +18390,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-metro-modern-ui/SKILL.md",
-      "source_sha256": "c3191130cf4e60fb9287bb34a07b1b6cb767757d6aa608302c06498e6ba191c4",
+      "source_sha256": "115c7fc4853c3c57de12a7b03a3a708d1c3ed8ce8ccc4c2d85e3eab41299adab",
       "target_path": "knowledge/skills/domains/design/ui-style-metro-modern-ui/SKILL.md",
-      "target_sha256": "c3191130cf4e60fb9287bb34a07b1b6cb767757d6aa608302c06498e6ba191c4",
+      "target_sha256": "115c7fc4853c3c57de12a7b03a3a708d1c3ed8ce8ccc4c2d85e3eab41299adab",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18405,9 +18405,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-micro-interactions/SKILL.md",
-      "source_sha256": "86f7a0f797b1e47efdbd1773bca5aba503126cbc32c99a8253f14648a8d364f5",
+      "source_sha256": "b122fa6310679a59aeaec0302e1ffbe5a320df155f65355ce581d89e2bb2e203",
       "target_path": "knowledge/skills/domains/design/ui-style-micro-interactions/SKILL.md",
-      "target_sha256": "86f7a0f797b1e47efdbd1773bca5aba503126cbc32c99a8253f14648a8d364f5",
+      "target_sha256": "b122fa6310679a59aeaec0302e1ffbe5a320df155f65355ce581d89e2bb2e203",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18420,9 +18420,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-neo-brutalism/SKILL.md",
-      "source_sha256": "1c5621d90de223163c0d8d2a65ea0961c0bab35ed38709e0b2ef08e3ed962791",
+      "source_sha256": "e4a105c0ffb40fbee850652cf6f298cc0535376f640ec7b137f15e623dbfcdcf",
       "target_path": "knowledge/skills/domains/design/ui-style-neo-brutalism/SKILL.md",
-      "target_sha256": "1c5621d90de223163c0d8d2a65ea0961c0bab35ed38709e0b2ef08e3ed962791",
+      "target_sha256": "e4a105c0ffb40fbee850652cf6f298cc0535376f640ec7b137f15e623dbfcdcf",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18435,9 +18435,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-neumorphism/SKILL.md",
-      "source_sha256": "fdcd68aac4104428746f5c3ca1dbb404c7435147b83a48f16ea007e22ea0a4ac",
+      "source_sha256": "735efaf1fa25e0d6814025eb8361f2542e01a8cc65ca9bec0b93d07c9b05243f",
       "target_path": "knowledge/skills/domains/design/ui-style-neumorphism/SKILL.md",
-      "target_sha256": "fdcd68aac4104428746f5c3ca1dbb404c7435147b83a48f16ea007e22ea0a4ac",
+      "target_sha256": "735efaf1fa25e0d6814025eb8361f2542e01a8cc65ca9bec0b93d07c9b05243f",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18450,9 +18450,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-organic-biophilic/SKILL.md",
-      "source_sha256": "acce5f7f8b64610833d664efdc7c55eaafbdf481d05c99706bc1dc0032b4427c",
+      "source_sha256": "80cc9e27b0bc3dd4c8a2726188e83cfdec4e17bf631b69d8e5c24e4f15bd6ef2",
       "target_path": "knowledge/skills/domains/design/ui-style-organic-biophilic/SKILL.md",
-      "target_sha256": "acce5f7f8b64610833d664efdc7c55eaafbdf481d05c99706bc1dc0032b4427c",
+      "target_sha256": "80cc9e27b0bc3dd4c8a2726188e83cfdec4e17bf631b69d8e5c24e4f15bd6ef2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18465,9 +18465,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-parallax-scrolling/SKILL.md",
-      "source_sha256": "156362c0a196da83438f3882317c94943884ab2fa622401aa2248f22b6dd9403",
+      "source_sha256": "74f7d5809fcd755ee7f03e530be1ee35de68242ee601253c9a5af3342ae50378",
       "target_path": "knowledge/skills/domains/design/ui-style-parallax-scrolling/SKILL.md",
-      "target_sha256": "156362c0a196da83438f3882317c94943884ab2fa622401aa2248f22b6dd9403",
+      "target_sha256": "74f7d5809fcd755ee7f03e530be1ee35de68242ee601253c9a5af3342ae50378",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18480,9 +18480,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-scrollytelling/SKILL.md",
-      "source_sha256": "62417196a5aa67c40203239748744a6666736b9f35ba493022443b10e166d6bc",
+      "source_sha256": "f98f7cd74ee6002a4832c4f9d9d61905aaef12da0cc35e28a52f37e7bd6002e7",
       "target_path": "knowledge/skills/domains/design/ui-style-scrollytelling/SKILL.md",
-      "target_sha256": "62417196a5aa67c40203239748744a6666736b9f35ba493022443b10e166d6bc",
+      "target_sha256": "f98f7cd74ee6002a4832c4f9d9d61905aaef12da0cc35e28a52f37e7bd6002e7",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18495,9 +18495,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-skeuomorphism/SKILL.md",
-      "source_sha256": "ebfe352d4271aaf6e8eed50c17e456a2008e699f96379bbd902c68a19a247582",
+      "source_sha256": "c7d6cfcb8c15aa47b487a410d200bde941a0b66bd828844bc76e5ea3c28f48d2",
       "target_path": "knowledge/skills/domains/design/ui-style-skeuomorphism/SKILL.md",
-      "target_sha256": "ebfe352d4271aaf6e8eed50c17e456a2008e699f96379bbd902c68a19a247582",
+      "target_sha256": "c7d6cfcb8c15aa47b487a410d200bde941a0b66bd828844bc76e5ea3c28f48d2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18510,9 +18510,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md",
-      "source_sha256": "8bef70d8239ef241dea022c0c65752f1e161bcc663f7ab5177eac81117950048",
+      "source_sha256": "675fa4df27510835fa9c7ef3bbef78fd55cfb05f2df907ba9a52299210e43a65",
       "target_path": "knowledge/skills/domains/design/ui-style-swiss-web-minimalism/SKILL.md",
-      "target_sha256": "8bef70d8239ef241dea022c0c65752f1e161bcc663f7ab5177eac81117950048",
+      "target_sha256": "675fa4df27510835fa9c7ef3bbef78fd55cfb05f2df907ba9a52299210e43a65",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18525,9 +18525,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-web-brutalism/SKILL.md",
-      "source_sha256": "0df53e5f7cc120ffbb00db5921428df5c2b3222fdcd7bdb699224b396856025c",
+      "source_sha256": "0b3004d776ff1455a86e8443cda2a2116393a72db830d2b0b8770c07bad7050b",
       "target_path": "knowledge/skills/domains/design/ui-style-web-brutalism/SKILL.md",
-      "target_sha256": "0df53e5f7cc120ffbb00db5921428df5c2b3222fdcd7bdb699224b396856025c",
+      "target_sha256": "0b3004d776ff1455a86e8443cda2a2116393a72db830d2b0b8770c07bad7050b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -18540,9 +18540,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-y2k-revival/SKILL.md",
-      "source_sha256": "5eda8f33d623bb9e3bc2341ddc8682abd81c9b53d5860780394c18fa02cca9df",
+      "source_sha256": "1e190a162340ee4cc729004358f9a355f2a8bed1d42d9082b962035833890de6",
       "target_path": "knowledge/skills/domains/design/ui-style-y2k-revival/SKILL.md",
-      "target_sha256": "5eda8f33d623bb9e3bc2341ddc8682abd81c9b53d5860780394c18fa02cca9df",
+      "target_sha256": "1e190a162340ee4cc729004358f9a355f2a8bed1d42d9082b962035833890de6",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19185,9 +19185,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-art-deco/SKILL.md",
-      "source_sha256": "fb3c5be2b126c68103f01251d4acd6198579c9b4a23b8a074c77300374003a86",
+      "source_sha256": "c469aff487d264523a6f77e3b4e21259e2f81192198fd6f26bbce6c69a1a6233",
       "target_path": "knowledge/skills/domains/design/ui-style-art-deco/SKILL.md",
-      "target_sha256": "fb3c5be2b126c68103f01251d4acd6198579c9b4a23b8a074c77300374003a86",
+      "target_sha256": "c469aff487d264523a6f77e3b4e21259e2f81192198fd6f26bbce6c69a1a6233",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19200,9 +19200,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-bauhaus/SKILL.md",
-      "source_sha256": "fad8114652bafa2275cc0ee82a43cac28bac603a07f94eafa9443bee9bdd6dc0",
+      "source_sha256": "64abb3d5cb570e8acad749f9f130fc6d616be7481e333ebcb9ea0c903cfe8563",
       "target_path": "knowledge/skills/domains/design/ui-style-bauhaus/SKILL.md",
-      "target_sha256": "fad8114652bafa2275cc0ee82a43cac28bac603a07f94eafa9443bee9bdd6dc0",
+      "target_sha256": "64abb3d5cb570e8acad749f9f130fc6d616be7481e333ebcb9ea0c903cfe8563",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19215,9 +19215,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-broken-grid/SKILL.md",
-      "source_sha256": "213465be350e7fd7252349bd2b243b552777aef1949cd49524ec08e66acc31a8",
+      "source_sha256": "cf4b27743819895989ab3729a54b5265f36485656f4d068b2ca474f1ce9651e9",
       "target_path": "knowledge/skills/domains/design/ui-style-broken-grid/SKILL.md",
-      "target_sha256": "213465be350e7fd7252349bd2b243b552777aef1949cd49524ec08e66acc31a8",
+      "target_sha256": "cf4b27743819895989ab3729a54b5265f36485656f4d068b2ca474f1ce9651e9",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19230,9 +19230,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-calm-quiet-ui/SKILL.md",
-      "source_sha256": "2268b19035cdb3f05c646f85314847887bed920cd6861fcb7e6f87d32044e302",
+      "source_sha256": "73dc6ed5941ca8777d5c4e09541549dd57dbd428e746ab377254b1563c1bd651",
       "target_path": "knowledge/skills/domains/design/ui-style-calm-quiet-ui/SKILL.md",
-      "target_sha256": "2268b19035cdb3f05c646f85314847887bed920cd6861fcb7e6f87d32044e302",
+      "target_sha256": "73dc6ed5941ca8777d5c4e09541549dd57dbd428e746ab377254b1563c1bd651",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19245,9 +19245,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-collage-scrapbook/SKILL.md",
-      "source_sha256": "49c1ec852d60c3488697c8edbc3bcf398dcfaf831e5dfa26bc939d7428c5480e",
+      "source_sha256": "46c3ec01eefd97f2d04ab456c275cc8d1779e5f5f56e2ab5f09028f1b52ea9a8",
       "target_path": "knowledge/skills/domains/design/ui-style-collage-scrapbook/SKILL.md",
-      "target_sha256": "49c1ec852d60c3488697c8edbc3bcf398dcfaf831e5dfa26bc939d7428c5480e",
+      "target_sha256": "46c3ec01eefd97f2d04ab456c275cc8d1779e5f5f56e2ab5f09028f1b52ea9a8",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19260,9 +19260,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-de-stijl/SKILL.md",
-      "source_sha256": "13a88a8c71174ee2b3709b5ba17f35c953a8de5c5f41e72acbf91d3a33764397",
+      "source_sha256": "d132cc4b408ffdef2546752dec67cc9ba22a93372a0a19d887bbc37b9951fb9e",
       "target_path": "knowledge/skills/domains/design/ui-style-de-stijl/SKILL.md",
-      "target_sha256": "13a88a8c71174ee2b3709b5ba17f35c953a8de5c5f41e72acbf91d3a33764397",
+      "target_sha256": "d132cc4b408ffdef2546752dec67cc9ba22a93372a0a19d887bbc37b9951fb9e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19275,9 +19275,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-glitch/SKILL.md",
-      "source_sha256": "d07f2bf884a460eab9001afb058d51d7f084d5d35f8a48b0b971c285562fe068",
+      "source_sha256": "b7a6a77375ce9d8853e0684b1e6eb2d2d3722a259c2a2fe9590c696e2a4087b4",
       "target_path": "knowledge/skills/domains/design/ui-style-glitch/SKILL.md",
-      "target_sha256": "d07f2bf884a460eab9001afb058d51d7f084d5d35f8a48b0b971c285562fe068",
+      "target_sha256": "b7a6a77375ce9d8853e0684b1e6eb2d2d3722a259c2a2fe9590c696e2a4087b4",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19290,9 +19290,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-grain-noise-texture/SKILL.md",
-      "source_sha256": "b133aa090be3adb681b0aba6bf7fdf5bf0e04408d042103943ebeb95c359a6ca",
+      "source_sha256": "9a1d4cf494bf9f883fac99e00a06dca10d75dbc39503530c3138713817173ff4",
       "target_path": "knowledge/skills/domains/design/ui-style-grain-noise-texture/SKILL.md",
-      "target_sha256": "b133aa090be3adb681b0aba6bf7fdf5bf0e04408d042103943ebeb95c359a6ca",
+      "target_sha256": "9a1d4cf494bf9f883fac99e00a06dca10d75dbc39503530c3138713817173ff4",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19305,9 +19305,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-hand-drawn-sketch/SKILL.md",
-      "source_sha256": "b5c91517811b55d3cd82fda615b052b5737454019fc884ce64d753058301a632",
+      "source_sha256": "63601ab8f45bb6edb2646c5e31b0b4c68468715e3235a1a2da33c2f3ed2d6d40",
       "target_path": "knowledge/skills/domains/design/ui-style-hand-drawn-sketch/SKILL.md",
-      "target_sha256": "b5c91517811b55d3cd82fda615b052b5737454019fc884ce64d753058301a632",
+      "target_sha256": "63601ab8f45bb6edb2646c5e31b0b4c68468715e3235a1a2da33c2f3ed2d6d40",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19320,9 +19320,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-indie-web-revival/SKILL.md",
-      "source_sha256": "7aa560455f4c5d009c45735f4507b6585ca8ed91e4ddc763aa05a174a94f5f11",
+      "source_sha256": "78cebbd7c1132b5187f669f3e22bfd65fa934bcc1818789e49c9a526eaee5562",
       "target_path": "knowledge/skills/domains/design/ui-style-indie-web-revival/SKILL.md",
-      "target_sha256": "7aa560455f4c5d009c45735f4507b6585ca8ed91e4ddc763aa05a174a94f5f11",
+      "target_sha256": "78cebbd7c1132b5187f669f3e22bfd65fa934bcc1818789e49c9a526eaee5562",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19335,9 +19335,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-isometric/SKILL.md",
-      "source_sha256": "964996ea5ce158bbfd054f1afc28d548a43293b3e44e94e9b73588e66085fc31",
+      "source_sha256": "adea24bd2a653d5feb972b9bfc8dcf901098703dc4f4ca32edb23cec06933cae",
       "target_path": "knowledge/skills/domains/design/ui-style-isometric/SKILL.md",
-      "target_sha256": "964996ea5ce158bbfd054f1afc28d548a43293b3e44e94e9b73588e66085fc31",
+      "target_sha256": "adea24bd2a653d5feb972b9bfc8dcf901098703dc4f4ca32edb23cec06933cae",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19350,9 +19350,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-linear-saas/SKILL.md",
-      "source_sha256": "137e79d5ad7d61f37264b5c3740b83e0fd96713bc69cf31317a8dd9813c8059e",
+      "source_sha256": "68525a906b5b0be74e9ea63b7c803a4c0deab925daf52816d507185b27d156f6",
       "target_path": "knowledge/skills/domains/design/ui-style-linear-saas/SKILL.md",
-      "target_sha256": "137e79d5ad7d61f37264b5c3740b83e0fd96713bc69cf31317a8dd9813c8059e",
+      "target_sha256": "68525a906b5b0be74e9ea63b7c803a4c0deab925daf52816d507185b27d156f6",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19365,9 +19365,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-memphis/SKILL.md",
-      "source_sha256": "954a857c541625cd502b7c442748d5176982b008ab1176d578d76324a5f9c923",
+      "source_sha256": "391e2352482e7017088a78fbaae53128f9abad28148b59d6eed4fbc382ddc592",
       "target_path": "knowledge/skills/domains/design/ui-style-memphis/SKILL.md",
-      "target_sha256": "954a857c541625cd502b7c442748d5176982b008ab1176d578d76324a5f9c923",
+      "target_sha256": "391e2352482e7017088a78fbaae53128f9abad28148b59d6eed4fbc382ddc592",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19380,9 +19380,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-mid-century-modern/SKILL.md",
-      "source_sha256": "05b0fbf907b7c7033c55019631a2a2c1cc8cbdd8514785176e83afd6679c0b7b",
+      "source_sha256": "93ff8f16253a560789e5b419caa3923b5aea7938600553a4c59df900de5acd93",
       "target_path": "knowledge/skills/domains/design/ui-style-mid-century-modern/SKILL.md",
-      "target_sha256": "05b0fbf907b7c7033c55019631a2a2c1cc8cbdd8514785176e83afd6679c0b7b",
+      "target_sha256": "93ff8f16253a560789e5b419caa3923b5aea7938600553a4c59df900de5acd93",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19395,9 +19395,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md",
-      "source_sha256": "642eb093af80f8aaf1ad85599e45283e602b89988dc2453e1f883c5bb37e2a58",
+      "source_sha256": "008d83cd835332b2674ba392c7416aa87b82a4e14f5ca2fcab4a28f26002af94",
       "target_path": "knowledge/skills/domains/design/ui-style-terminal-tui/SKILL.md",
-      "target_sha256": "642eb093af80f8aaf1ad85599e45283e602b89988dc2453e1f883c5bb37e2a58",
+      "target_sha256": "008d83cd835332b2674ba392c7416aa87b82a4e14f5ca2fcab4a28f26002af94",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19410,9 +19410,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-atompunk/SKILL.md",
-      "source_sha256": "62b4e7128d486c6ff0faee2c8180cbf3bcd74219fae606c0c433d2b749101d49",
+      "source_sha256": "6d1a9ff0aec2d5fb9ef0540945c3fd527b4bdc95b093bd29c509700a0d0b5dfe",
       "target_path": "knowledge/skills/domains/design/ui-style-atompunk/SKILL.md",
-      "target_sha256": "62b4e7128d486c6ff0faee2c8180cbf3bcd74219fae606c0c433d2b749101d49",
+      "target_sha256": "6d1a9ff0aec2d5fb9ef0540945c3fd527b4bdc95b093bd29c509700a0d0b5dfe",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19425,9 +19425,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-biopunk/SKILL.md",
-      "source_sha256": "2734ebb0f8b72bd34b3ed50daf6c5437e6ed761ef7ebcdd566348c999276e481",
+      "source_sha256": "b0dd74cf6970efbfd2a4c42c9a72e54999b771e492b9b53ada4468d1297d4426",
       "target_path": "knowledge/skills/domains/design/ui-style-biopunk/SKILL.md",
-      "target_sha256": "2734ebb0f8b72bd34b3ed50daf6c5437e6ed761ef7ebcdd566348c999276e481",
+      "target_sha256": "b0dd74cf6970efbfd2a4c42c9a72e54999b771e492b9b53ada4468d1297d4426",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19440,9 +19440,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-clockpunk/SKILL.md",
-      "source_sha256": "cb02ccce8442719d3064a2a76e12b0326ed87205b7dea469a6b286c1d5047113",
+      "source_sha256": "7a9576c54660f4dc96065a4f6d341d7bc9910dbcce863925e413e5560a932dbe",
       "target_path": "knowledge/skills/domains/design/ui-style-clockpunk/SKILL.md",
-      "target_sha256": "cb02ccce8442719d3064a2a76e12b0326ed87205b7dea469a6b286c1d5047113",
+      "target_sha256": "7a9576c54660f4dc96065a4f6d341d7bc9910dbcce863925e413e5560a932dbe",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19455,9 +19455,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-cyberpunk/SKILL.md",
-      "source_sha256": "4cddbc7a36ded499be5875fe045f459799da03d3694e03f25108536dd3a2c341",
+      "source_sha256": "93cdb8ad7edc742cc849d6ed613969637b4c17dec46c738738ac8ec4257ed3fd",
       "target_path": "knowledge/skills/domains/design/ui-style-cyberpunk/SKILL.md",
-      "target_sha256": "4cddbc7a36ded499be5875fe045f459799da03d3694e03f25108536dd3a2c341",
+      "target_sha256": "93cdb8ad7edc742cc849d6ed613969637b4c17dec46c738738ac8ec4257ed3fd",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19470,9 +19470,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-dieselpunk/SKILL.md",
-      "source_sha256": "54323d7d09a1ca608c13108cb7231b9dc690010a111f8c881a50546c7be7fc5e",
+      "source_sha256": "7585922ce337616b761571d2f4d724a0204b77ad325fbd4538643021145968a2",
       "target_path": "knowledge/skills/domains/design/ui-style-dieselpunk/SKILL.md",
-      "target_sha256": "54323d7d09a1ca608c13108cb7231b9dc690010a111f8c881a50546c7be7fc5e",
+      "target_sha256": "7585922ce337616b761571d2f4d724a0204b77ad325fbd4538643021145968a2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19485,9 +19485,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-gothicpunk/SKILL.md",
-      "source_sha256": "b37fa04215c52da65a46bc454536fda53ee0d1b669cf78ceb4fdc6670b00f2a8",
+      "source_sha256": "26b50a633830b0f81791583a64b198b15c6cc1b34f2fa6084c5ac03492483b0c",
       "target_path": "knowledge/skills/domains/design/ui-style-gothicpunk/SKILL.md",
-      "target_sha256": "b37fa04215c52da65a46bc454536fda53ee0d1b669cf78ceb4fdc6670b00f2a8",
+      "target_sha256": "26b50a633830b0f81791583a64b198b15c6cc1b34f2fa6084c5ac03492483b0c",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19500,9 +19500,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-lunarpunk/SKILL.md",
-      "source_sha256": "c7c587e15ffe45bdfe58f45bcd6ce8b7c43e1ad3fa763da5766325e11271b4e1",
+      "source_sha256": "3e19b955766f47e34b02db7b39abcf06851d60cfdf49626feaa31c8372dad779",
       "target_path": "knowledge/skills/domains/design/ui-style-lunarpunk/SKILL.md",
-      "target_sha256": "c7c587e15ffe45bdfe58f45bcd6ce8b7c43e1ad3fa763da5766325e11271b4e1",
+      "target_sha256": "3e19b955766f47e34b02db7b39abcf06851d60cfdf49626feaa31c8372dad779",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19515,9 +19515,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-nanopunk/SKILL.md",
-      "source_sha256": "55623bad1ee9e70569efb7bbe03c21108ae0466a89e55b7308b9af154b8d9e74",
+      "source_sha256": "303fd0da83b139e3a57bce53b18cd3305fb56058547d21404092f7f95886ca7a",
       "target_path": "knowledge/skills/domains/design/ui-style-nanopunk/SKILL.md",
-      "target_sha256": "55623bad1ee9e70569efb7bbe03c21108ae0466a89e55b7308b9af154b8d9e74",
+      "target_sha256": "303fd0da83b139e3a57bce53b18cd3305fb56058547d21404092f7f95886ca7a",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19530,9 +19530,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-sandalpunk/SKILL.md",
-      "source_sha256": "a0d0f73b6eea6bef4447f1eb5a3f6ce4a33261941511ae5034c14de09bb9b127",
+      "source_sha256": "91b64034033f33109f1b5d486f8db42c2ad43080655e104a8b3d4c50b9c0e1ef",
       "target_path": "knowledge/skills/domains/design/ui-style-sandalpunk/SKILL.md",
-      "target_sha256": "a0d0f73b6eea6bef4447f1eb5a3f6ce4a33261941511ae5034c14de09bb9b127",
+      "target_sha256": "91b64034033f33109f1b5d486f8db42c2ad43080655e104a8b3d4c50b9c0e1ef",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19545,9 +19545,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-solarpunk/SKILL.md",
-      "source_sha256": "6932f0f0980b36e911cfc668a1e106ee801c4aafe74b6a68a07560ddaed0dde2",
+      "source_sha256": "6ada5988e8449b53ff9bc4550e447a06e6279b80936ff566a9e7f920d245da9c",
       "target_path": "knowledge/skills/domains/design/ui-style-solarpunk/SKILL.md",
-      "target_sha256": "6932f0f0980b36e911cfc668a1e106ee801c4aafe74b6a68a07560ddaed0dde2",
+      "target_sha256": "6ada5988e8449b53ff9bc4550e447a06e6279b80936ff566a9e7f920d245da9c",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19560,9 +19560,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-steampunk/SKILL.md",
-      "source_sha256": "f65ed7299076575ffbce76694df687e87213a4bccaac94d15702d2d9ef90f731",
+      "source_sha256": "8060114fa66289f0a5872301eb4e6fd09467c5e3412651727784e88cf9e6990b",
       "target_path": "knowledge/skills/domains/design/ui-style-steampunk/SKILL.md",
-      "target_sha256": "f65ed7299076575ffbce76694df687e87213a4bccaac94d15702d2d9ef90f731",
+      "target_sha256": "8060114fa66289f0a5872301eb4e6fd09467c5e3412651727784e88cf9e6990b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19575,9 +19575,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-analog-newspaper-broadsheet/SKILL.md",
-      "source_sha256": "5d028eb62cd52855660f7eadc5efc57208f18d4803335bab765d61dc38e4507a",
+      "source_sha256": "2057e937e8883950755a721ae154a4e0fefa703d48a3137c310a8f8012afcad7",
       "target_path": "knowledge/skills/domains/design/ui-style-analog-newspaper-broadsheet/SKILL.md",
-      "target_sha256": "5d028eb62cd52855660f7eadc5efc57208f18d4803335bab765d61dc38e4507a",
+      "target_sha256": "2057e937e8883950755a721ae154a4e0fefa703d48a3137c310a8f8012afcad7",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19590,9 +19590,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-blueprint-cad-schematic/SKILL.md",
-      "source_sha256": "be67d2cb561a45ae59c7fa4cb48e8f69039b697f644ae6bf05ef719574c40559",
+      "source_sha256": "4b7d58e771eb17ade324346af008a24a7ae9c3a90aead62798d9b5e86d45024b",
       "target_path": "knowledge/skills/domains/design/ui-style-blueprint-cad-schematic/SKILL.md",
-      "target_sha256": "be67d2cb561a45ae59c7fa4cb48e8f69039b697f644ae6bf05ef719574c40559",
+      "target_sha256": "4b7d58e771eb17ade324346af008a24a7ae9c3a90aead62798d9b5e86d45024b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19605,9 +19605,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-brutalist-monochrome/SKILL.md",
-      "source_sha256": "376030ce45576505215326cc2a872c55952a6fa8c1379dd82eca72fbcb3e32a2",
+      "source_sha256": "1362df50571bcb14f274040026aa16ac1c241db16ea4c903b8977692fe9a06a0",
       "target_path": "knowledge/skills/domains/design/ui-style-brutalist-monochrome/SKILL.md",
-      "target_sha256": "376030ce45576505215326cc2a872c55952a6fa8c1379dd82eca72fbcb3e32a2",
+      "target_sha256": "1362df50571bcb14f274040026aa16ac1c241db16ea4c903b8977692fe9a06a0",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19620,9 +19620,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-cassette-futurism/SKILL.md",
-      "source_sha256": "6b165f5f4379f35bd0f19366426229fc9a3154a86d18793f8214754ab8242ca6",
+      "source_sha256": "fce09249f30026cb5faefbbcd5f14462217f743e29b2b2f80332e29114fc889b",
       "target_path": "knowledge/skills/domains/design/ui-style-cassette-futurism/SKILL.md",
-      "target_sha256": "6b165f5f4379f35bd0f19366426229fc9a3154a86d18793f8214754ab8242ca6",
+      "target_sha256": "fce09249f30026cb5faefbbcd5f14462217f743e29b2b2f80332e29114fc889b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19635,9 +19635,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-fluid-liquid-morph/SKILL.md",
-      "source_sha256": "94850947f22d4c8a0e00e83fa1bfa3530a7bf6beba097f0318cb66e47d4f1cbb",
+      "source_sha256": "aa6f8b50d097377b9493a131e3ee9266dafb09e8add0320c96e1184ce9d0993d",
       "target_path": "knowledge/skills/domains/design/ui-style-fluid-liquid-morph/SKILL.md",
-      "target_sha256": "94850947f22d4c8a0e00e83fa1bfa3530a7bf6beba097f0318cb66e47d4f1cbb",
+      "target_sha256": "aa6f8b50d097377b9493a131e3ee9266dafb09e8add0320c96e1184ce9d0993d",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19650,9 +19650,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-holographic-foil-iridescent/SKILL.md",
-      "source_sha256": "d0f8ef26b17a6ae38a0a91854629edbd42e09c2e02513fdb51faade44e6aa64d",
+      "source_sha256": "6cf9bb357c8add21b3bc9b1a812020b5a88a5e266d38470a854f6b856e562a7a",
       "target_path": "knowledge/skills/domains/design/ui-style-holographic-foil-iridescent/SKILL.md",
-      "target_sha256": "d0f8ef26b17a6ae38a0a91854629edbd42e09c2e02513fdb51faade44e6aa64d",
+      "target_sha256": "6cf9bb357c8add21b3bc9b1a812020b5a88a5e266d38470a854f6b856e562a7a",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19665,9 +19665,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-kawaii-pastel-soft/SKILL.md",
-      "source_sha256": "53598f9a7d70d1f15e59bd6e7d77eb726671c12bea27c11f469c1d20c74da499",
+      "source_sha256": "a1e46f7236bd8302ed59dfb822faaaad6ce321154ddf91eeafea27e1d694c6c2",
       "target_path": "knowledge/skills/domains/design/ui-style-kawaii-pastel-soft/SKILL.md",
-      "target_sha256": "53598f9a7d70d1f15e59bd6e7d77eb726671c12bea27c11f469c1d20c74da499",
+      "target_sha256": "a1e46f7236bd8302ed59dfb822faaaad6ce321154ddf91eeafea27e1d694c6c2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19680,9 +19680,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-pop-art-halftone/SKILL.md",
-      "source_sha256": "03a71d1617df83fcf7cb54c2f2988dc80f347ad61d66e0a07beec75adb9ab441",
+      "source_sha256": "13f69b0b0ebe59b58c3db1e7dee4c613a450f914db69fba18311496a114983eb",
       "target_path": "knowledge/skills/domains/design/ui-style-pop-art-halftone/SKILL.md",
-      "target_sha256": "03a71d1617df83fcf7cb54c2f2988dc80f347ad61d66e0a07beec75adb9ab441",
+      "target_sha256": "13f69b0b0ebe59b58c3db1e7dee4c613a450f914db69fba18311496a114983eb",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19695,9 +19695,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-psychedelic-60s/SKILL.md",
-      "source_sha256": "0e61dc9784f80e3da07b97eb74b1a29cccf773ac21d06082a06cf8a2fa9cab2b",
+      "source_sha256": "c34066ed6bb4e54997c1bfc1e7c0725e0f2d1ef739b1c0bef8be61d3c39701bd",
       "target_path": "knowledge/skills/domains/design/ui-style-psychedelic-60s/SKILL.md",
-      "target_sha256": "0e61dc9784f80e3da07b97eb74b1a29cccf773ac21d06082a06cf8a2fa9cab2b",
+      "target_sha256": "c34066ed6bb4e54997c1bfc1e7c0725e0f2d1ef739b1c0bef8be61d3c39701bd",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19710,9 +19710,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-silkpunk/SKILL.md",
-      "source_sha256": "b0963879ea49e465573dbfc0f9348b91981dbc8b8314c134c691c63911496342",
+      "source_sha256": "e6ea5929913ed6e0fb8f1c8000bcb86b45c4728fb16201e7bf62235f3e7306cb",
       "target_path": "knowledge/skills/domains/design/ui-style-silkpunk/SKILL.md",
-      "target_sha256": "b0963879ea49e465573dbfc0f9348b91981dbc8b8314c134c691c63911496342",
+      "target_sha256": "e6ea5929913ed6e0fb8f1c8000bcb86b45c4728fb16201e7bf62235f3e7306cb",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -19725,9 +19725,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md",
-      "source_sha256": "e2c7340f9c571c35c47badb9f3e38a19436a8ba72f56e143c081fb41efc60eb0",
+      "source_sha256": "1861f51f86337f7b6623ec938764dc3956cdedb47d87e15e25a43d5303d54afe",
       "target_path": "knowledge/skills/domains/design/ui-style-split-screen-dualism/SKILL.md",
-      "target_sha256": "e2c7340f9c571c35c47badb9f3e38a19436a8ba72f56e143c081fb41efc60eb0",
+      "target_sha256": "1861f51f86337f7b6623ec938764dc3956cdedb47d87e15e25a43d5303d54afe",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20385,9 +20385,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-dracula/SKILL.md",
-      "source_sha256": "9034c790dca378a0d36e5d85817148776e77d4399e9974796257cef25617d8b6",
+      "source_sha256": "f50040c9db44e27bc42a75136b08313ce536ba252cc169fbf2bca1bacf5cf3ac",
       "target_path": "knowledge/skills/domains/design/ui-style-dracula/SKILL.md",
-      "target_sha256": "9034c790dca378a0d36e5d85817148776e77d4399e9974796257cef25617d8b6",
+      "target_sha256": "f50040c9db44e27bc42a75136b08313ce536ba252cc169fbf2bca1bacf5cf3ac",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20400,9 +20400,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-nordic/SKILL.md",
-      "source_sha256": "4a95cd3e42a363a4c5f4cd62409cfea387fcd8652aaf6cac9f6d40933a18bab3",
+      "source_sha256": "07479d46e41eefa9787a809bfae1b959854eeed5325fee5c1557448738214644",
       "target_path": "knowledge/skills/domains/design/ui-style-nordic/SKILL.md",
-      "target_sha256": "4a95cd3e42a363a4c5f4cd62409cfea387fcd8652aaf6cac9f6d40933a18bab3",
+      "target_sha256": "07479d46e41eefa9787a809bfae1b959854eeed5325fee5c1557448738214644",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20415,9 +20415,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-windows-xp/SKILL.md",
-      "source_sha256": "1ebbfd389003c8a8a6f465c6df364aea64a606e7afabeef3b6d60baddb37d784",
+      "source_sha256": "6d3027015746ca279b6080304db41a71a49ef057b1591c178c1f9a80c3f9d1f1",
       "target_path": "knowledge/skills/domains/design/ui-style-windows-xp/SKILL.md",
-      "target_sha256": "1ebbfd389003c8a8a6f465c6df364aea64a606e7afabeef3b6d60baddb37d784",
+      "target_sha256": "6d3027015746ca279b6080304db41a71a49ef057b1591c178c1f9a80c3f9d1f1",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20430,9 +20430,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-agitprop-poster/SKILL.md",
-      "source_sha256": "dd9f40338057d5e76b63063c05a47eba20bf951f3462ffca7d2ae3bb2b92621f",
+      "source_sha256": "501275f8bee3666e34604038fd8e144fe2212235b5b3015eb57ab8893095d11a",
       "target_path": "knowledge/skills/domains/design/ui-style-agitprop-poster/SKILL.md",
-      "target_sha256": "dd9f40338057d5e76b63063c05a47eba20bf951f3462ffca7d2ae3bb2b92621f",
+      "target_sha256": "501275f8bee3666e34604038fd8e144fe2212235b5b3015eb57ab8893095d11a",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20445,9 +20445,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-art-nouveau/SKILL.md",
-      "source_sha256": "155429a353cb41edfc17d07e8ed8c3bf08d0131b2c01c5733ae7539d6db295dc",
+      "source_sha256": "947d770c2e8fecf1b80591e945c15c9a676033f8da33910f574a9e86650e3ac1",
       "target_path": "knowledge/skills/domains/design/ui-style-art-nouveau/SKILL.md",
-      "target_sha256": "155429a353cb41edfc17d07e8ed8c3bf08d0131b2c01c5733ae7539d6db295dc",
+      "target_sha256": "947d770c2e8fecf1b80591e945c15c9a676033f8da33910f574a9e86650e3ac1",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20460,9 +20460,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-arts-and-crafts/SKILL.md",
-      "source_sha256": "a132bd6fdf3cd932cc40c2d51908522324d8c0e4a8b0e2fad134e4198d62c2ad",
+      "source_sha256": "ef53095d727b3c9343af394bdcf0682c54deb84ed618e2c4681eb97b1040361b",
       "target_path": "knowledge/skills/domains/design/ui-style-arts-and-crafts/SKILL.md",
-      "target_sha256": "a132bd6fdf3cd932cc40c2d51908522324d8c0e4a8b0e2fad134e4198d62c2ad",
+      "target_sha256": "ef53095d727b3c9343af394bdcf0682c54deb84ed618e2c4681eb97b1040361b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20475,9 +20475,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-constructivism/SKILL.md",
-      "source_sha256": "1dfe251ed6276e56763ba05e270e3101d627d403103affc9fca4e7f1245e01e5",
+      "source_sha256": "ae14701b74873d21100b82ce8e4cf2d8e387315f8a89eb42fb9e72a80fb10635",
       "target_path": "knowledge/skills/domains/design/ui-style-constructivism/SKILL.md",
-      "target_sha256": "1dfe251ed6276e56763ba05e270e3101d627d403103affc9fca4e7f1245e01e5",
+      "target_sha256": "ae14701b74873d21100b82ce8e4cf2d8e387315f8a89eb42fb9e72a80fb10635",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20490,9 +20490,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-dark-fantasy/SKILL.md",
-      "source_sha256": "1ef1c9a5e69e465deb043a8892f9364346485d53cba4f05c4135db5e9b2d5a87",
+      "source_sha256": "8d23191c88694b58d086e0765cd4e6aff8a42d9f03a9d15822e985e77710bf55",
       "target_path": "knowledge/skills/domains/design/ui-style-dark-fantasy/SKILL.md",
-      "target_sha256": "1ef1c9a5e69e465deb043a8892f9364346485d53cba4f05c4135db5e9b2d5a87",
+      "target_sha256": "8d23191c88694b58d086e0765cd4e6aff8a42d9f03a9d15822e985e77710bf55",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20505,9 +20505,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-dreamcore/SKILL.md",
-      "source_sha256": "cb4b6419a8e5b81247dc305e551810270be82e46c57f3b679306593ca094ab7d",
+      "source_sha256": "2338a8ac99f1a8ad7dde932c29b62925b204177212e2bedaf8790e42d983be66",
       "target_path": "knowledge/skills/domains/design/ui-style-dreamcore/SKILL.md",
-      "target_sha256": "cb4b6419a8e5b81247dc305e551810270be82e46c57f3b679306593ca094ab7d",
+      "target_sha256": "2338a8ac99f1a8ad7dde932c29b62925b204177212e2bedaf8790e42d983be66",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20520,9 +20520,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-dungeon-synth/SKILL.md",
-      "source_sha256": "491bf51affb11a0a14b069b8f6b8b6506b7422bd12adf3c10cc7c59b1f714bba",
+      "source_sha256": "2a729617754b75b704d9a1c024810542d001035e80dbfc913c598ee30e0cfce4",
       "target_path": "knowledge/skills/domains/design/ui-style-dungeon-synth/SKILL.md",
-      "target_sha256": "491bf51affb11a0a14b069b8f6b8b6506b7422bd12adf3c10cc7c59b1f714bba",
+      "target_sha256": "2a729617754b75b704d9a1c024810542d001035e80dbfc913c598ee30e0cfce4",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20535,9 +20535,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "source_sha256": "cd3e3f49f416e24f5afc6e0abffa003a1f5eea9bc0b16048600892b9077a8ee8",
+      "source_sha256": "73da96c2527a3a98dbbe735ad93a23a5178cd4c425d2e0e0fa5006fbb830addc",
       "target_path": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "target_sha256": "cd3e3f49f416e24f5afc6e0abffa003a1f5eea9bc0b16048600892b9077a8ee8",
+      "target_sha256": "73da96c2527a3a98dbbe735ad93a23a5178cd4c425d2e0e0fa5006fbb830addc",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20550,9 +20550,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-retro-computing/SKILL.md",
-      "source_sha256": "d510d9e161f587d92e37b53c8f91aad1e9ac5814318bdcc88135b6d2854c505c",
+      "source_sha256": "0fc5e6b5979a2e98db11b32480f40f16755a66ca3288f5701807d42ed2097070",
       "target_path": "knowledge/skills/domains/design/ui-style-retro-computing/SKILL.md",
-      "target_sha256": "d510d9e161f587d92e37b53c8f91aad1e9ac5814318bdcc88135b6d2854c505c",
+      "target_sha256": "0fc5e6b5979a2e98db11b32480f40f16755a66ca3288f5701807d42ed2097070",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20565,9 +20565,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-risograph/SKILL.md",
-      "source_sha256": "de5d6e441c8815f70dc473342a9c3ae84ec3008291e4e9d0f71baa1f216a9c64",
+      "source_sha256": "3fa61f5a5632ee016d88e92cad3744d39292437afcdd61f8a2e65ebb9cf13853",
       "target_path": "knowledge/skills/domains/design/ui-style-risograph/SKILL.md",
-      "target_sha256": "de5d6e441c8815f70dc473342a9c3ae84ec3008291e4e9d0f71baa1f216a9c64",
+      "target_sha256": "3fa61f5a5632ee016d88e92cad3744d39292437afcdd61f8a2e65ebb9cf13853",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20580,9 +20580,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-synthwave/SKILL.md",
-      "source_sha256": "cb223170546b09103c26a6496936bcc61c487fb743d55f7560b575852466b0e1",
+      "source_sha256": "b2cc5b1c49b1bc83bed6685b191ecec58260d679dcca31207444da6511a2ea5e",
       "target_path": "knowledge/skills/domains/design/ui-style-synthwave/SKILL.md",
-      "target_sha256": "cb223170546b09103c26a6496936bcc61c487fb743d55f7560b575852466b0e1",
+      "target_sha256": "b2cc5b1c49b1bc83bed6685b191ecec58260d679dcca31207444da6511a2ea5e",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20595,9 +20595,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-vaporwave/SKILL.md",
-      "source_sha256": "45a9709350b41441ed30af8d05508622d7108fc11814bbf16e5836d219800955",
+      "source_sha256": "dd1fc171b9642cc189b6e084292a510ca3fc8bbaf5ec5f1c57a630ad45c18b56",
       "target_path": "knowledge/skills/domains/design/ui-style-vaporwave/SKILL.md",
-      "target_sha256": "45a9709350b41441ed30af8d05508622d7108fc11814bbf16e5836d219800955",
+      "target_sha256": "dd1fc171b9642cc189b6e084292a510ca3fc8bbaf5ec5f1c57a630ad45c18b56",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20610,9 +20610,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-weirdcore/SKILL.md",
-      "source_sha256": "91e64b842be298f038b99cbbc173bdb4be9fb7d06531dfc21b0b9eaa17fcecb9",
+      "source_sha256": "834d8170638b8bda87790905b626f54d7f43d80794cf358d45e183c4c5201c0b",
       "target_path": "knowledge/skills/domains/design/ui-style-weirdcore/SKILL.md",
-      "target_sha256": "91e64b842be298f038b99cbbc173bdb4be9fb7d06531dfc21b0b9eaa17fcecb9",
+      "target_sha256": "834d8170638b8bda87790905b626f54d7f43d80794cf358d45e183c4c5201c0b",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20625,9 +20625,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-zine-independent/SKILL.md",
-      "source_sha256": "8e400f986d259e5bc4e8ae81bdd39db8e676a5d4ea577a7bebfc844dceba230f",
+      "source_sha256": "61d2c8911082842824a2d52637dcdcb24097719de8784cbe5b3288253665e39a",
       "target_path": "knowledge/skills/domains/design/ui-style-zine-independent/SKILL.md",
-      "target_sha256": "8e400f986d259e5bc4e8ae81bdd39db8e676a5d4ea577a7bebfc844dceba230f",
+      "target_sha256": "61d2c8911082842824a2d52637dcdcb24097719de8784cbe5b3288253665e39a",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"

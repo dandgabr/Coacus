@@ -5,9 +5,6 @@ description: "Provides the bento grid UI style (2022-present): compartmentalized
 
 # UI Style: Bento Grid
 
-> *"Simplicity is not the lack of clutter, that's a consequence of simplicity. Simplicity is somehow essentially describing the purpose and place of an object and product."*  
-> — Jony Ive / Apple Industrial Design Ethos
-
 Bento Grid adapts the compartmentalized elegance of Japanese bento lunchboxes (*makunouchi bento*) and Apple keynote presentation modules into a web layout paradigm. Rather than forcing uniform cards into a monotonous feed, Bento Grid organizes heterogeneous content—micro-visualizations, hardware specs, telemetry counters, and high-impact hero shots—into an interlocking, asymmetric mosaic governed by a shared mathematical gutter.
 
 ---
@@ -295,6 +292,10 @@ Masonry packing places items by available space, so visual order drifts from sou
 4. **WebKit Blog:** *"When will CSS Grid Lanes arrive? How long until we can use it?"*, 2026-01-22 (fallback pattern and engine status).
 
 ---
+
+## Reference in Practice
+
+Give the lead module its own span and keep modules on shared gutters; collapse spans through layout rules while preserving the DOM order. [Stylogeny: Bento Feature-Grid Design](https://stylogeny.com/styles/bento-feature-grid/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

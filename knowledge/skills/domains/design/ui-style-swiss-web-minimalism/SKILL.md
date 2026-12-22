@@ -5,9 +5,6 @@ description: "Provides the Swiss / International Typographic Style web revival (
 
 # UI Style: Swiss Web Minimalism (International Typographic Style)
 
-> *"The grid system is an aid, not a guarantee. It permits a number of possible uses and each designer can look for a solution appropriate to his personal style. But one must learn how to use the grid; it is an art that requires practice."*  
-> — Josef Müller-Brockmann, *Grid Systems in Graphic Design* (1961)
-
 Swiss Web Minimalism translates the 1950s **International Typographic Style** (Zürich and Basel schools) into modern digital products. Built on mathematical modular grids, neo-grotesque sans-serif typography, asymmetric equilibrium, flush-left ragged-right alignment, and radical chromatic restraint, the Swiss style treats order, clarity, and objective information architecture as moral and functional imperatives.
 
 ---
@@ -330,6 +327,10 @@ Typography is the absolute protagonist of Swiss web design:
 4. **Reichenstein, Oliver (2006):** *"Web Design is 95% Typography"*, Information Architects (iA).
 
 ---
+
+## Reference in Practice
+
+Tie typography, imagery and rules to the same asymmetric grid. Preserve the baseline relationship with wrapped titles, then recalculate the column spans for narrow layouts. [Poster House: The Swiss Grid](https://swissgrid.posterhouse.org/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

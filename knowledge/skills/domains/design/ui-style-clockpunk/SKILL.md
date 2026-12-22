@@ -217,6 +217,10 @@ A progress indicator styled as an escapement wheel ticking in discrete steps tow
 
 ---
 
+## Reference in Practice
+
+Expose a readable sequence of mechanical parts and show one linkage actuating in response to input; keep decorative gearwork behind a fixed measurement plane. See [the museum account of the moving mechanical figures](https://www.mahn.ch/en/expositions/automates-jaquet-droz).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Speculative Styles:** [ui-style-steampunk](../ui-style-steampunk/SKILL.md), [ui-style-sandalpunk](../ui-style-sandalpunk/SKILL.md), [ui-style-silkpunk](../ui-style-silkpunk/SKILL.md).

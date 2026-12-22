@@ -5,9 +5,6 @@ description: "Provides the editorial, archive luxury and horizontal gallery UI s
 
 # UI Style: Editorial, Archive Luxury & Horizontal Gallery
 
-> *"Luxury is not about excess ornamentation or aggressive volume. Luxury is the confidence to give an object space, patience, and profound typographic dignity."*  
-> — Curatorial & High-Fashion Art Direction Ethos (2020s)
-
 Editorial, Archive Luxury & Horizontal Gallery adapts the hallowed art direction of high-fashion print monographs (*Vogue Italia*, *Self Service*, *The Gentlewoman*) and museum archive exhibitions into the digital realm. Characterized by monumental high-contrast display serifs, warm archival paper tones (bone, ecru, linen), asymmetric editorial pacing, and continuous horizontal filmstrip galleries, this style conveys quiet prestige, literary intellect, and unhurried discernment.
 
 ---
@@ -334,6 +331,10 @@ Typography is the absolute centerpiece of the luxury aesthetic:
 3. **Pangram Pangram Foundry (2020):** *PP Editorial New Specimen and OpenType Architecture*.
 
 ---
+
+## Reference in Practice
+
+Use large typographic hierarchy with generous margins and image-led sequencing. Give captions a consistent baseline and keep the reading column stable when images are unavailable. [Vogue: Archive covers](https://www.vogue.com/article/from-the-archives-vogue-looks-back-at-120-years-of-covers).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

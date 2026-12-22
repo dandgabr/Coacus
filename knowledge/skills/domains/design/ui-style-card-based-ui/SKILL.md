@@ -5,9 +5,6 @@ description: "Provides the card-based UI style (2013-present): self-contained co
 
 # UI Style: Card-Based UI
 
-> *"A card is a sheet of material that serves as an entry point to more detailed information. Cards may contain a photo, text, and a link about a single subject."*  
-> — Google Material Design Guidelines (2014)
-
 Card-Based UI organizes information into discrete, self-contained interactive surfaces. Originating in physical index cards, Tarot decks, and business cards, the digital card pattern unifies heterogeneous multimedia—imagery, typography, telemetry, and actions—into a modular, easily manipulable physical metaphor ideal for responsive viewports and infinite feed architectures.
 
 ---
@@ -315,6 +312,10 @@ Card typography enforces tight vertical rhythms:
 3. **Pickering, Heydon (2018):** *"Inclusive Components: Cards"*, inclusive-components.design.
 
 ---
+
+## Reference in Practice
+
+Make each card represent one entity with a clear main action and a predictable secondary action position. Group common actions outside the collection when repeating them adds noise. [Material Design: Cards](https://m1.material.io/components/cards.html).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

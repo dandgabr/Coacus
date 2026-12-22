@@ -5,9 +5,6 @@ description: "Provides the isometric illustration and UI technique (engineering 
 
 # UI Style: Isometric Projection & Axonometric Engineering
 
-> "In axonometric projection, parallel lines in three-dimensional space remain parallel in the projection, preserving dimensional measurement and structural relationships without the visual convergence of perspective."  
-> — Carl Farish, *On Isometrical Perspective* (1820)
-
 Isometric projection is an exact spatial representation and technical illustration system, not an emotional mood. By equal foreshortening of all three principal axes ($120^\circ$ separation), isometric scenes deliver tangible depth, mechanical clarity, and direct dimensional measurement without the runtime overhead or perspective distortion of a 3D graphics pipeline. For real-time 3D camera scenes, use [ui-style-3d-immersive-webgl](../ui-style-3d-immersive-webgl/SKILL.md).
 
 ---
@@ -217,6 +214,10 @@ Isometric projection is an exact spatial representation and technical illustrati
 - W3C. *Web Content Accessibility Guidelines (WCAG) 2.2*. W3C Recommendation, 2023.
 
 ---
+
+## Reference in Practice
+
+Keep all decorative projections on consistent axes and snap their footprints to a shared grid. Place labels and controls in the frontal plane with unclipped targets. [Autodesk: 2D isometric drawing](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-37463F74-0B06-46E2-8791-6C5B852A069D.htm).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

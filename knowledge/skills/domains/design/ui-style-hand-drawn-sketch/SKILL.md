@@ -115,6 +115,11 @@ Interfaces that look drawn by a person: imperfect lines, scribbled fills, doodle
 - For conformance discipline, see [web-accessibility-wcag](../../../engineering/practices/web-accessibility-wcag/SKILL.md).
 - For line-drawing and SVG morph mechanics, see [ui-state-layout-transitions](../ui-state-layout-transitions/SKILL.md).
 - Sibling styles: [ui-style-collage-scrapbook](../ui-style-collage-scrapbook/SKILL.md), [ui-style-organic-biophilic](../ui-style-organic-biophilic/SKILL.md), [ui-style-flat-design](../ui-style-flat-design/SKILL.md), [ui-style-micro-interactions](../ui-style-micro-interactions/SKILL.md), [ui-style-risograph](../ui-style-risograph/SKILL.md).
+
+## Reference in Practice
+
+Use varying stroke weight to distinguish annotation from frame. Keep an unskewed target box under hand-drawn controls and reserve hand lettering for short labels. [Smithsonian: Training the Hand and Eye](https://www.si.edu/exhibitions/drawings-cooper-hewitt-museum-training-hand-and-eye%3Aevent-exhib-1585).
+
 ## Appearance and Interaction Verification
 
 Keep crisp semantic hit areas and focus already prescribed; add a style-specific reading-surface check for hachure/highlighter overlap and verify seeded hover roughening leaves labels, hit bounds and translated headings reachable.

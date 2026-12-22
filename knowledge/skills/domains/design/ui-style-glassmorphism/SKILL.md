@@ -245,6 +245,10 @@ A small glowing orb featuring chromatic dispersion along its specular glass peri
 
 ---
 
+## Reference in Practice
+
+Assign translucency to a limited material hierarchy; increase backing opacity where the content behind glass varies. Check populated and empty backdrops, plus an opaque fallback. [Apple HIG: Materials](https://developer.apple.com/design/human-interface-guidelines/materials).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Material Styles:** [ui-style-neumorphism](../ui-style-neumorphism/SKILL.md), [ui-style-claymorphism](../ui-style-claymorphism/SKILL.md), [ui-style-skeuomorphism](../ui-style-skeuomorphism/SKILL.md).

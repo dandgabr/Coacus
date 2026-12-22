@@ -5,9 +5,6 @@ description: "Provides the Pop Art and Ben-Day dot halftone UI style (1960s comi
 
 # UI Style: Pop Art & Ben-Day Halftone
 
-> *"I'm not really sure what the social message is in my art, if there is one. But I am interested in portraying an invented reality that reflects the commercial culture around us."*  
-> — Roy Lichtenstein (1963)
-
 Pop Art and Ben-Day Halftone translates the explosive visual energy of 1960s commercial print culture—four-color process comic books, Andy Warhol's Factory screenprints, and Roy Lichtenstein's monumental canvas magnifications—into interactive interfaces. Built on exaggerated Ben-Day dot screens, heavy India ink brush strokes, pure CMYK process inks, action starbursts, and narrative speech bubbles, Pop Art infuses digital products with high-impact wit, bold graphic satire, and unforgettable presence.
 
 ---
@@ -301,6 +298,10 @@ Pop Art typography draws from pulp comic lettering and bold mid-century advertis
 3. **Day, Benjamin Henry Jr. (1879):** *The Ben-Day Method of Shading and Tonal Printing*, US Patent Office Records.
 
 ---
+
+## Reference in Practice
+
+Use flat ink fields and dot texture in separate planes. Put text in a solid speech or caption field and keep dot pitch away from fine glyph strokes. See [the Tate reproduction of the comic panel painting](https://shop.tate.org.uk/roy-lichtenstein-whaam-art-print/26242.html).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

@@ -100,3 +100,7 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 - For conformance discipline, see [web-accessibility-wcag](../../../engineering/practices/web-accessibility-wcag/SKILL.md).
 - Neighbors: [ui-style-web-brutalism](../ui-style-web-brutalism/SKILL.md), [ui-style-y2k-revival](../ui-style-y2k-revival/SKILL.md), [ui-style-retro-computing](../ui-style-retro-computing/SKILL.md), [ui-style-hand-drawn-sketch](../ui-style-hand-drawn-sketch/SKILL.md), [ui-style-collage-scrapbook](../ui-style-collage-scrapbook/SKILL.md), [ui-style-calm-quiet-ui](../ui-style-calm-quiet-ui/SKILL.md).
+
+## Reference in Practice
+
+Use a personal index, visible links and a small number of handmade affordances. Ensure navigation works with a keyboard and follows the document itself. [Neocities: Community sites](https://neocities.org/browse).

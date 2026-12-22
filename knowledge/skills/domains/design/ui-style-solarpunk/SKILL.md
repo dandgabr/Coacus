@@ -229,6 +229,10 @@ A header ribbon featuring hexagonal Voronoi photovoltaic facets catching natural
 
 ---
 
+## Reference in Practice
+
+Show how communal infrastructure, repair and energy feedback work through diagrams and state labels. Use botanical motifs to frame functional information about the system. See [the published manifesto on ecological futures](https://re-des.org/solarpunk-manifesto/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Ecological Styles:** [ui-style-lunarpunk](../ui-style-lunarpunk/SKILL.md), [ui-style-organic-biophilic](../ui-style-organic-biophilic/SKILL.md), [ui-style-silkpunk](../ui-style-silkpunk/SKILL.md).

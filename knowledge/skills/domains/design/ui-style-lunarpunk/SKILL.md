@@ -225,6 +225,10 @@ A circular progress indicator rendering the eight classical astronomical moon ph
 
 ---
 
+## Reference in Practice
+
+Use bioluminescent accents to mark sheltered nodes and paths in a nocturnal ecological composition. Keep these layers independent of state labels and provide a no-motion alternative. [Solarpunk Magazine: Lunarpunk issue](https://solarpunkmagazine.com/shop/solarpunk-magazine-issue-6-lunarpunk/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Ecological Styles:** [ui-style-solarpunk](../ui-style-solarpunk/SKILL.md), [ui-style-organic-biophilic](../ui-style-organic-biophilic/SKILL.md).

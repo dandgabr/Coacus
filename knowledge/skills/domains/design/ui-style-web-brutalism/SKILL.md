@@ -234,6 +234,10 @@ A streaming terminal log component rendering chronological event strings without
 
 ---
 
+## Reference in Practice
+
+Use visible native semantics and blunt information hierarchy. Keep monochrome links and dense tables directly operable, with explicit control labels and local overflow for wide data. [Pascal Deville: Brutalist Websites archive](https://brutalistwebsites.com/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Brutalist Styles:** [ui-style-neo-brutalism](../ui-style-neo-brutalism/SKILL.md), [ui-style-brutalist-monochrome](../ui-style-brutalist-monochrome/SKILL.md), [ui-style-terminal-tui](../ui-style-terminal-tui/SKILL.md).

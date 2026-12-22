@@ -232,6 +232,10 @@ A circular extruded wheel featuring an engraved indicator notch and subtle radia
 
 ---
 
+## Reference in Practice
+
+Limit extruded or inset modeling to secondary surfaces; add contrasting edges and icons for controls so light and shadow never carry state alone. [Break Free Graphics: Neumorphism in User Interfaces](https://www.breakfreegraphics.com/design-blog/neumorphism-in-user-interfaces/).
+
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
 - **Sibling Material Styles:** [ui-style-claymorphism](../ui-style-claymorphism/SKILL.md), [ui-style-glassmorphism](../ui-style-glassmorphism/SKILL.md), [ui-style-skeuomorphism](../ui-style-skeuomorphism/SKILL.md).

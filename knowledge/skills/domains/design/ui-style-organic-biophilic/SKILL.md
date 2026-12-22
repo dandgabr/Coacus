@@ -84,6 +84,11 @@ Nature-led web design: organic blob and asymmetric shapes, earthy palettes, bota
 - For sustainable frontend practice, see [frontend-developer](../../../roles/frontend-developer/SKILL.md).
 - Newer sibling styles: [ui-style-grain-noise-texture](../ui-style-grain-noise-texture/SKILL.md), [ui-style-art-nouveau](../ui-style-art-nouveau/SKILL.md).
 - Related -punk styles: [ui-style-solarpunk](../ui-style-solarpunk/SKILL.md), [ui-style-lunarpunk](../ui-style-lunarpunk/SKILL.md), [ui-style-biopunk](../ui-style-biopunk/SKILL.md).
+
+## Reference in Practice
+
+Pick a coherent natural pattern such as biomorphic form or non-rhythmic stimulus. Keep it peripheral to the task and leave dense lists and controls on calm surfaces. [Terrapin Bright Green: Patterns of Biophilic Design](https://www.terrapinbrightgreen.com/report/14-patterns/).
+
 ## Appearance and Interaction Verification
 
 Treat earthy contrast as a candidate pairing to verify, and distinguish low-weight sustainable implementation from texture-heavy decorative variants when discussing performance; retain masks with focus clearance and solid reading zones.

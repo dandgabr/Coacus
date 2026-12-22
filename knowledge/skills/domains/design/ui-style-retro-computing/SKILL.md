@@ -280,6 +280,11 @@ Retro Computing captures the direct physical experience of 1970s and 1980s micro
 - Digital Equipment Corporation, *VT100 User Guide* (DEC, EK-VT100-UG-003, 1979).
 - IBM Corporation, *Technical Reference: Personal Computer Hardware* (IBM, 1981).
 - Frank Durda IV, *The Cathode Ray Tube Video Display Terminal Architecture* (1984).
+
+## Reference in Practice
+
+Choose a period interaction model and borrow its hierarchy of windows, menus and tools. Maintain modern keyboard focus and reflow when the workspace is narrow. [Computer History Museum: Xerox Alto](https://computerhistory.org/press-releases/xerox-alto/).
+
 ## Appearance and Interaction Verification
 
 For a requested light retro desktop, consult the [Workbench-inspired period GUI adaptation](references/period-gui-appearance.md), distinguishing it from phosphor terminals instead of recoloring CRT black; declare scanline owner/coverage across content and verify focus and text against the actual scanline composite.

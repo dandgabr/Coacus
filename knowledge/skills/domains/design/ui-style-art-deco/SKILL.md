@@ -5,9 +5,6 @@ description: "Provides the Art Deco UI style (1910s-1930s lineage, revived for t
 
 # UI Style: Art Deco (Style Moderne)
 
-> *"Art Deco is the machine-age symphony: mathematical symmetry, ziggurat spires, polished brass, and the unapologetic celebration of metropolitan glamour and industrial optimism."*  
-> — Parisian Decorative Arts Retrospectives (1925)
-
 Art Deco (derived from the 1925 Paris *Exposition Internationale des Arts Décoratifs et Industriels Modernes*) represents the zenith of machine-age luxury, architectural geometry, and Jazz Age optimism. Rejecting both the sinuous botanical asymmetry of Art Nouveau and the spartan functionalism of Bauhaus, Art Deco combines monumental symmetry, stepped ziggurats, radiating sunbursts, and double-line gold filigree over midnight obsidian, imperial emerald, and champagne ivory.
 
 ---
@@ -270,6 +267,10 @@ Art Deco typography embodies the grand marquee displays of Broadway and Paris:
 3. **Duncan, Alastair (1988):** *Art Deco Style*, Thames & Hudson.
 
 ---
+
+## Reference in Practice
+
+Build a stepped or fan-shaped focal point around the main axis; place metallic trim outside the text measure and reuse the stepped geometry in focus and selection. [V&A: An introduction to Art Deco](https://www.vam.ac.uk/articles/an-introduction-to-art-deco).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 

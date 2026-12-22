@@ -5,9 +5,6 @@ description: "Provides the split-screen dualism and asymmetric polarity UI style
 
 # UI Style: Split-Screen Dualism & Asymmetric Polarity
 
-> *"Two worlds, two aesthetics, one viewport. Dialectical design does not compromise between opposites; it places thesis and antithesis side by side so the user discovers the synthesis."*  
-> — Creative Editorial Frameworks in High-Craft Digital Direction (2017)
-
 Split-Screen Dualism divides the viewport vertically into two autonomous, communicating hemispheres. Used to juxtapose contrasting paradigms—light versus dark, human versus machine, before versus after, open source versus enterprise—this style creates powerful narrative tension, balanced asymmetry, and dynamic interactive boundaries across a razor-sharp central meridian.
 
 ---
@@ -299,6 +296,10 @@ Split-screen layouts thrive on deliberate typographic tension:
 3. **Nielsen Norman Group:** *"Split-Screen Layouts: Usability Considerations"*, nngroup.com.
 
 ---
+
+## Reference in Practice
+
+Give each side its own semantic surface and preserve the relationship in a predictable stacked order. Retest crossing focus rings and controls against the adjacent surface. [Microsoft: Large-screen design patterns](https://devblogs.microsoft.com/surface-duo/large-screen-design-patterns/).
 
 ## 🔗 Cross-Skill Integration & Dialect Relations
 
