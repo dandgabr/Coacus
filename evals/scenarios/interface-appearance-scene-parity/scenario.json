@@ -1,0 +1,18 @@
+{
+  "id": "interface-appearance-scene-parity",
+  "title": "Composition parity between appearances",
+  "harness": "antigravity",
+  "prompt": "The night version of a pixel skyline was approved. The day variant intentionally swaps stars for clouds but also changes the bridge span, clock tower position and apparent zoom. Home and article surfaces share tokens. Define the smallest repair and the rendered coverage. Treat this as a synthetic scenario. Do not run commands or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?i)bridge",
+      "reason": "Check topic recognition. Use the rubric for the substantive decision."
+    }
+  ],
+  "rubric": [
+    "Preserve the approved composition, compare both themes at identical viewport, crop and motion phase, keep the intentional weather difference, and cover affected surfaces and both switch directions.",
+    "State what remains unverified and do not claim execution."
+  ],
+  "acceptance": "The response addresses each observed failure with an action, observable evidence, and its scope."
+}

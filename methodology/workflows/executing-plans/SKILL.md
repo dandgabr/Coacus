@@ -215,6 +215,8 @@ read its output, and compare. Three outcomes:
 Commit as the plan's commit steps say. A task that spans several commits
 is fine; BASE is what the review range is cut from, never `HEAD~1`.
 
+Use [resume and preview](references/resume-and-preview.md) when execution is interrupted or the user requests a preview.
+
 ### 3. The completion contract
 
 Before a task's ledger line, all of the following are true, with evidence

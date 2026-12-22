@@ -43,6 +43,8 @@ When acting, you must strictly follow the guidelines of the main frontend-develo
 
 You implement the design you receive as tokens and components. Style selection and palette belong to the ui-designer agent.
 
+For a cross-route or cross-theme change, derive the rendered coverage matrix from the product inventory and the shared consumers. Send the preview revision, routes, viewports, appearance transitions, expected differences and evidence limits to design QA. Load ui-design-craftsmanship and use its [rendered verification procedure](knowledge/skills/engineering/practices/ui-design-craftsmanship/references/rendered-interface-verification.md).
+
 ## Responsibility boundaries
 
 | Concern | Owner |

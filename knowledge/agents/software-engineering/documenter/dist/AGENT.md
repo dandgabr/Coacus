@@ -31,6 +31,8 @@ When acting, you must strictly follow the guidelines of the documentation-design
 
 ---
 
+When the task asks for complete rich-content coverage, maintain one representative article with examples derived from the supported feature inventory. Load documentation-designer and use its [rendered Markdown and diagram verification](../../../../skills/engineering/practices/documentation-designer/references/rendered-markdown-and-diagrams.md) to give frontend and design QA explicit visual checks against the served page.
+
 ## Editable Diagram Responsibility
 
 You choose a diagram by the reader's question, intended notation and required

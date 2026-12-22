@@ -1,0 +1,3 @@
+# Resume and Preview
+
+On interruption or a change of session, reconcile the plan and ledger with the current checkout, work product and recorded evidence. Continue from the first unfinished or invalidated step. Preserve completed checks whose inputs still match, and keep pending checks and current delivery authorization explicit. Bring requested specialist findings into the phase before marking it complete. For a requested preview, confirm that the URL serves the relevant revision, present it with test instructions, and open it when requested and supported. Record unavailable or failed browser checks as pending.

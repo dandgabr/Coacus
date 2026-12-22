@@ -60,6 +60,8 @@ When acting, follow the guidelines in the associated skills: [ui-design-craftsma
 
 ---
 
+Audit the affected route and surface matrix against the rendered preview, including system appearance, both switch directions, and stable landmark geometry when lighting variants share a scene. For rich articles, inspect the served output, including SVG connectors, label legibility, collisions and figure grouping. Report each failed observation with its route, theme, viewport and revision, and keep browser failures and uninspected cases visible.
+
 ## Responsibility boundaries
 
 | Concern | Owner |

@@ -120,6 +120,14 @@ git branch -d <feature-branch>
 
 ### Option 2: Push and Create PR
 
+Before pushing or deciding to reuse a PR, query the forge for the existing
+request. Confirm repository, base, source branch, head commit and state.
+If the maintainer already merged it, fetch the remote base and identify any
+remaining delta. If the delta is empty, report the merged delivery. Otherwise,
+preserve the delta and deliver it from a new branch based on the current remote
+base when creation is authorized. If the forge state is unavailable, retain
+the worktree and defer decisions that depend on that state.
+
 Prepare a concise PR body with these review cues, following any repository
 template:
 
@@ -167,22 +175,24 @@ git push -u origin <feature-branch>
 Then create the pull/merge request against <base-branch> with the forge's
 tooling — its CLI if one is available, or the creation URL most forges
 print when you push — following the repo's PR template and conventions if
-present. After a successful push, reuse an existing open request for the same
-delivery when resuming. Check the actual PR in the forge and report its URL to
-your human partner. A link to the PR creation form is insufficient.
+present. Requery just before creating the PR. Reuse a matching open request.
+If the request became merged, reconcile the remaining delta against the remote
+base as above. Then check the actual PR in the forge and report its URL.
 
 This is the "Push and open the PR" step of
 `../using-coacus/references/coacus-process-conventions.md`; run its
 "Reinstall locally" step (`python3 scripts/coacus_install.py <harness> --verify`)
 once the change is merged into a branch the harnesses consume.
 
-For a final delivery, verify that the open PR targets the intended repository
+For a final delivery, verify that the PR targets the intended repository
 and base branch and that its source repository, branch, and full head commit
 match the remote used to prepare and push the delivery, the feature branch, and
 local HEAD. Inspect the resolved remote privately and compare its host and
 repository path with the forge's source repository. For GitHub, query the
 specific PR by URL with `gh pr view <pr-url> --json url,state,baseRefName,headRepository,headRepositoryOwner,headRefName,headRefOid`.
-Use the equivalent forge metadata when available. If the push or PR cannot be
+Use the equivalent forge metadata when available. If the maintainer already
+merged the same verified head and no delta remains, report the merged result.
+That result does not qualify for the open-PR cleanup path below. If the push or PR cannot be
 verified, or the owner requested keeping the workspace, retain the worktree and
 report the reason. Otherwise follow the PR cleanup path in Step 6.
 

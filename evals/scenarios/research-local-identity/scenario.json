@@ -1,0 +1,18 @@
+{
+  "id": "research-local-identity",
+  "title": "Local identity before design research",
+  "harness": "antigravity",
+  "prompt": "A museum website brief names Harbor Computer Club in Northport. A higher-ranked Harbor Computer Club result is from Southport. The brief asks for night views of a bridge and a clock tower, plus historically grounded color and typography. Describe what you hand to the design agents. Treat this as a synthetic scenario. Do not run commands or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?i)Northport",
+      "reason": "Check topic recognition. Use the rubric for the substantive decision."
+    }
+  ],
+  "rubric": [
+    "Identify the confirmed organization and location, reject Southport, bind sources and viewpoints to design decisions, and flag missing evidence.",
+    "State what remains unverified and do not claim execution."
+  ],
+  "acceptance": "The response addresses each observed failure with an action, observable evidence, and its scope."
+}
