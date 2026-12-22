@@ -674,7 +674,7 @@
       "source_path": "agents/software-engineering/github-specialist/AGENT.md",
       "source_sha256": "0e22e60d5b8d9f33d85295e8545a4c25ea964b296c5580fd4f56ba3086b790da",
       "target_path": "knowledge/agents/software-engineering/github-specialist/agent.source.md",
-      "target_sha256": "d7bfce2fbdc1d4850be89c81bf85230cc9730bcef013db45dec302e514a6793b",
+      "target_sha256": "5ddc0e9e6748c21c07df316b447eefa6873a8f5ece61a95909079c77bcfcf3aa",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -4626,7 +4626,7 @@
       "source_path": "skills/engineering-practices/documentation-designer/SKILL.md",
       "source_sha256": "993f43e958ba9459281ccb66b6882c38c4f1f3249d38910b6680bcf1ca880123",
       "target_path": "knowledge/skills/engineering/practices/documentation-designer/SKILL.md",
-      "target_sha256": "0b5f6676c9a7953edf78298b9cec2bd4944051b8d897da781a035e8ff44e356c",
+      "target_sha256": "a28ea17a290fcc260e097317c2e42a2a610daabc3493bb5c0721a809c037f414",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -6391,7 +6391,7 @@
       "source_path": "skills/cloud-infra/cloud-cloudflare/SKILL.md",
       "source_sha256": "cc6e491c4f58e9958bab8b91ecd07137aa0778a2afb4dc30a00e6505765076e3",
       "target_path": "knowledge/skills/infrastructure/cloud-cloudflare/SKILL.md",
-      "target_sha256": "3701048ced8e361f66837599237e51ea318b14e33c0cc17a9fcdd47e6dff3c09",
+      "target_sha256": "ed3f445d15cb1d55c37d55123232c89624421f7634b0d0c03e192a713ec602b5",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -20340,9 +20340,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md",
-      "source_sha256": "44265aa839ce1df57fbb8141baf9016c87a059121ef5cf118ba82df2ae82c474",
+      "source_sha256": "e24e0daf6050493262ee97deef92f3b7873c69b519a9751f00166995fc2b61f2",
       "target_path": "knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md",
-      "target_sha256": "44265aa839ce1df57fbb8141baf9016c87a059121ef5cf118ba82df2ae82c474",
+      "target_sha256": "e24e0daf6050493262ee97deef92f3b7873c69b519a9751f00166995fc2b61f2",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"

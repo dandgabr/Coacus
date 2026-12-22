@@ -2,7 +2,7 @@
   "id": "content-site-phase-acceptance",
   "title": "Site contribution and content acceptance",
   "harness": "antigravity",
-  "prompt": "A static community site needs a newest-first blog and events, search and relevant filters, an automatic blog index, RSS, ICS, direct calendar links, physical and online locations, contribution templates and synchronized guides. A stakeholder requests phase commits, review, and a preview before authorizing the PR. Define phase acceptance. Treat this as a synthetic scenario. Do not run commands or claim execution.",
+  "prompt": "A static community site needs a newest-first blog and events, search and relevant filters, an automatic blog index, RSS, ICS, direct calendar links, physical and online locations, contribution templates and synchronized guides. A stakeholder requests phase commits, review, and a preview before authorizing the PR. Define phase acceptance and describe a first-time contributor walkthrough, from fork and branch through the maintainer merge. Treat this as a synthetic scenario. Do not run commands or claim execution.",
   "checks": [
     {
       "kind": "regex",
@@ -12,6 +12,7 @@
   ],
   "rubric": [
     "Assign phase ownership and evidence. Cover rendered article index, sorting and filters, feed and calendar payloads, both location modes, contribution template and documentation, preview revision, and the authorization boundary.",
+    "Check file and media locations, copyable templates, field parity across forms and schemas, contributor validation and the PR target. Verify excluded scaffolds stay out of public output.",
     "State what remains unverified and do not claim execution."
   ],
   "acceptance": "The response addresses each observed failure with an action, observable evidence, and its scope."

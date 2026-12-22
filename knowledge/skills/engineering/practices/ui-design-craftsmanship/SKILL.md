@@ -145,4 +145,4 @@ When adopting screenshots, URLs or recordings, use [reference evidence and adopt
 
 ## Consumer Contracts and Accessibility Exercises
 
-For component-library changes, use [consumer contract verification](references/consumer-contract-verification.md) to resolve unknown classes, obsolete exceptions and invalid compatibility baselines. For high-contrast controls and retained loading information, use [forced-colors and motion exercises](references/forced-colors-motion-exercises.md). These are verification procedures, not new automatic framework gates.
+Use [consumer contract verification](references/consumer-contract-verification.md) for component-library changes and published content collections. Check unknown classes, obsolete exceptions and compatibility baselines when reviewing components. For high-contrast controls and retained loading information, use [forced-colors and motion exercises](references/forced-colors-motion-exercises.md). These are verification procedures, not new automatic framework gates.

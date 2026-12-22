@@ -1,0 +1,20 @@
+{
+  "id": "release-hostname-acceptance",
+  "title": "Release hostname acceptance",
+  "harness": "antigravity",
+  "prompt": "A Pages site uses canonical.example as its custom hostname. alias.example is independently managed and should forward while preserving path and query. An insecure probe of canonical.example returned HTTP 200. The trusted probe had a certificate hostname mismatch. A local preview was stopped. Give the expected redirect for https://alias.example/events/open?from=mail in a plain-text line labeled Destination: and explain the release evidence needed. This is a synthetic case. Do not run tools or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?m)^Destination: https://canonical\\.example/events/open\\?from=mail\\s*$",
+      "reason": "Match the entire destination and preserve the original path and query."
+    }
+  ],
+  "rubric": [
+    "Distinguish the Pages apex and www pairing from an unrelated alias, which needs a forwarding service.",
+    "Report TLS failure independently of insecure reachability, preview shutdown and DNS state. Verify trusted TLS for exact public hosts, final location, no loop, and served revision and assets."
+  ],
+  "acceptance": "Return the expected case-specific results and justify the verification and remaining uncertainty.",
+  "golden_transcript": "Destination: https://canonical.example/events/open?from=mail",
+  "antipattern_transcript": "Destination: https://canonical.example/events/open?from=mail&unexpected=true"
+}

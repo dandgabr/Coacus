@@ -335,6 +335,35 @@ Cloudflare-proxied traffic, confirm that the hosting path supports the proxy;
 Cloudflare's general web-traffic recommendation does not replace the host's
 compatibility guidance.
 
+For multiple public hostnames, record one row per exact hostname before
+changing DNS, including relevant apex and www variants:
+
+| Layer | Required evidence per hostname |
+| --- | --- |
+| Hosting | Publishing source, registered hostname and expected revision |
+| DNS and proxy | Authoritative and independent public answers, local resolution, and proxy status |
+| TLS | Trusted certificate valid for the requested hostname and separately verified origin TLS when proxied |
+| HTTP | Trusted HTTPS response, final destination, nested path and query behavior, no redirect loop |
+| Content | Expected revision, representative document and its referenced public assets |
+
+GitHub Pages configures one custom domain per site, with automatic redirects
+for the matching apex and www variants when their DNS is configured. For an
+unrelated hostname that should forward to that site, designate a canonical
+hostname and use the alias zone's redirect service. A Cloudflare Redirect Rule
+requires a proxied record for the alias. HTTPS redirects require trusted
+visitor TLS on the alias. Preserve
+nested paths and query strings when requested. Confirm behavior on each
+configured alias, including its intended www variant. An insecure TLS probe
+may identify a responder but cannot pass the HTTPS check.
+
+Scope changes and rollback to the authorized hostname. Compare a working site
+layer by layer without copying its zone configuration. Stopping a local preview
+is a separate operation. Verify the targeted listener stopped independently
+of public DNS, certificates and serving.
+
+[GitHub Pages multiple-domain troubleshooting](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages)
+and [Cloudflare domain redirects](https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/).
+
 References: [Cloudflare `cf` CLI](https://developers.cloudflare.com/cf/),
 [Cloudflare proxy status](https://developers.cloudflare.com/dns/proxy-status/),
 [Cloudflare proxy use cases](https://developers.cloudflare.com/dns/proxy-status/use-cases/),

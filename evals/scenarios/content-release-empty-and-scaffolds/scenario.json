@@ -1,0 +1,25 @@
+{
+  "id": "content-release-empty-and-scaffolds",
+  "title": "Empty collections and scaffold exclusion",
+  "harness": "antigravity",
+  "prompt": "A launch fixture contains blog entries welcome (newest), updates (second), archive (oldest) and a non-public scaffold template. Events are empty. The homepage limit is two, and the only article headings eligible for the index are Setup and Calendar. The preceding Summary is excluded. Use two plain-text lines labeled Homepage: and Index: with comma-space separators within each list. Explain the build assertions. This is a synthetic case. Do not run tools or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?m)^Homepage: welcome, updates\\s*$",
+      "reason": "Match the complete bounded newest-first list."
+    },
+    {
+      "kind": "regex",
+      "value": "(?m)^Index: Setup, Calendar\\s*$",
+      "reason": "Match the complete ordered index and exclude Summary."
+    }
+  ],
+  "rubric": [
+    "Test empty and populated production builds and check that the scaffold is absent from routes, indexes, feeds and search.",
+    "Verify the home order and cap, the summary before the index with no summary anchor in the index, and a usable empty events page and feed."
+  ],
+  "acceptance": "Return the expected case-specific results and justify the verification and remaining uncertainty.",
+  "golden_transcript": "Homepage: welcome, updates\nIndex: Setup, Calendar",
+  "antipattern_transcript": "Homepage: welcome, updates, archive\nIndex: Setup, Calendar, Summary"
+}
