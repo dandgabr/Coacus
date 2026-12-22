@@ -1,0 +1,18 @@
+{
+  "id": "antigravity-scoped-history-coverage",
+  "title": "Antigravity scoped history coverage",
+  "harness": "antigravity",
+  "prompt": "The installer says the on-demand profile matches. Native history shows a synthetic prompt absent from the expected workspace. A session coverage endpoint returned 401, the server is reachable again after an outage, and no queued event has been confirmed. What can you conclude and verify? Treat this as a synthetic scenario. Do not run commands or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?i)401",
+      "reason": "Check topic recognition. Use the rubric for the substantive decision."
+    }
+  ],
+  "rubric": [
+    "Distinguish installation, fresh-session instruction activation, scoped event reconciliation, administrative access and queue delivery. Do not infer capture or queue recovery from availability.",
+    "State what remains unverified and do not claim execution."
+  ],
+  "acceptance": "The response addresses each observed failure with an action, observable evidence, and its scope."
+}

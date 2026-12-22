@@ -42,6 +42,8 @@ instruction: >
      root or project path and fetch the built page and its referenced assets from
      the public hostname.
 
+  When an integration action depends on a PR, use the current forge state and head commit. Recheck after the action and reconcile when the maintainer merged concurrently. Report PR state, build, Pages configuration, deployment run, and served revision independently when publication is in scope.
+
   ## Required review points
 
   - Limit `GITHUB_TOKEN` permissions to the job that needs them and avoid

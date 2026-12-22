@@ -27,6 +27,10 @@ Reassess if new evidence makes the original scope materially broader. Explain th
 
 Inspect existing project context and reuse established components before proposing new structure. Prefer the simplest viable approach; avoid unrelated refactoring. Consider accessibility, security, failure handling and tests where relevant. Keep assumptions and unresolved risks visible. For complex designs, review the written artifact for placeholders, inconsistent requirements and ambiguous boundaries before using it as an implementation input.
 
+### Validate research before routing
+
+When the design depends on a named place, organization, era or cultural reference, bind the brief to the intended identity, location, time period and explicit exclusions. Use confirmed repository context and primary sources to resolve ambiguity before broad searches. Before sending material to specialists, check that each reference belongs to that brief and records its source, relevant view or angle, and the design decision it supports. Carry approved references and explicit exclusions into the handoff.
+
 ## Visual Companion
 
 A browser-based companion for showing mockups, diagrams, and visual options during brainstorming. Available as a tool — not a mode. Accepting the companion means it's available for questions that benefit from visual treatment; it does NOT mean every question goes through the browser.

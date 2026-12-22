@@ -43,6 +43,12 @@ The customization system lets you adapt agent behavior, teach procedures, apply 
 
 ---
 
+## Verify capture and recovery
+
+Check installation, activation in a fresh session, and memory capture as separate observations. For a configured history integration, resolve the exact workspace and project from repository configuration and use a fresh disposable session with a synthetic, unique user message. Verify that the expected on-demand instruction can be retrieved in that session and that the captured message has the same native session provenance in the expected project. Keep the check read-only against historical sessions.
+
+If coverage is incomplete, reconcile scoped session IDs and user turns against supported local history. Record the missing range and any unavailable administrative diagnostics. An authorization failure on a coverage endpoint leaves that coverage check unavailable. For a reported outage, evaluate service reachability and delivery of previously queued events separately. Confirm delivery with scoped event identity and check for duplicates before reporting recovery. Use the provider's supported read-only diagnostics. Omit credentials and raw private messages from evidence.
+
 ## 🌐 4. Up-to-Date Online Documentation
 
 For news and Vertex AI integrations:

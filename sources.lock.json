@@ -572,7 +572,7 @@
       "source_path": "agents/research-discovery/web-researcher/AGENT.md",
       "source_sha256": "57c732022056b3f04c3dba62b1208fab8fd7cfa962b78b4d143d4ac4090fd859",
       "target_path": "knowledge/agents/research-discovery/web-researcher/agent.source.md",
-      "target_sha256": "122201a44d238120a8f302e00c2e00d7318c111965f09aa1b1ae2fae9b00c902",
+      "target_sha256": "eb885b3189a8226c32b81ccc5d26596cb9e5cf7c2ac675fdbd1d08f17d3a5f94",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -623,7 +623,7 @@
       "source_path": "agents/software-engineering/documenter/AGENT.md",
       "source_sha256": "eac2de60990f318ddcbccb52425c8cb8a80edb70c336d7f51d94f7ee889c2bf8",
       "target_path": "knowledge/agents/software-engineering/documenter/agent.source.md",
-      "target_sha256": "b22284032829f8dfc04d806c73654d0db9fce72f2b6e07be7a55e005ea0ca4ed",
+      "target_sha256": "1007131ec0dc1df67f52caa73f103f5cc2fca2f2bbc363e3eaf9543583fa530b",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -640,7 +640,7 @@
       "source_path": "agents/software-engineering/frontend-developer/AGENT.md",
       "source_sha256": "ac8941cf7d4ae7d25511fb1889f086a216c22236e87ca5fd3592701d9d3bacbb",
       "target_path": "knowledge/agents/software-engineering/frontend-developer/agent.source.md",
-      "target_sha256": "a3674fa3157b329ce2d277f37e65d91b6ba411aefd446753219d817b6d66e6ca",
+      "target_sha256": "a42a1d634e0772a2c19872fd2a521e46cc61c228a24929e595eb38e6309c00a9",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -674,7 +674,7 @@
       "source_path": "agents/software-engineering/github-specialist/AGENT.md",
       "source_sha256": "0e22e60d5b8d9f33d85295e8545a4c25ea964b296c5580fd4f56ba3086b790da",
       "target_path": "knowledge/agents/software-engineering/github-specialist/agent.source.md",
-      "target_sha256": "89f42ac45cacaf5c92dc5ae7f5ec6694d36e0b3d8f020db0b3fb867e4db743a9",
+      "target_sha256": "d7bfce2fbdc1d4850be89c81bf85230cc9730bcef013db45dec302e514a6793b",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -4626,7 +4626,7 @@
       "source_path": "skills/engineering-practices/documentation-designer/SKILL.md",
       "source_sha256": "993f43e958ba9459281ccb66b6882c38c4f1f3249d38910b6680bcf1ca880123",
       "target_path": "knowledge/skills/engineering/practices/documentation-designer/SKILL.md",
-      "target_sha256": "6b352b6eaa54e2099d340654e041fc8e97c0ce3d0052c1ec1dde4353c56de3bd",
+      "target_sha256": "0b5f6676c9a7953edf78298b9cec2bd4944051b8d897da781a035e8ff44e356c",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -7663,7 +7663,7 @@
       "source_path": "skills/languages/lang-markdown/SKILL.md",
       "source_sha256": "166b802ede39315eba4264baf6001c6224011b4be49106485028dcc95458ccf3",
       "target_path": "knowledge/skills/languages/lang-markdown/SKILL.md",
-      "target_sha256": "eb10fe3629c886b68387357aa92f06364fae110f94586687832a11841665a494",
+      "target_sha256": "1a8c3e068e2beda507fe57f42b6a61c2517eda6eabcaeaebe159b90e9438d3c7",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -9465,7 +9465,7 @@
       "source_path": "skills/programs/antigravity-guide/SKILL.md",
       "source_sha256": "e172a9dc0fd8d133cd9b29668c435f00e0daf6b24f82b1ecb060f1478e5d75d8",
       "target_path": "knowledge/skills/platforms/antigravity-guide/SKILL.md",
-      "target_sha256": "19fd83a48df26a997cabdc1073028f9280dc0a4aa13515703b513c8a096eafce",
+      "target_sha256": "5b8d32b86921f308c2996e75014f1e35c402308cd81bac04a573f80ed5af1923",
       "origin_license": "GPL-3.0",
       "transform": [
         "imported",
@@ -15276,7 +15276,7 @@
       "source_path": "skills/brainstorming/SKILL.md",
       "source_sha256": "a32d2255354775aa124855aa7100cf276bea096fff4ebb3a0edf57be216e6c72",
       "target_path": "methodology/workflows/brainstorming/SKILL.md",
-      "target_sha256": "7486409438d01886cc979ead18d1c90d9dcfa302ef9943159757100d44528ba1",
+      "target_sha256": "b54619d92075cae58569bdc7f93155c3aad05bc8db866f84f7ee7925f2944f8c",
       "origin_license": "MIT",
       "transform": [
         "imported",
@@ -15659,7 +15659,7 @@
       "source_path": "skills/executing-plans/SKILL.md",
       "source_sha256": "f38e8f2ddcf079f65493adc713c1fed78421dfaf5f4dbf6b3a6b2b1d95466e71",
       "target_path": "methodology/workflows/executing-plans/SKILL.md",
-      "target_sha256": "b6aa4f3a2fd4d3d999fe504c1bf0abfba70385b6a1ab8d5888832f2ec6d964a8",
+      "target_sha256": "41a8534d9926ca46136c1f3ca9fb11b4381d1c490b386662ec2e8f7bbbed08e8",
       "origin_license": "MIT",
       "transform": [
         "imported",
@@ -15706,7 +15706,7 @@
       "source_path": "skills/finishing-a-development-branch/SKILL.md",
       "source_sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
       "target_path": "methodology/workflows/finishing-a-development-branch/SKILL.md",
-      "target_sha256": "0e920178cfaf994ad380b75ce994c6ae384b5c482eb394ab555c0db29d4a21b3",
+      "target_sha256": "f94fa9cc45aa0f22aabeb0c7a20f16abb34eba880a12193addf329da7d4efe8d",
       "origin_license": "MIT",
       "transform": [
         "imported",
@@ -16071,7 +16071,7 @@
       "source_path": "skills/writing-plans/SKILL.md",
       "source_sha256": "0bc3d36590f7b2c323ed3ec18ff77e9f8ed57af42f5680a02b11a2d20de265cf",
       "target_path": "methodology/workflows/writing-plans/SKILL.md",
-      "target_sha256": "a5dec5b9fe012f91135aded33d29bfe62157a79bacab012e620a3d33e246cdc5",
+      "target_sha256": "707fd04504422f243533542d038cdba7cf2e00b24173905076805c8c00cc598c",
       "origin_license": "MIT",
       "transform": [
         "imported",
@@ -20325,9 +20325,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/software-engineering/design-qa-specialist/agent.source.md",
-      "source_sha256": "69fe72845fb79fb893a48107e3303f7a6d492d281bf5a637bbda4ab4a697879b",
+      "source_sha256": "f350662f59061c49b88d70000b0b731eee48def3aa21243ee7209e6b193523e6",
       "target_path": "knowledge/agents/software-engineering/design-qa-specialist/agent.source.md",
-      "target_sha256": "69fe72845fb79fb893a48107e3303f7a6d492d281bf5a637bbda4ab4a697879b",
+      "target_sha256": "f350662f59061c49b88d70000b0b731eee48def3aa21243ee7209e6b193523e6",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -20535,9 +20535,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "source_sha256": "a7e6b05c071c23f3c64a0d8bf7bf6812665a00a4168bcf8e1332f4cd1c2012d2",
+      "source_sha256": "cd3e3f49f416e24f5afc6e0abffa003a1f5eea9bc0b16048600892b9077a8ee8",
       "target_path": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "target_sha256": "a7e6b05c071c23f3c64a0d8bf7bf6812665a00a4168bcf8e1332f4cd1c2012d2",
+      "target_sha256": "cd3e3f49f416e24f5afc6e0abffa003a1f5eea9bc0b16048600892b9077a8ee8",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"
@@ -21270,9 +21270,9 @@
       "source_repo": "authoring",
       "source_commit": "native",
       "source_path": "knowledge/agents/core-orchestration/harness-specialist/agent.source.md",
-      "source_sha256": "eac3ad15385b2b38bf964d7175e683337b48e29bc09033b77ad9c9f30af9e685",
+      "source_sha256": "14270089f5376299670760c559d28bc9a803b588b0ff4e115e000cae58de25c3",
       "target_path": "knowledge/agents/core-orchestration/harness-specialist/agent.source.md",
-      "target_sha256": "eac3ad15385b2b38bf964d7175e683337b48e29bc09033b77ad9c9f30af9e685",
+      "target_sha256": "14270089f5376299670760c559d28bc9a803b588b0ff4e115e000cae58de25c3",
       "origin_license": "AGPL-3.0",
       "transform": [
         "authored"

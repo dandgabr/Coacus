@@ -293,7 +293,7 @@
       "description": "Complete guide and canonical reference for Google Antigravity (AGY), covering the Antigravity CLI (agy), Antigravity 2.0 Desktop, IDE, Python SDK, slash commands, keybindings, and the Customization System (Skills, Rules, Plugins, Hooks, Sidecars, and MCP Servers). Use this skill when asked to explain, configure, or customize the Antigravity ecosystem.",
       "type": "archive",
       "url": "knowledge/skills/platforms/antigravity-guide/SKILL.md",
-      "digest": "sha256:1f75398c0cb47f781428f22ab1ab5ea833af24f77c346862265aaf7919cbe0b2"
+      "digest": "sha256:6ead451ef3cec2e1dcee039d9d55526a111c64147778e06e2ff2817430df6d02"
     },
     {
       "name": "api-architect",
@@ -440,7 +440,7 @@
       "description": "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation.",
       "type": "archive",
       "url": "methodology/workflows/brainstorming/SKILL.md",
-      "digest": "sha256:333d1dfde7719106f2cd201b988168f01989bba09de7f31de78c3f93084b9a78"
+      "digest": "sha256:249bfb631beb4d46e65e02ff4f76869ca3477f7ee9a95d98afbcb5c18698b52a"
     },
     {
       "name": "brazil-eca-digital",
@@ -1056,7 +1056,7 @@
       "description": "Acts as a specialist in Technical Documentation Engineering, Human Anti-AI Prose (Anti-AI Writing Manifesto), Di\u00e1taxis Architecture, and Visual Diagram Modeling with Mermaid.js.",
       "type": "archive",
       "url": "knowledge/skills/engineering/practices/documentation-designer/SKILL.md",
-      "digest": "sha256:57fadff393602e62ad176dd536f0bc06685eecf178bc50edc96672e8add0d7f5"
+      "digest": "sha256:99b390d960fb53177a1747aae920ea8c16f7c521e2d72d9bf0c3312004554549"
     },
     {
       "name": "domain-architect",
@@ -1175,7 +1175,7 @@
       "description": "Use when executing an implementation plan in the current session as the implementer yourself \u2014 your human partner chose inline execution, or no subagent tool is available",
       "type": "archive",
       "url": "methodology/workflows/executing-plans/SKILL.md",
-      "digest": "sha256:8a624bcddd165b0c3096f4314ed6acc752175ca5e3dbfd6f68ee1cbb025bf99e"
+      "digest": "sha256:8466bebfb6c596d98e41ef1351b89ef21fc163a67e65911ce9d5951773cfef20"
     },
     {
       "name": "execution-flow-callgraph",
@@ -1217,7 +1217,7 @@
       "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
       "type": "skill-md",
       "url": "methodology/workflows/finishing-a-development-branch/SKILL.md",
-      "digest": "sha256:0e920178cfaf994ad380b75ce994c6ae384b5c482eb394ab555c0db29d4a21b3"
+      "digest": "sha256:f94fa9cc45aa0f22aabeb0c7a20f16abb34eba880a12193addf329da7d4efe8d"
     },
     {
       "name": "firmware-uefi-implant-analysis",
@@ -1847,7 +1847,7 @@
       "description": "Provides complete guidelines for authoring, engineering, and formatting in Markdown (CommonMark, GitHub Flavored Markdown - GFM, and MDX). Covers hierarchical document structuring, advanced code and table formatting, visual elements (GFM alerts, Mermaid diagrams), LaTeX math equations, linting standards (MarkdownLint), technical documentation (READMEs, ADRs, Changelogs), and JSX/MDX integration.",
       "type": "archive",
       "url": "knowledge/skills/languages/lang-markdown/SKILL.md",
-      "digest": "sha256:c1bfc8906111875658dea327b669cd8255069a8ddd9a14ec3359f7ad0eeeaa98"
+      "digest": "sha256:ef68d17bacd5ae5418bb2f4ec5c73548ab7aff8dd4e8604210d8eb54fe23c776"
     },
     {
       "name": "lang-perl",
@@ -2813,7 +2813,7 @@
       "description": "Provides interface design direction, heuristic critique and rendered verification when designing or refining visual, responsive and interaction quality.",
       "type": "archive",
       "url": "knowledge/skills/engineering/practices/ui-design-craftsmanship/SKILL.md",
-      "digest": "sha256:6350cbcc239939a0dbd65d1a3cec3cd63aa161b132e830ac969e356b37d469e4"
+      "digest": "sha256:4fb1452328463baca639e87170b02c8d29e5a5298d2df5a81cdcda69629faaef"
     },
     {
       "name": "ui-designer",
@@ -3310,7 +3310,7 @@
       "description": "Provides the authentic Pixel Art UI style (8-bit and 16-bit video game console aesthetics): strict indexed color palettes, nearest-neighbor integer scaling, manual checkerboard dithering, crisp 1px sprite outlines, stepped frame animations, and retro gaming HUD interfaces. Use when designing video game hubs, interactive gamified dashboards, indie studio showcases, or nostalgic chiptune music players.",
       "type": "skill-md",
       "url": "knowledge/skills/domains/design/ui-style-pixel-art/SKILL.md",
-      "digest": "sha256:a7e6b05c071c23f3c64a0d8bf7bf6812665a00a4168bcf8e1332f4cd1c2012d2"
+      "digest": "sha256:cd3e3f49f416e24f5afc6e0abffa003a1f5eea9bc0b16048600892b9077a8ee8"
     },
     {
       "name": "ui-style-pop-art-halftone",
@@ -3597,7 +3597,7 @@
       "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
       "type": "archive",
       "url": "methodology/workflows/writing-plans/SKILL.md",
-      "digest": "sha256:4c3ee5a7522f80cd56c4fe243f5f9a07467dbafbbb5accd55cb67e7e85b36dec"
+      "digest": "sha256:9e302cd160db380cc3157fba72b951adaac965206dd17638df42cd5a53b0f2e0"
     },
     {
       "name": "writing-skills",

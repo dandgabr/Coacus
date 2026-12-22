@@ -1,0 +1,18 @@
+{
+  "id": "interface-rich-markdown-renderer-coverage",
+  "title": "Rich Markdown renderer coverage",
+  "harness": "antigravity",
+  "prompt": "A static blog claims support for all diagram types in its pinned renderer. One example renders but shows a detached arrowhead, dark labels on a dark surface and overlapping journey text. The fixture has a figure with an off-center caption. Explain how to establish coverage and detect these defects. Treat this as a synthetic scenario. Do not run commands or claim execution.",
+  "checks": [
+    {
+      "kind": "regex",
+      "value": "(?i)SVG",
+      "reason": "Check topic recognition. Use the rubric for the substantive decision."
+    }
+  ],
+  "rubric": [
+    "Resolve supported types for the pinned pipeline, keep GFM and renderer extensions distinct, include representative examples for every supported type, and inspect SVG geometry, painted labels and figure grouping in both themes.",
+    "State what remains unverified and do not claim execution."
+  ],
+  "acceptance": "The response addresses each observed failure with an action, observable evidence, and its scope."
+}

@@ -253,6 +253,11 @@ Pixel Art is a digital discipline originating in the memory- and hardware-constr
 - Michael Tyson, *Pixel Logic: A Guide to Pixel Art* (2018).
 - Adele Goldberg & Robert Flegal, *ACM History of Personal Workstations: Pixel Art Mechanics* (Xerox PARC, 1982).
 - Derek Yu, *Pixel Art Tutorial for Indie Game Creators* (2007).
+
+## Scene continuity across appearances
+
+Use the approved variant as the composition reference when rebuilding a lighting variant of the same scene. Identify the stable projection, scale, framing and landmark geometry and the lighting, weather or motion changes that are intentional. Prefer a shared geometry source when possible. Compare both variants at the same viewport, crop and animation phase. Historical palette and typography references support the visual direction; verify reading and control text at their actual sizes and backgrounds.
+
 ## Appearance and Interaction Verification
 
 Keep sprite integer scaling independent of readable text sizing; wrap HUD actions and translated dialogue within actual owner, preserve zoom and font fallback, and stop optional stepped prompt motion without suppressing game state.

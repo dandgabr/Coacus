@@ -42,6 +42,8 @@ Before defining tasks, map out which files will be created or modified and what 
 
 This structure informs the task decomposition. Each task should produce self-contained changes that make sense independently.
 
+Each delivery phase names its responsible role, acceptance criteria, verification commands or observations, and a resume point. Map requested specialist reviews to the requirements they own, and show where their findings are integrated. Record when commits, push, PR, and publication are authorized separately. For a user-facing preview include the serving revision, how to open it, and what to verify.
+
 ## Task Right-Sizing & Cognitive Chunking
 
 A task is the smallest unit that carries its own test cycle and is worth a

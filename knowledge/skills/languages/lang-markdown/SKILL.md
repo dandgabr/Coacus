@@ -136,6 +136,8 @@ When writing or refactoring Markdown documents, apply the following rules strict
 - **`resources/`**: Auxiliary resources and icon/badge palettes.
 - **`references/`**: Reference documentation for the CommonMark, GFM, and MarkdownLint specifications; start with [gfm_spec_guide](references/gfm_spec_guide.md).
 
+- For claims of renderer coverage, load the documentation-designer skill and follow its [rendered Markdown and diagram verification](../../engineering/practices/documentation-designer/references/rendered-markdown-and-diagrams.md). Distinguish the Markdown dialect, platform-specific features and the project's rendering pipeline.
+
 ## 🔒 Security Issues and Safe Practices
 
 - **Cross-Site Scripting (XSS)**: Always sanitize or disable the rendering of raw HTML tags inside Markdown when the final HTML is displayed in web browsers.

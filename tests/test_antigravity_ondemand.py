@@ -427,6 +427,17 @@ def stage_complete_catalog(test: unittest.TestCase, directory: Path) -> Path:
 
 
 class TestStagedAntigravityRuntime(unittest.TestCase):
+    def test_rich_content_guidance_resolves_from_owning_skill(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            plugin = stage_complete_catalog(self, Path(temp))
+            catalog = Catalog(plugin)
+            documenter = catalog.get("documenter", "agent")
+            self.assertIn("Load documentation-designer", documenter["content"])
+            guidance = catalog.get_reference(
+                "documentation-designer", "references/rendered-markdown-and-diagrams.md",
+            )
+            self.assertIn("detached marker", guidance["content"])
+
     def test_complete_catalog_is_retrievable(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             plugin = stage_complete_catalog(self, Path(temp))
